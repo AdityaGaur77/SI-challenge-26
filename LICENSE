@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 Aditya (Foothill High School, Pleasanton, CA)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Notes on third-party data:
+  - HHS emPOWER public dataset: public domain (HHS), used with the masking
+    rules intact (small counts print as 11+).
+  - DOE/ORNL EAGLE-I outage data: public research product, used as published;
+    2018-2022 vs 2023 reporting differences are documented in DATA_CARD.md.
+  - NOAA weather via Open-Meteo: weather data CC-BY 4.0; Open-Meteo API
+    free for non-commercial use; attribution required.
+  - PSPS event record: CPUC public records (Public Safety Power Shutoff),
+    re-published as a public GOV/agency dataset; see DATA_CARD.md.
+This file covers the project's code only. Third-party data is NOT relicensed
+by this file.

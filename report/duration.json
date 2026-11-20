@@ -1,0 +1,54 @@
+{
+ "definitions": {
+  "run": "customers >= N for consecutive samples <= 15 min apart; holes break a run (count as neither); duration = last-first ts",
+  "customer_hours": "sum customers * min(gap,15min); holes contribute nothing (undercounts)",
+  "N_storm_level": 10000,
+  "N_label_level": 500,
+  "H": [
+   4,
+   8,
+   12
+  ],
+  "H_source": "battery-duration source VERIFY-pending; 4/8/12 default",
+  "folds": "era-anchored, identical to model.py"
+ },
+ "labels": {
+  "4": {
+   "events": 107,
+   "base_rate": 0.147,
+   "model_caught10": 3,
+   "model_caught30": 9,
+   "climatology_caught10": 2,
+   "climatology_caught30": 3,
+   "persistence_caught10": 2,
+   "persistence_caught30": 7
+  },
+  "8": {
+   "events": 30,
+   "base_rate": 0.041,
+   "model_caught10": 3,
+   "model_caught30": 3,
+   "climatology_caught10": 0,
+   "climatology_caught30": 0,
+   "persistence_caught10": 1,
+   "persistence_caught30": 2
+  },
+  "12": {
+   "events": 14,
+   "base_rate": 0.019,
+   "model_caught10": 0,
+   "model_caught30": 2,
+   "climatology_caught10": 0,
+   "climatology_caught30": 0,
+   "persistence_caught10": 0,
+   "persistence_caught30": 0
+  }
+ },
+ "customer_hours": {
+  "mae_model": 6734,
+  "mae_persistence": 5901,
+  "mae_climatology": 6736,
+  "median_day_customer_hours": 4158,
+  "note": "predicted on log1p scale, expm1'd; persistence = yesterday's customer-hours"
+ }
+}

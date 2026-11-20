@@ -1,0 +1,340 @@
+URL: https://www.edweek.org/technology/white-house-honors-ai-challenge-winners-as-tech-backlash-grows/2026/06
+STATUS: 200
+
+Share article
+Remove
+Save to favorites
+Save to favorites
+Print
+Email
+Facebook
+LinkedIn
+Twitter
+Copy URL
+The White House announced the winners of its first
+Presidential AI Challenge
+, a nationwide competition aimed to spur students and teachers to solve problems in their schools and communities using artificial intelligence.
+The student winners’ projects ranged from providing homework help and tackling bullying to assisting visually impaired people. Meanwhile, the teacher winners’ projects focused on introducing students to AI concepts through topics they’re already learning about.
+“It is wonderful to see this very impressive group of innovators at the White House,” first lady Melania Trump said at the
+Presidential AI Challenge National Awards Ceremony
+at the White House on June 9. “I’m proud that you represent the best of America. You are our future.
+“You saw AI’s potential and created ideas that will shape America’s future in many areas, including healthcare, nutrition, public safety, and beyond,” she said.
+The
+Presidential AI Challenge
+, announced in August, invited K-12 students and educators to “solve real-world problems in their communities using AI-powered solutions.” More than 20,000 students participated across all 50 states, the District of Columbia, Puerto Rico, and 49 Department of Defense schools in 10 countries, according to the White House.
+Student participants had to create a proposal for how AI technologies could be applied to address a community problem, or build a solution with AI that can help address that problem. Educators had to propose new and unique ways to teach an AI concept to their students or create an AI tool to manage an aspect of their classrooms that couldn’t be completed without the emerging technology.
+Ed-tech experts applauded the challenge for providing an opportunity for students and teachers to find creative ways to use AI to solve problems.
+“What it motivated, generally speaking, is something that I was excited to see, and that is getting students to actually start doing something,” said Karim Meghji, the president and CEO of CodeAI, formerly Code.org, a nonprofit focused on AI and computer science education. A big part of learning about AI is getting hands-on opportunities “to tinker with the technology,” he said.
+Lisa O’Masta, the CEO of Learning.com, an ed-tech company focused on students’ digital skills, said she appreciated that the challenge “positioned all the winners as builders and problem-solvers, as opposed to users of a tool.”
+The challenge highlighted students’ “readiness to participate in the workforce, readiness to solve community problems [using] emerging technologies with judgment,” she said.
+Who Won the AI Challenge? Team Snapshots
+All winners
+Elementary
+Middle school
+High school
+Educator
+Elementary · Track 1
+Homework Helper
+An app that guides a student through their homework.
+Team:
+Aaron Gallagher, Ayden Taverna, Emma Connor, Ryker Cochran
+School:
+Alcoa Intermediate School, Alcoa, Tenn.
+▾
+Show team details
+Elementary · Track 2
+Friendzone Chatbot Bullying Prevention App
+An app that gives students a safe space to describe situations, understand their feelings, and receive advice.
+Team:
+Riva Madda, Aarna Jaiswal, Eshani Khatri, Sanuli Rathnayake, Samitha Pinnamareddy
+School:
+Community group, Aldie, Va.
+▾
+Show team details
+Middle School · Track 1
+SkillUp
+An app that helps people fix, repair, and mend things instead of discarding and buying new.
+Team:
+Viha Iyer, Arya Pratap, Shrimayi Shetty
+School:
+NorthStar Middle School, Sammamish, Wash.
+▾
+Show team details
+Middle School · Track 2
+Using AI Models to Detect Urban Blight using Street-view Images
+A tool that helps cities identify blight faster and support proactive, data-driven public safety improvements.
+Team:
+Shan Vance
+School:
+Julia Landon College Preparatory School, Jacksonville, Fla.
+▾
+Show team details
+High School · Track 1
+Utilizing Computer Vision for Hotel Room Identification in Criminal Investigations
+A tool to help investigators identify hotels from evidence images.
+Team:
+Khandakar Mahin
+School:
+Upper Darby Senior High School, Drexel Hill, Pa.
+▾
+Show team details
+High School · Track 2
+IRIS: A Low-Cost Spatiotemporal AI Framework for Visually Impaired Navigation
+A tool to help visually impaired people navigate complex urban environments.
+Team:
+Alexander Du
+School:
+North Allegheny High School, Sewickley, Pa.
+▾
+Show team details
+Educator · Track 3a
+"AI Insect Detectives": Teaching Machine Learning Through Local Entomology
+Teaching 2nd grade students machine learning by training AI to identify insects using Google's Teachable Machine.
+Team:
+Carrie Robledo
+School:
+Star Elementary School, Star, N.C.
+▾
+Show team details
+Educator · Track 3b
+AI-Augmented Molecular Design: An AI-Durable Module for AP Biology
+Students use AI-powered tools to predict protein structures and simulate molecular docking.
+Team:
+Bridget Blash, Regina Knowlton, An Nguyen
+School:
+Camden Catholic High School, Cherry Hill, N.J.
+▾
+Show team details
+But experts also raised concerns about whether the challenge truly taught students the foundational concepts they need to be responsible users and builders of AI.
+First lady Melania Trump poses with award winners from the Alcoa Intermediate School in Alcoa Tenn., as she hosts the inaugural Presidential AI Challenge National Champion Awards Ceremony at the White House on Tuesday, June 9, 2026, in Washington.
+John McDonnell/AP
+“Many of the applications were on sensitive topics, things that would actually require students to understand some important pieces: privacy, bias, accuracy, human oversight,” said O’Masta. She questioned whether students fully examined the potential risks and unintended consequences of AI use.
+“We have to spend the time and make sure that the administration focuses on making sure that these kids are understanding the ethics and the responsible aspect of this,” she said.
+While hands-on experience is important, it should be paired with foundational knowledge, said Meghji.
+“How do we learn about physics? We read a book, and then we go throw rocks up in the air, right?” Meghji said. “I feel like we threw rocks up in the air with the challenge. The question is: Did we connect it to foundational learning?”
+The White House declined to comment on broader concerns about the challenge and AI literacy. However, the
+guidebook for participating in the Presidential AI Challenge
+included questions that require students to think about how their use of AI is appropriate and responsible.
+See Also
+Open image caption
+Close image caption
+Nathali Hernandez, left, and Zoe Estrella Quiroz use AI tools to design a program to direct a robot named Dash to follow a path on a grid. The 4th graders worked together in a computer applications class at Dr. Martin Luther King Jr. School No. 6 in Passaic, N.J., on Oct. 14, 2025. A growing number of  school districts are emphasizing the development of AI literacy.
+Erica S. Lee for Education Week
+Artificial Intelligence
+'It's Not Magic': How These Schools Are Teaching AI Literacy
+Lauraine Langreo
+,
+October 20, 2025
+•
+9 min read
+Remove
+Save to favorites
+EdWeek Research Center data show that many students are already being taught
+AI literacy
+.
+Nearly 8 in 10 educators said high school students in their district are receiving lessons on what AI is and how to use it responsibly, according to
+a nationally representative survey
+of 499 teachers, principals, and district leaders conducted in December and January. Seventy-three percent said the same for students in 6th through 8th grades.
+Trump administration’s push for AI comes amid screen time concerns
+The Presidential AI Challenge is part of a broader effort by the White House to support AI integration into K-12 education.
+President Donald Trump signed
+an executive order
+last year instructing federal agencies to take steps to teach students how to use
+AI, train teachers to incorporate it into their work
+, and partner with the private sector to develop relevant programs in schools.
+At a White House event in March, billed as a
+global summit focused on AI in education, Melania Trump described a future
+in which children would be taught classical studies by an always available and ever patient robot named Plato.
+AI and U.S. competitiveness in that sector have been a major focus of the Trump administration.
+But not all Republicans appear to share the White House’s enthusiasm.
+U.S. Sen. Tommy Tuberville, R-Ala., along with U.S. Sen. Lisa Blunt Rochester, D-Del., has requested that the Government Accountability Office investigate the use of AI in schools—specifically on student achievement, teacher professional development, and special education.
+See Also
+Special Report
+Why Schools Need Tech. And Why They Don’t
+April 20, 2026
+Lawmakers in states led by both parties have been pushing for more regulation of AI in schools. For example, Utah recently passed a law that prohibits using AI for grading and for making “essential decisions” about students.
+And in May, the U.S. surgeon general’s office (there is currently no permanent surgeon general) issued
+an advisory warning about excessive screen use among young people
+. It pointed to kids using AI-powered chatbots for companionship as being harmful to their physical and mental well-being.
+Separately, Republican Sens. Ted Cruz of Texas and Josh Hawley of Missouri
+are pushing to regulate AI chatbots
+and restrict
+how children can access and use them
+.
+These efforts to curb kids’ access to AI come against the backdrop of
+a broader backlash against technology in schools
+as parents raise concerns over the amount of time their kids are spending on screens in the classroom.
+Lauraine Langreo
+Follow
+Unfollow
+Staff Writer
+,
+Education Week
+Lauraine Langreo is an Education Week staff writer, covering education technology, student well-being, and college and workforce readiness.
+twitter
+email
+linkedin
+Arianna Prothero
+Follow
+Unfollow
+Assistant Editor
+,
+Education Week
+Arianna Prothero covers technology, student well-being, and the intersection of the two for Education Week.
+twitter
+email
+linkedin
+Related Tags:
+Federal Policy
+Digital Learning
+Digital/AI Literacy
+Students & AI
+
+--- LINKS ---
+/
+?view=register
+http://www.edweek.org/the-state-of-teaching
+http://www.topschooljobs.org
+https://edw.link/VirtualCareerFair
+https://marketbrief.edweek.org/
+https://marketbrief.edweek.org/about/member-benefits/?intc=mktbf-footer
+https://orise.orau.gov/ai-challenge/documents/2025-presidential-ai-challenge-guidebook.pdf
+https://recruiters.topschooljobs.org/
+https://twitter.com/AriannaProthero
+https://twitter.com/educationweek
+https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.edweek.org%2Ftechnology%2Fwhite-house-honors-ai-challenge-winners-as-tech-backlash-grows%2F2026%2F06&text=White%20House%20Honors%20AI%20Challenge%20Winners%20as%20Tech%20Backlash%20Grows
+https://twitter.com/laurainegenota
+https://www.ai.gov/initiatives/presidential-challenge
+https://www.commerce.senate.gov/press/rep/release/cruz-schatz-curtis-schiff-introduce-new-bill-giving-parents-control-over-kids-ai-chatbot-use/
+https://www.edweek.org/
+https://www.edweek.org/Q-and-As
+https://www.edweek.org/about/
+https://www.edweek.org/about/our-organization
+https://www.edweek.org/about/our-people
+https://www.edweek.org/about/our-story
+https://www.edweek.org/about/our-supporters
+https://www.edweek.org/advertise
+https://www.edweek.org/advertise/
+https://www.edweek.org/by/arianna-prothero
+https://www.edweek.org/by/grace-jiang
+https://www.edweek.org/by/jennifer-vilcarino
+https://www.edweek.org/by/lauraine-langreo
+https://www.edweek.org/by/sarah-schwartz
+https://www.edweek.org/careers/
+https://www.edweek.org/contact/
+https://www.edweek.org/contact/#contact-the-newsroom
+https://www.edweek.org/contact/#customer-service
+https://www.edweek.org/digital-ai-literacy
+https://www.edweek.org/digital-learning
+https://www.edweek.org/education/opinion-blogs
+https://www.edweek.org/events/
+https://www.edweek.org/events/webinar/evaluation-beyond-the-checkbox-turning-ratings-into-teacher-growth
+https://www.edweek.org/events/webinar/from-student-trends-to-counselor-action-turning-insight-into-impact
+https://www.edweek.org/events/webinar/the-assessment-trust-crisis-how-to-measure-learning-in-the-age-of-ai
+https://www.edweek.org/events/webinars
+https://www.edweek.org/federal-policy
+https://www.edweek.org/help/faq
+https://www.edweek.org/help/reprints-photocopies-and-licensing-of-content
+https://www.edweek.org/issue/
+https://www.edweek.org/jobs
+https://www.edweek.org/jobs/job-hunting-tips-advice
+https://www.edweek.org/leaders/
+https://www.edweek.org/leadership
+https://www.edweek.org/leadership/budget-finance
+https://www.edweek.org/leadership/equity-diversity
+https://www.edweek.org/leadership/families-the-community
+https://www.edweek.org/leadership/professional-development
+https://www.edweek.org/leadership/recruitment-retention
+https://www.edweek.org/leadership/school-climate-safety
+https://www.edweek.org/leadership/school-district-management
+https://www.edweek.org/leadership/student-absenteeism
+https://www.edweek.org/leadership/student-achievement
+https://www.edweek.org/leadership/student-well-being-movement
+https://www.edweek.org/leadership/trump-surgeon-generals-office-advises-schools-limit-screen-time/2026/05
+https://www.edweek.org/multimedia
+https://www.edweek.org/newsletters/
+https://www.edweek.org/opinion
+https://www.edweek.org/opinion/submit-a-letter-to-the-editor
+https://www.edweek.org/opinion/submit-an-opinion-essay
+https://www.edweek.org/policy-politics
+https://www.edweek.org/policy-politics/education-funding
+https://www.edweek.org/policy-politics/every-student-succeeds-act
+https://www.edweek.org/policy-politics/federal
+https://www.edweek.org/policy-politics/law-courts
+https://www.edweek.org/policy-politics/school-choice-charters
+https://www.edweek.org/policy-politics/standards-accountability
+https://www.edweek.org/policy-politics/states
+https://www.edweek.org/policy-terms/privacy
+https://www.edweek.org/policy-terms/terms-of-use
+https://www.edweek.org/pro-access/
+https://www.edweek.org/products/resources
+https://www.edweek.org/products/subscriptions
+https://www.edweek.org/products/whitepaper/leading-ai-in-schools-5-practical-steps-for-educators
+https://www.edweek.org/products/whitepapers
+https://www.edweek.org/research-center/
+https://www.edweek.org/research-center/custom-research
+https://www.edweek.org/special-reports
+https://www.edweek.org/sponsor/
+https://www.edweek.org/sponsor/scribd/the-real-lesson-from-students-trust-is-the-new-premium
+https://www.edweek.org/students-ai
+https://www.edweek.org/teaching-learning
+https://www.edweek.org/teaching-learning/assessment
+https://www.edweek.org/teaching-learning/college-workforce-readiness
+https://www.edweek.org/teaching-learning/curriculum
+https://www.edweek.org/teaching-learning/early-childhood
+https://www.edweek.org/teaching-learning/english-learners
+https://www.edweek.org/teaching-learning/mathematics
+https://www.edweek.org/teaching-learning/reading-literacy
+https://www.edweek.org/teaching-learning/science
+https://www.edweek.org/teaching-learning/social-studies
+https://www.edweek.org/teaching-learning/special-education
+https://www.edweek.org/teaching-learning/teacher-preparation
+https://www.edweek.org/teaching-learning/teaching
+https://www.edweek.org/teaching-learning/teaching-profession
+https://www.edweek.org/technology
+https://www.edweek.org/technology/ai-literacy-explained/2023/05
+https://www.edweek.org/technology/are-ai-literacy-lessons-now-the-norm-what-new-survey-data-show/2026/03
+https://www.edweek.org/technology/artificial-intelligence
+https://www.edweek.org/technology/can-ai-take-on-the-grunt-work-so-educators-can-focus-on-student-learning/2026/11
+https://www.edweek.org/technology/classroom-technology
+https://www.edweek.org/technology/data-privacy-cybersecurity
+https://www.edweek.org/technology/ed-tech-policy
+https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11
+https://www.edweek.org/technology/is-ai-good-or-bad-for-learning-the-answer-isnt-so-simple/2026/11
+https://www.edweek.org/technology/it-infrastructure-management
+https://www.edweek.org/technology/its-not-magic-how-these-schools-are-teaching-ai-literacy/2025/10
+https://www.edweek.org/technology/lawsuit-blames-a-school-issued-chromebook-for-students-mental-health-crisis/2026/11
+https://www.edweek.org/technology/melania-trump-issues-an-ai-challenge-for-students-will-it-help-build-ai-literacy/2025/09
+https://www.edweek.org/technology/opinion-you-can-use-ai-to-create-assessments-in-a-snap-you-shouldnt/2026/11
+https://www.edweek.org/technology/personalized-learning
+https://www.edweek.org/technology/the-ed-tech-backlash-is-here-what-it-means-for-schools/2026/04
+https://www.edweek.org/technology/trump-wants-teachers-trained-how-to-use-ai-will-it-work/2025/04
+https://www.edweek.org/technology/what-trumps-draft-executive-order-on-ai-could-mean-for-schools/2025/04
+https://www.edweek.org/technology/why-schools-need-tech-and-why-they-dont
+https://www.edweek.org/topics
+https://www.edweek.org/trackers
+https://www.facebook.com/dialog/share?app_id=200633758294132&display=popup&href=https%3A%2F%2Fwww.edweek.org%2Ftechnology%2Fwhite-house-honors-ai-challenge-winners-as-tech-backlash-grows%2F2026%2F06
+https://www.facebook.com/edweek
+https://www.frontlineeducation.com/
+https://www.instagram.com/educationweek/
+https://www.instructure.com/k-12
+https://www.k12dive.com/news/proposal-to-ban-ai-companions-for-minors-advances-in-senate/819239/
+https://www.linkedin.com/company/edweek
+https://www.linkedin.com/in/arianna-prothero-63926618
+https://www.linkedin.com/in/laurainegl/
+https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fwww.edweek.org%2Ftechnology%2Fwhite-house-honors-ai-challenge-winners-as-tech-backlash-grows%2F2026%2F06&mini=true&title=White%20House%20Honors%20AI%20Challenge%20Winners%20as%20Tech%20Backlash%20Grows&summary=Students%20and%20teachers%20submitted%20projects%20that%20use%20AI%20to%20solve%20problems%20in%20their%20schools%20and%20communities.&source=Education%20Week
+https://www.powerschool.com/?utm_campaign=perslearn&utm_source=edweek&utm_medium=paid&utm_content=edweek_webinar_registration&utm_term=fr146
+https://www.topschooljobs.org/
+https://www.topschooljobs.org/jobs/
+https://www.topschooljobs.org/jobs/administrator/
+https://www.topschooljobs.org/jobs/principal/
+https://www.topschooljobs.org/jobs/support-staff
+https://www.topschooljobs.org/jobs/teaching/
+https://www.topschooljobs.org/newalert/
+https://www.whitehouse.gov/briefings-statements/2026/03/first-lady-melania-trump-convenes-record-45-nations-at-the-white-house-and-introduces-american-built-humanoid/
+https://www.youtube.com/educationweek
+https://www.youtube.com/watch?v=zjPGuY5IPVo
+javascript:window.print()
+mailto:?body=White%20House%20Honors%20AI%20Challenge%20Winners%20as%20Tech%20Backlash%20Grows%0A%0Ahttps%3A%2F%2Fwww.edweek.org%2Ftechnology%2Fwhite-house-honors-ai-challenge-winners-as-tech-backlash-grows%2F2026%2F06%0A%0AStudents%20and%20teachers%20submitted%20projects%20that%20use%20AI%20to%20solve%20problems%20in%20their%20schools%20and%20communities.
+mailto:aprothero@educationweek.org
+mailto:llangreo@educationweek.org

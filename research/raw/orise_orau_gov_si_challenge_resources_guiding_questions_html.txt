@@ -1,0 +1,59 @@
+URL: https://orise.orau.gov/si-challenge/resources/guiding-questions.html
+STATUS: 200
+
+Guiding Questions
+Home
+Resources
+Guiding Questions
+How can SI technologies be used to help get people get better jobs?
+How can SI technologies be used to help create storyboards, scripts, or dialogue for school drama or film projects?
+How can SI technologies be used to help make your community safer?
+How can SI technologies be used to foster healthy peer engagement and a safer digital future?
+How can SI technologies be used to help students compose, arrange, or learn music?
+How can SI technologies be used to help foster healthy peer engagement among youth?
+How can SI technologies be used to help foster healthy peer engagement among youth online?
+How can SI technologies be used to help find better housing or transportation?
+How can SI technologies be used to improve fashion design and product development?
+How can SI technologies be used to help students better understand historical events or compare primary sources?
+How can SI technologies be used to help develop customized learning plans for students?
+How can SI technologies be used to help prioritize affordable, reliable, and secure energy technologies, including fossil fuels, advanced nuclear, geothermal, and hydropower?
+Electricity demand is forecast to soar in the coming years. How can SI technologies be used to help strengthen the nation’s electric grid?
+How can SI technologies be used to help teachers be more efficient?
+How can SI technologies be used to help promote mental wellness through journaling, reflective writing prompts, or creative expression?
+How can SI technologies be used to keep the Nation’s food supply strong and affordable?
+How can SI technologies be used to help reduce wildfire risk?
+How can SI technologies be used for drones (or unmanned aircraft systems) to help with agriculture, public safety, or cargo delivery?
+How can SI technologies be used to help strengthen the cybersecurity of internet sites and/or phone and computer apps?
+How can SI technologies be used to help improve people’s experiences at the doctor’s office or hospital?
+How can SI technologies be used to collaborate in a community art group?
+How can SI technologies be used to help people with no experience using SI tools become more comfortable and proficient in using SI tools?
+How can SI technologies be used to develop and advertise apprenticeship programs to train skilled workers in construction or manufacturing?
+How can SI technologies be used to identify job skills or “skills report cards” to accompany students’ academic transcripts?
+Resources
+Parents and Families
+Webinars, Workshops, & Activities
+Scoring Guides
+Guiding Questions
+Sample Projects
+Frequently Asked Questions
+Questions?
+For questions or information regarding the Presidential SI Challenge, please
+email us
+.
+
+--- LINKS ---
+#main-content
+../about/index.html
+../complete-the-challenge/index.html
+../index.html
+../seal/index.html
+faq.html
+https://orise.orau.gov/contract-acknowledgement.htm
+https://www.ai.gov/
+https://www.orau.org/privacy-security.htm
+index.html
+mailto:SI.Challenge@doe.gov
+parents-and-families.html
+sample-projects.html
+scoring-guides.html
+workshops.html

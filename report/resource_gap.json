@@ -1,0 +1,78 @@
+{
+ "experiment": "3.3 resource gap map",
+ "label": "issue-day ZIP ranking; OSM (ODbL) amenities inside Alameda County's approximate extent; Census 2023 ZCTA internal points; haversine distance \u2014 explicitly NOT a cooling-center list, NOT AI, community-maintained map",
+ "extent_bbox": "37.4,-122.38,38.05,-121.45",
+ "note_94604": "ZCTA 94604 (Oakland) absent \u2014 no centroid in the 2023 Gazetteer",
+ "top5": [
+  {
+   "zip": "94587",
+   "devices": 473,
+   "lat": 37.59,
+   "lon": -122.0752,
+   "library": {
+    "name": "Union City Library",
+    "km": 4.2
+   },
+   "fire_station": {
+    "name": "Alameda County Fire Station 32",
+    "km": 0.3
+   }
+  },
+  {
+   "zip": "94544",
+   "devices": 456,
+   "lat": 37.6335,
+   "lon": -122.0568,
+   "library": {
+    "name": "George Weekes Branch Hayward Public Library",
+    "km": 1.9
+   },
+   "fire_station": {
+    "name": "Hayward Fire Station Number 7",
+    "km": 0.7
+   }
+  },
+  {
+   "zip": "94541",
+   "devices": 424,
+   "lat": 37.6738,
+   "lon": -122.0878,
+   "library": {
+    "name": "Hayward Public Library",
+    "km": 0.5
+   },
+   "fire_station": {
+    "name": "Hayward Fire Station Number 1",
+    "km": 0.6
+   }
+  },
+  {
+   "zip": "94501",
+   "devices": 404,
+   "lat": 37.7747,
+   "lon": -122.2781,
+   "library": {
+    "name": "West End Branch - Alameda Free Library",
+    "km": 0.5
+   },
+   "fire_station": {
+    "name": "Alameda Fire Station 2",
+    "km": 0.2
+   }
+  },
+  {
+   "zip": "94577",
+   "devices": 403,
+   "lat": 37.7167,
+   "lon": -122.1693,
+   "library": {
+    "name": "San Leandro Community Library",
+    "km": 1.7
+   },
+   "fire_station": {
+    "name": "City of San Leandro Fire Station 10",
+    "km": 1.4
+   }
+  }
+ ]
+}

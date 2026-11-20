@@ -1,0 +1,304 @@
+{
+ "experiment": "B2/B7 LOCO on the 16 pre-registered-qualified PG&E counties",
+ "protocol": "DECISIONS 2026-11-12 B2 pre-registration (untouched: pooled model ships only if the clean 2025 comparison wins)",
+ "label": "issue-day labels, era-anchored folds, TH=10,000; internal-point tripod rule for all 16; scaled share target; leakage-safe county features",
+ "customers": {
+  "alameda": 749404,
+  "contracosta": 485326,
+  "kern": 394336,
+  "marin": 122875,
+  "monterey": 194920,
+  "nevada": 69296,
+  "placer": 191503,
+  "plumas": 18634,
+  "sacramento": 654361,
+  "sanfrancisco": 209610,
+  "sanjoaquin": 330081,
+  "sanmateo": 327316,
+  "santaclara": 844031,
+  "santacruz": 117903,
+  "solano": 187174,
+  "sonoma": 213483
+ },
+ "counts": {
+  "alameda": "06001",
+  "contracosta": "06013",
+  "kern": "06029",
+  "marin": "06041",
+  "monterey": "06053",
+  "nevada": "06057",
+  "placer": "06061",
+  "plumas": "06063",
+  "sacramento": "06067",
+  "sanfrancisco": "06075",
+  "sanjoaquin": "06077",
+  "sanmateo": "06081",
+  "santaclara": "06085",
+  "santacruz": "06087",
+  "solano": "06095",
+  "sonoma": "06097"
+ },
+ "loco": {
+  "2024": {
+   "alameda": {
+    "event_days": 8,
+    "catch10": 0.5,
+    "catch30": 0.5,
+    "mae": 2290
+   },
+   "contracosta": {
+    "event_days": 5,
+    "catch10": 0.6,
+    "catch30": 0.6,
+    "mae": 2258
+   },
+   "kern": {
+    "event_days": 4,
+    "catch10": 0.5,
+    "catch30": 0.5,
+    "mae": 1541
+   },
+   "marin": {
+    "event_days": 7,
+    "catch10": 0.429,
+    "catch30": 0.714,
+    "mae": 1407
+   },
+   "monterey": {
+    "event_days": 8,
+    "catch10": 0.625,
+    "catch30": 0.75,
+    "mae": 1328
+   },
+   "nevada": {
+    "event_days": 2,
+    "catch10": 0.5,
+    "catch30": 0.5,
+    "mae": 750
+   },
+   "placer": {
+    "event_days": 3,
+    "catch10": 0.333,
+    "catch30": 0.667,
+    "mae": 1825
+   },
+   "plumas": {
+    "event_days": 4,
+    "catch10": 0.0,
+    "catch30": 0.25,
+    "mae": 500
+   },
+   "sacramento": {
+    "event_days": 12,
+    "catch10": 0.333,
+    "catch30": 0.417,
+    "mae": 3475
+   },
+   "sanfrancisco": {
+    "event_days": 3,
+    "catch10": 0.333,
+    "catch30": 0.333,
+    "mae": 1511
+   },
+   "sanjoaquin": {
+    "event_days": 6,
+    "catch10": 0.333,
+    "catch30": 0.333,
+    "mae": 1655
+   },
+   "sanmateo": {
+    "event_days": 8,
+    "catch10": 0.625,
+    "catch30": 0.625,
+    "mae": 2040
+   },
+   "santaclara": {
+    "event_days": 10,
+    "catch10": 0.5,
+    "catch30": 0.7,
+    "mae": 4201
+   },
+   "santacruz": {
+    "event_days": 9,
+    "catch10": 0.667,
+    "catch30": 0.778,
+    "mae": 1184
+   },
+   "solano": {
+    "event_days": 6,
+    "catch10": 0.333,
+    "catch30": 0.5,
+    "mae": 1313
+   },
+   "sonoma": {
+    "event_days": 10,
+    "catch10": 0.3,
+    "catch30": 0.6,
+    "mae": 1925
+   }
+  },
+  "2025": {
+   "alameda": {
+    "event_days": 3,
+    "catch10": 0.333,
+    "catch30": 0.667,
+    "mae": 2784
+   },
+   "contracosta": {
+    "event_days": 1,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 1875
+   },
+   "kern": {
+    "event_days": 3,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 1888
+   },
+   "marin": {
+    "event_days": 0,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 1173
+   },
+   "monterey": {
+    "event_days": 9,
+    "catch10": 0.222,
+    "catch30": 0.333,
+    "mae": 1364
+   },
+   "nevada": {
+    "event_days": 3,
+    "catch10": 0.333,
+    "catch30": 0.667,
+    "mae": 831
+   },
+   "placer": {
+    "event_days": 1,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 2000
+   },
+   "plumas": {
+    "event_days": 2,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 430
+   },
+   "sacramento": {
+    "event_days": 14,
+    "catch10": 0.286,
+    "catch30": 0.429,
+    "mae": 2898
+   },
+   "sanfrancisco": {
+    "event_days": 8,
+    "catch10": 0.25,
+    "catch30": 0.5,
+    "mae": 2667
+   },
+   "sanjoaquin": {
+    "event_days": 2,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 1642
+   },
+   "sanmateo": {
+    "event_days": 7,
+    "catch10": 0.429,
+    "catch30": 0.429,
+    "mae": 1842
+   },
+   "santaclara": {
+    "event_days": 8,
+    "catch10": 0.375,
+    "catch30": 0.625,
+    "mae": 3744
+   },
+   "santacruz": {
+    "event_days": 6,
+    "catch10": 0.333,
+    "catch30": 0.333,
+    "mae": 1157
+   },
+   "solano": {
+    "event_days": 0,
+    "catch10": 0.0,
+    "catch30": 0.0,
+    "mae": 1100
+   },
+   "sonoma": {
+    "event_days": 5,
+    "catch10": 0.6,
+    "catch30": 0.6,
+    "mae": 1368
+   }
+  }
+ },
+ "pooled": {
+  "2024_all16": {
+   "events": 105,
+   "catch10": 0.448,
+   "catch30": 0.571
+  },
+  "2024_new12_clean": {
+   "events": 72,
+   "catch10": 0.444,
+   "catch30": 0.556
+  },
+  "2024_all4": {
+   "events": 33,
+   "catch10": 0.455,
+   "catch30": 0.606
+  },
+  "2025_all16": {
+   "events": 72,
+   "catch10": 0.292,
+   "catch30": 0.417
+  },
+  "2025_new12_clean": {
+   "events": 55,
+   "catch10": 0.255,
+   "catch30": 0.364
+  },
+  "2025_all4": {
+   "events": 17,
+   "catch10": 0.412,
+   "catch30": 0.588
+  },
+  "both_all16": {
+   "events": 177,
+   "catch10": 0.385,
+   "catch30": 0.508
+  },
+  "both_new12_clean": {
+   "events": 127,
+   "catch10": 0.362,
+   "catch30": 0.473
+  },
+  "both_all4": {
+   "events": 50,
+   "catch10": 0.44,
+   "catch30": 0.6
+  }
+ },
+ "event_check": {
+  "alameda": 11,
+  "contracosta": 6,
+  "kern": 7,
+  "marin": 7,
+  "monterey": 17,
+  "nevada": 5,
+  "placer": 4,
+  "plumas": 6,
+  "sacramento": 26,
+  "sanfrancisco": 11,
+  "sanjoaquin": 8,
+  "sanmateo": 15,
+  "santaclara": 18,
+  "santacruz": 15,
+  "solano": 6,
+  "sonoma": 15
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "experiment": "2.5 more signals, each one tested",
+ "label": "issue-day labels, era-anchored folds, TH=10,000; frozen design = reference",
+ "variants": {
+  "A_frozen": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364
+   }
+  },
+  "B_heat": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.375,
+     "catch30": 0.5
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364
+   }
+  },
+  "C_leaf": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364
+   }
+  },
+  "D_alert": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.455
+   }
+  },
+  "E_all": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5
+    },
+    "2025": {
+     "catch10": 0.333,
+     "catch30": 0.333
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.455
+   }
+  }
+ }
+}

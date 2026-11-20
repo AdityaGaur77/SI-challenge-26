@@ -1,0 +1,66 @@
+{
+  "schema": "outage-ahead-live-log/1",
+  "issued_at_local": "2026-11-11T00:14:57",
+  "issued_at_utc": "2026-11-11T08:14:57+00:00",
+  "phase": "manual",
+  "run_date": "2026-11-11",
+  "target_date": "2026-11-12",
+  "knowledge": "NOAA forecast pulled at issue time; public outage archive ends 2025-12-31",
+  "archive_last_date": "2025-12-31",
+  "weather_only": true,
+  "predicted_peak": 1215.0,
+  "storm_probability": 0.0,
+  "risk_level": "Moderate",
+  "risk_scale_holdout": [
+    764.4,
+    2125.0
+  ],
+  "threshold": 10000,
+  "forecast_for_target": {
+    "gust_kmh": 38.9,
+    "wind_kmh": 17.1,
+    "precip_mm": 0.0,
+    "tmax_c": 22.6,
+    "tmin_c": 13.1
+  },
+  "dry_streak_days": 9,
+  "high_and_dry": false,
+  "top5_zips": [
+    {
+      "zip": "94587",
+      "devices": 473
+    },
+    {
+      "zip": "94544",
+      "devices": 456
+    },
+    {
+      "zip": "94541",
+      "devices": 424
+    },
+    {
+      "zip": "94501",
+      "devices": 404
+    },
+    {
+      "zip": "94577",
+      "devices": 403
+    }
+  ],
+  "model_pack": {
+    "path": "src/model.pkl",
+    "sha256": "5c2f59384350bfcb"
+  },
+  "scored": {
+    "actual_peak_by_county": {
+      "alameda": 30,
+      "contracosta": 18,
+      "santaclara": 242,
+      "sonoma": 21
+    },
+    "actual_peak_alameda": 30,
+    "storm_alameda": false,
+    "source": "Cal OES Statewide Power Outages (Public View) \u2014 county layer; snapshots in data/truth/2026-11-12.json; counts only incidents inside the county",
+    "scored_at": "2026-11-13T10:37:34+00:00"
+  }
+}

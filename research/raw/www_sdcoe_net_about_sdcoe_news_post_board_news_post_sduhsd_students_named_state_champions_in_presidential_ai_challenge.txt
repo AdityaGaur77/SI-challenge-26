@@ -1,0 +1,250 @@
+URL: https://www.sdcoe.net/about-sdcoe/news/post/~board/news/post/sduhsd-students-named-state-champions-in-presidential-ai-challenge
+STATUS: 200
+
+SDUHSD Students Named State Champions in Presidential AI Challenge
+Post RSS Feeds
+SDUHSD Students Named State Champions in Presidential AI Challenge
+April
+17
+,
+2026
+Only student team from the San Diego region to earn top statewide honor for their innovative AI solution.
+Students from Canyon Crest Academy (CCA) in the San Dieguito Union High School District (SDUHSD) have been named California State Champions in the 2026
+Presidential AI Challenge
+, a national competition recognizing innovative student-developed artificial intelligence solutions to real-world challenges with their project, Resourcify. This year, more than 2,500 submissions were received nationwide, with only 328 teams recognized as state-level winners.
+11th-graders Rishi Kumar, Dhruv Bantval, Chenhao Zhang, and Saevin Hong worked on
+Resourcify
+, an AI-powered platform designed to support individuals newly experiencing homelessness. Using computer vision, the tool analyzes a user’s belongings and generates personalized recommendations based on factors such as location, weather, and budget. The platform also identifies recyclable materials that can be exchanged for income and connects users with relevant public benefits and resources. Testing demonstrated reliable object detection and practical, actionable guidance, successfully meeting the project’s core design goals.
+“Having students recognized as state champions in the Presidential AI Challenge is one of the most meaningful moments I’ve had as a teacher,” said Kevin Hare, Computer Science teacher at Canyon Crest Academy. “Resourcify is not just a strong project technically. It reflects exactly the kind of thoughtful, human-centered problem-solving we work toward in our computer science program. What this team built together shows what is possible when young people are given the tools, the challenge, and the trust to create something that matters.”
+The Presidential AI Challenge brings together K-12 students, educators, and mentors to develop AI-driven solutions that address pressing community needs while building technical skills and fostering responsible use of emerging technologies.
+As state champions, the CCA team will advance to the regional competition, where they will have the opportunity to further showcase their work alongside other top teams from across the country.
+CCA’s recognition reflects the SDUHSD’s broader commitment to academic excellence and innovation, ensuring that students are equipped with the knowledge and skills necessary to thrive in a rapidly evolving world.
+More to explore
+Search
+Clear
+Date Range
+Start date
+-
+End date
+Search
+Post RSS Feeds
+Your Donation Can Help More Students Attend 6th Grade Camp
+November
+3
+,
+2026
+Attending 6th grade camp is a once-in-a-lifetime experience. During this season of giving, you can help more kids attend Cuyamaca Outdoor School by donating to the San Diego Outdoor Education Foundation campaign now through Dec. 31.
+Helping Students and their Families Who are New to the U.S.
+November
+9
+,
+2026
+Dr. Rima Haroun uses her own experiences and her family’s story to inform how she helps build belonging for young people.
+San Diego County Hosts Newcomer Education Conference
+November
+3
+,
+2026
+The two-day event features school site visits and information sharing to support learning and belonging for students who are new to the U.S.
+Student Spotlight: Francisco
+November
+3
+,
+2026
+Francisco was selected as the JCCS student representative on the Board of Education for October because his story reflects all that Innovations Academy prides itself in offering its students – personalized learning, supportive staff, flexibility, and acceptance.
+Board Resolution Endorses November 2026 as Homeless Youth Awareness Month
+October
+29
+,
+2026
+San Diego County Board of Education recognizes Homeless Youth Awareness Month and will demonstrate its commitment to improving the educational outcomes of children and youth experiencing homelessness.
+Resources for El Niño
+October
+27
+,
+2026
+District and school leaders can find resources for school operations and support for families and students in the event of weather impacts related to El Niño.
+Load More
+
+--- LINKS ---
+#
+#fsPageContent
+/about-sdcoe
+/about-sdcoe/business
+/about-sdcoe/contact
+/about-sdcoe/county-superintendent
+/about-sdcoe/lcap
+/about-sdcoe/news
+/about-sdcoe/sdcoe-north-star
+/accessibility
+/administrative-services
+/administrative-services/business-services
+/administrative-services/business-services/district-financial-services
+/administrative-services/business-services/maintenance-and-operations
+/administrative-services/business-services/risk-management
+/administrative-services/charter-school-services
+/administrative-services/communications
+/administrative-services/event-services
+/administrative-services/grant-services
+/administrative-services/human-resources
+/administrative-services/human-resources/credentialing
+/administrative-services/human-resources/employee-evaluation
+/administrative-services/human-resources/fingerprinting
+/administrative-services/legal
+/administrative-services/media-creative
+/administrative-services/technology
+/administrative-services/technology/cybersecurity
+/administrative-services/technology/epmo
+/administrative-services/technology/infrastructure-and-cloud-services
+/administrative-services/technology/network-services
+/administrative-services/technology/peoplesoft
+/administrative-services/technology/technology-support-services
+/administrative-services/technology/technology-training
+/board-of-education
+/board-of-education/agenda-minutes
+/board-of-education/appeals-to-the-board
+/board-of-education/board-bylaws-policies-administrative-regulations
+/board-of-education/historical-board-information
+/board-of-education/student-board-members
+/board-of-education/webcasts
+/bullying-and-harassment-prevention
+/calendars
+/educatorpathways/home
+/educators
+/educators/college-career-readiness
+/educators/college-career-readiness/gspp
+/educators/college-career-readiness/professional
+/educators/college-career-readiness/students-events
+/educators/curriculum-instruction
+/educators/curriculum-instruction/computer-science
+/educators/curriculum-instruction/english-language-arts
+/educators/curriculum-instruction/environmental-literacy
+/educators/curriculum-instruction/ethnic-studies
+/educators/curriculum-instruction/health-pe
+/educators/curriculum-instruction/history-social-science
+/educators/curriculum-instruction/mathematics
+/educators/curriculum-instruction/project-clear
+/educators/curriculum-instruction/science
+/educators/curriculum-instruction/visual-and-performing-arts
+/educators/data-and-impact-center-of-excellence
+/educators/data-and-impact-center-of-excellence/assessment
+/educators/data-and-impact-center-of-excellence/calpads
+/educators/data-and-impact-center-of-excellence/evaluation
+/educators/district-assistance-and-support
+/educators/district-assistance-and-support/lcap-support
+/educators/educational-technology
+/educators/educator-preparation
+/educators/equity
+/educators/equity/grant
+/educators/instructional-materials
+/educators/library-media-services
+/educators/multi-tiered-system-of-support
+/educators/multilingual-education-and-global-achievement
+/educators/multilingual-education-and-global-achievement/multilingual-programs
+/educators/multilingual-education-and-global-achievement/oracy-toolkit
+/educators/multilingual-education-and-global-achievement/project-glad
+/educators/multilingual-education-and-global-achievement/spanish-language
+/educators/multilingual-education-and-global-achievement/world-language
+/educators/networks
+/educators/networks/improvement-networks
+/educators/outdoor-education-outreach
+/educators/p-3-alignment
+/educators/school-leadership
+/educators/state-and-federal-programs
+/educators/universal-design-for-learning
+/equity-blueprint/home
+/publicrecords
+/schools
+/schools/cuyamaca-outdoor
+/schools/davila-day
+/schools/finder
+/schools/friendship
+/schools/hope
+/schools/juvenile-court-community-schools
+/schools/juvenile-court-community-schools/jccs-nutrition-services
+/schools/juvenile-court-community-schools/jccs-pupil-services
+/schools/juvenile-court-community-schools/transcripts-and-records-requests
+/schools/linda-vista-innovation-center
+/schools/south-county-selpa-academy
+/site-map
+/special-populations
+/special-populations/american-indian-education
+/special-populations/american-indian-education/native-american-studies-model-curriculum
+/special-populations/early-education
+/special-populations/early-education/littleschoolhouse
+/special-populations/early-education/quality-preschool-initiative
+/special-populations/english-learners
+/special-populations/foster-youth
+/special-populations/homeless-education
+/special-populations/lgbtqia-youth
+/special-populations/migrant-education
+/special-populations/military-families
+/special-populations/refugee-students
+/special-populations/selpas
+/special-populations/selpas/east-county-selpa
+/special-populations/selpas/north-coastal-consortium-for-special-education-selpa
+/special-populations/selpas/north-inland-special-education-selpa
+/special-populations/selpas/scselpa
+/special-populations/special-education
+/students
+/students/attendance
+/students/attendance/suspension-expulsion
+/students/awards-competitions
+/students/awards-competitions/academic-league
+/students/awards-competitions/county-classified-school-employee-of-the-year
+/students/awards-competitions/county-teacher-of-the-year
+/students/awards-competitions/distinguished-schools
+/students/awards-competitions/national-history-day
+/students/awards-competitions/spelling-bee
+/students/community-schools
+/students/expanded-learning
+/students/health-well-being
+/students/health-well-being/children-and-youth-behavioral-health-initiative-cybhi
+/students/health-well-being/creating-opportunities-in-preventing-eliminating-suicide-copes
+/students/health-well-being/mental-health-supports
+/students/health-well-being/school-nursing
+/students/health-well-being/suicide-prevention
+/students/health-well-being/virtual-wellness-center
+/students/parent-and-community-engagement
+/students/pass-americorps
+/students/resources-guide-library
+/students/school-climate
+/students/school-climate/bullying-prevention
+/students/school-climate/human-trafficking-of-children
+/students/school-climate/teen-dating-violence-prevention
+/students/school-climate/trauma-sensitive-schools
+/students/school-counseling
+/students/school-safety
+/students/school-social-work-services
+/students/substance-abuse-prevention-education
+/students/substance-abuse-prevention-education/friday-night-live
+/students/substance-abuse-prevention-education/i-choose-my-future-video-series
+/students/whole-child-and-community-design
+/students/whole-child-and-community-design/positive-behavioral-interventions-and-supports
+/students/whole-child-and-community-design/restorative-justice-practices
+/students/whole-child-and-community-design/transformative-social-emotional-learning
+/uniform-complaint-procedures
+/work-sdcoe
+http://resourcify.db-hub.me/
+https://orise.orau.gov/ai-challenge/
+https://sdcoe.instructure.com/courses/1493/pages/global-academy-of-california
+https://sdequity.sdcoe.net/
+https://twitter.com/sandiegocoe
+https://www.facebook.com/sandiegocoe/
+https://www.finalsite.com
+https://www.instagram.com/sandiegocoe/
+https://www.linkedin.com/company/san-diego-county-office-of-education/
+https://www.sandiegolpc.org
+https://www.sdcoe.net
+https://www.sdcoe.net/about-sdcoe/contact#fs-panel-4026
+https://www.sdcoe.net/about-sdcoe/news/post/~board/news/post/board-resolution-endorses-november-2026-as-homeless-youth-awareness-month
+https://www.sdcoe.net/about-sdcoe/news/post/~board/news/post/donate-now-to-help-send-more-kids-to-6th-grade-camp
+https://www.sdcoe.net/about-sdcoe/news/post/~board/news/post/resources-for-el-nino
+https://www.sdcoe.net/about-sdcoe/news/post/~board/news/post/san-diego-county-hosts-newcomer-education-conference
+https://www.sdcoe.net/about-sdcoe/news/post/~board/news/post/student-spotlight-francisco
+https://www.sdcoe.net/about-sdcoe/sdcoe-north-star/post-inspire/~board/inspire-news/post/helping-students-and-their-families-who-are-new-to-the-us-feel-welcome
+https://www.sdcoe.net/board-of-education/agenda-minutes#fs-panel-26771
+https://www.sdcoe.net/schools/finder#fs-panel-15404
+https://www.sdcoe.net/schools/juvenile-court-community-schools/post-locations/~board/jccs-locations/post/monarch-school
+https://www.southerncoastrtac.net
+https://www.youtube.com/c/SanDiegoCountyOfficeofEducation

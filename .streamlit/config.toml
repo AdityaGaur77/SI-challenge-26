@@ -1,0 +1,9 @@
+# Theme for the Outage Ahead app: warm paper background + amber accent, to match the
+# orange/blue figures used in the submission PDF.
+[theme]
+base = "light"
+primaryColor = "#b45309"
+backgroundColor = "#fdfcf9"
+secondaryBackgroundColor = "#f4f1ea"
+textColor = "#1c1917"
+font = "sans serif"

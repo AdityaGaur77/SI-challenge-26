@@ -1,0 +1,241 @@
+URL: https://www.dodea.edu/news/press-releases/dowea-recognizes-2026-presidential-ai-challenge-state-champions
+STATUS: 200
+
+Skip to main content
+Menu
+Menu
+Schools
+Find Your School
+Regional Calendars
+Americas
+Europe
+Pacific
+Registration
+Virtual School
+Non-DoW Schools
+Parent Resources
+Education
+Accreditation
+ClassLink
+College and Career Ready
+Balanced Assessment Program
+Curriculum
+Dependents Education Council
+Digital and Virtual Learning
+DoWEA Courses
+Dual Enrollment
+Education Operations Branch
+Enrollment Management
+Partnership and Resources
+Prekindergarten
+Professional Learning
+Research Requests
+School Awards
+School Excellence Reports
+SchooLinks
+Student Awards
+Student Services
+Teachers & Administrator Awards
+Offices
+Civil Rights Program
+Equal Employment Opportunity Programs
+Executive Services
+Facilities
+Human Resources
+Information Technology
+Logistics
+Management Employee Relations
+Operations, Plans, Legislation, and Policy
+Office of General Counsel
+Office of Inspector General
+Ombuds and Resolution Services
+Procurement
+Resource Management
+Safety and Occupational Health
+Security Management
+News
+Articles
+Employee of the Quarter
+From Around DoWEA
+Press Releases
+About
+About DoWEA
+Blueprint for Continuous Improvement
+Contact Us
+Stakeholder Feedback Survey (SFS)
+Website Information
+Search
+Search
+Apply
+Search
+Search
+Apply
+Menu
+Menu
+Block - menu block main menu
+Search
+Search
+Apply
+Press Releases
+For Immediate Release
+Date: May 4, 2026
+DoWEA
+Communications
+Public Affairs Officer
+Block - menu block main menu
+DoWEA recognizes 2026 Presidential AI Challenge state champions
+Presidential AI Challenge
+Alexandria, VA —
+Student and educator teams at nine Department of War Education Activity (DoWEA) schools have been selected as state champions in the 2026 Presidential AI Challenge.
+President Trump issued an Executive Order in April 2025 establishing a national challenge to expand artificial intelligence education for America’s youth and foster early interest, confidence, and expertise in this critical field. State-level winners, determined through a competitive review of submitted projects, advance to regional competitions.
+DoWEA’s participation underscores its commitment to preparing students to solve problems by applying critical thinking and using cutting-edge technology.
+The 2026 DoWEA state champions are:
+Bob Hope Elementary School, Kadena Air Base, Japan
+Brussels Unit School, Brussels, Belgium
+Daegu Elementary School, USAG Daegu Camp George, South Korea
+Sevilla Elementary Middle School, Morón Air Base, Spain
+Sigonella Middle High School, Naval Air Station Sigonella, Italy
+Spangdahlem Middle School, Spangdahlem Air Base, Germany
+Stowers Elementary School, Fort Benning, Georgia
+Stuttgart High School, Stuttgart Military Community, Germany
+Zukeran Elementary School, Camp Foster, Okinawa, Japan
+At Sigonella Middle High School at Naval Air Station Sigonella, Italy, senior Grady Guth developed Smart Math AI as part of his Engineering Design and Development course. The tool provides real-time, step-by-step guidance to build conceptual understanding in mathematics when teacher support is unavailable. Guth surveyed peers, identified limitations in existing platforms, and built the system using HTML, CSS, and JavaScript with Google Gemini integration.
+In Okinawa, Japan, fourth graders at Zukeran Elementary School on Camp Foster created Zoe Zones, a privacy-first, browser-based tool that helps students maintain focus and readiness to learn through personalized strategies.
+At Stowers Elementary School at Fort Benning, Georgia, educators Megan Smith and Kendall Tripp led students in developing CareBot, an AI tool that helps children resolve peer conflicts.
+Students and teachers across DoWEA submitted dozens of projects focused on math instruction, writing development, language learning, news broadcasting, school safety, and other community-centered applications. Projects were evaluated on numerous criteria, including problem definition and community relevance, alignment with the President’s and his Administration’s priorities, and originality and creativity.
+State champion teams presented their work to regional panels in April. Regional winners will advance to the national finals in Washington, D.C., in June.
+DoWEA commends all participating students and educators for their innovation, collaboration, and leadership in the responsible use of AI tools.
+Related Press Releases
+Department of War Education Activity
+DoWEA
+Find Your School
+Regional Calendars
+Virtual School
+21st Century Education Facilities Specifications
+Work for DoWEA
+Office of DoWEA Policy
+School Excellence Reports (SER)
+Resources
+Department of War
+Reporting Discrimination
+Forms & Information Collections Programs
+Interactive Customer Evaluation (ICE)
+Ombudsman Program
+Sexual Harassment Awareness and Prevention
+Military OneSource
+Office of Inspector General
+DoW IT Advancement Strategy (pdf)
+Doing Business With DoWEA
+Helpful Links
+DoW CIO Accessibility Statement
+Annual AHERA Notification
+No Fear Act
+Freedom of Information Act (FOIA)
+Privacy Program
+Web Accessibility Statement
+dowea.edu
+An official website of the Department of War.
+DoWEA is a Department of War Field Activity operating under the direction, authority, and control of the Under Secretary of War for Personnel and Readiness.
+The appearance of hyperlinks does not constitute endorsement by the Department of War Education Activity (DoWEA) of non-U.S. Government sites or the information, products, or services contained therein. Although DoWEA may or may not use these sites as additional distribution channels for Department of War information, it does not exercise editorial control over all of the information that you may find at these locations. Such links are provided consistent with the stated purpose of this website.
+Open modal
+Return to top
+You are leaving DoWEA's public website!
+The appearance of hyperlinks does not constitute endorsement by the Department of War Education Activity (DoWEA) of non-U.S. Government sites or the information, products, or services contained therein. Although DoWEA may or may not use these sites as additional distribution channels for Department of War information, it does not exercise technical nor editorial control over all of the information that you may find at these locations. Such links are provided consistent with the stated purpose of this website.
+The resource you are trying to access requires CAC authentication using the DoWEA network or connection to the DoWEA network via VPN.
+https://www.dodea.edu/
+Continue to external site
+
+--- LINKS ---
+#main-content
+/about/about-dodea
+/about/blueprint-continuous-improvement
+/about/contact-us
+/about/dowea-stakeholder-feedback-survey-sfs
+/about/website-information
+/about/website-information/web-accessibility-statement
+/americas
+/education
+/education/accreditation
+/education/assessment
+/education/college-and-career-ready
+/education/curriculum
+/education/dependents-education-council
+/education/digital-and-virtual-learning
+/education/dowea-courses
+/education/education-policy-and-operations
+/education/enrollment-management
+/education/partnership-and-resources
+/education/prekindergarten-program
+/education/professional-learning
+/education/research-requests
+/education/school-awards
+/education/school-excellence-reports
+/education/student-awards
+/education/student-services
+/education/student-services/schoolinks
+/education/teachers-administrators
+/europe
+/find-your-school
+/news
+/news/around-dowea
+/news/articles
+/news/employee-quarter
+/non-dow-schools
+/offices
+/offices/civil-rights-program
+/offices/civil-rights-program/sexual-harassment-awareness-and-prevention
+/offices/equal-employment-opportunity-programs
+/offices/equal-employment-opportunity-programs/equal-employment-opportunity-reports
+/offices/executive-services
+/offices/executive-services/freedom-information-act-foia
+/offices/executive-services/privacy-program
+/offices/facilities
+/offices/facilities/21st-century-education-facilities-specifications
+/offices/facilities/annual-ahera-notification
+/offices/human-resources
+/offices/human-resources/work-dowea
+/offices/it
+/offices/it/classlink
+/offices/logistics
+/offices/management-employee-relations
+/offices/office-dowea-policy
+/offices/office-dowea-policy/information-collections-programs
+/offices/office-general-counsel
+/offices/office-inspector-general
+/offices/ombuds-resolution-services
+/offices/operations-plans-legislation-and-policy
+/offices/procurement
+/offices/procurement/doing-business-dowea
+/offices/resource-management
+/offices/safety-and-occupational-health
+/offices/security-management
+/pacific
+/parent-pathways
+/regional-calendars
+/registration
+/search
+https://dodcio.defense.gov/Portals/0/Documents/Library/FulcrumAdvStrat.pdf
+https://dodea.widen.net/content/386b5f2e-241f-4bc0-a3bb-47edafae3e77/webp/sevilla-ems-ai-way-wild.jpg
+https://dodea.widen.net/content/626ac81a-c48d-440b-a4ab-3393f02181b4/webp/bob-hope-es-ai-podcast.png
+https://dodea.widen.net/content/d4110b4b-e014-4708-bc5b-e4862b20654e/webp/zukeran-es-ai-zoe-zones.png
+https://dodea.widen.net/content/fe0f77ef-5dde-4bf7-85ac-9768873a2e1a/webp/sigonella-mhs-ai-smart-math.jpg
+https://dowcio.war.gov/508/
+https://dvhs.dodea.edu
+https://dvhs.dodea.edu/
+https://ice.disa.mil/
+https://www.dodea.edu
+https://www.dodea.edu/education/dual-enrollment
+https://www.dodea.edu/news/press-releases
+https://www.dodea.edu/regional-calendars
+https://www.facebook.com/DoWschools
+https://www.facebook.com/sharer/sharer.php?u=https://www.dodea.edu/news/press-releases/dowea-recognizes-2026-presidential-ai-challenge-state-champions&amp;amp;title=DoWEA recognizes 2026 Presidential AI Challenge state champions
+https://www.flickr.com/photos/dodeacommunications
+https://www.instagram.com/dowea_edu
+https://www.linkedin.com/company/dowea-edu
+https://www.linkedin.com/sharing/share-offsite/?url=https://www.dodea.edu/news/press-releases/dowea-recognizes-2026-presidential-ai-challenge-state-champions
+https://www.militaryonesource.mil/
+https://www.war.gov/
+https://www.youtube.com/c/dodea
+javascript:void(0)
+mailto:?subject=Shared from DoDEA: DoWEA recognizes 2026 Presidential AI Challenge state champions&body=Student and educator teams at nine Department of War Education Activity (DoWEA) schools have been selected as state champions in the 2026 Presidential AI Challenge. %0D%0A%0D%0A View this on DoDEA at: https://www.dodea.edu/news/press-releases/dowea-recognizes-2026-presidential-ai-challenge-state-champions
+mailto:communications@dodea.edu

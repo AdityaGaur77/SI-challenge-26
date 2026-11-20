@@ -1,0 +1,172 @@
+{
+  "schema": "outage-ahead-live-log/2",
+  "issued_at_local": "2026-11-12T22:59:20",
+  "issued_at_utc": "2026-11-13T06:59:20+00:00",
+  "phase": "manual",
+  "run_date": "2026-11-12",
+  "target_date": "2026-11-13",
+  "knowledge": "NOAA forecast pulled at issue time (source per county in weather_sources); public outage archive ends 2025-12-31",
+  "archive_last_date": "2025-12-31",
+  "weather_only": true,
+  "weather_sources": {
+    "alameda": "open-meteo live forecast (forecast_days=2)",
+    "contracosta": "open-meteo live forecast (forecast_days=2)",
+    "santaclara": "open-meteo live forecast (forecast_days=2)",
+    "sonoma": "open-meteo live forecast (forecast_days=2)"
+  },
+  "threshold": 10000,
+  "counties": {
+    "alameda": {
+      "county": "alameda",
+      "predicted_peak": 1745.5,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 67.7,
+      "forecast_wind_kmh": 35.3,
+      "forecast_precip_mm": 42.1,
+      "tmax_c": 16.5,
+      "tmin_c": 11.4,
+      "dry_streak_days": 0,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/model.pkl",
+        "sha256": "5c2f59384350bfcb",
+        "note": "frozen shipped model (as in the dashboard)"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        764.4,
+        2125.0
+      ]
+    },
+    "contracosta": {
+      "county": "contracosta",
+      "predicted_peak": 507.0,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 70.2,
+      "forecast_wind_kmh": 34.7,
+      "forecast_precip_mm": 33.2,
+      "tmax_c": 17.2,
+      "tmin_c": 10.0,
+      "dry_streak_days": 0,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "santaclara": {
+      "county": "santaclara",
+      "predicted_peak": 124.1,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 54.7,
+      "forecast_wind_kmh": 26.9,
+      "forecast_precip_mm": 23.7,
+      "tmax_c": 16.6,
+      "tmin_c": 11.3,
+      "dry_streak_days": 0,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "sonoma": {
+      "county": "sonoma",
+      "predicted_peak": 1519.4,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 62.3,
+      "forecast_wind_kmh": 33.8,
+      "forecast_precip_mm": 50.4,
+      "tmax_c": 15.2,
+      "tmin_c": 8.5,
+      "dry_streak_days": 0,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    }
+  },
+  "top5_zips_alameda": [
+    {
+      "zip": "94587",
+      "devices": 473
+    },
+    {
+      "zip": "94544",
+      "devices": 456
+    },
+    {
+      "zip": "94541",
+      "devices": 424
+    },
+    {
+      "zip": "94501",
+      "devices": 404
+    },
+    {
+      "zip": "94577",
+      "devices": 403
+    }
+  ],
+  "warning_source": "NWS alerts API (api.weather.gov), zones pre-registered in DECISIONS A3; wind / red-flag / fire-weather / severe-thunderstorm products only",
+  "gust_rule": "forecast gust >= 50 km/h (frozen threshold, never tuned)",
+  "scored": {
+    "actual_peak_by_county": {
+      "alameda": 30,
+      "contracosta": 18,
+      "santaclara": 241,
+      "sonoma": 21
+    },
+    "actual_peak_alameda": 30,
+    "storm_alameda": false,
+    "source": "Cal OES Statewide Power Outages (Public View) \u2014 county layer; snapshots in data/truth/2026-11-13.json; counts only incidents inside the county",
+    "scored_at": "2026-11-13T10:37:34+00:00"
+  }
+}

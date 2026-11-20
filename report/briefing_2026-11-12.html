@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Outage Ahead — Briefing 2026-11-12</title>
+<style>
+  @page { size: letter; margin: 0.55in; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; color: #1c2733; max-width: 7.1in; margin: 0 auto; }
+  .pagehead { border-bottom: 3px solid #12385b; padding-bottom: 6px; margin-bottom: 10px; }
+  .pagehead h1 { font-size: 19pt; margin: 0 0 2px; color: #12385b; }
+  .pagehead .tag { font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7a8a; }
+  h2 { font-size: 12.5pt; color: #12385b; border-bottom: 1px solid #c9d3dd; padding-bottom: 2px; }
+  h3 { font-size: 11pt; color: #12385b; margin: 10px 0 4px; }
+  .sub, .muted { color: #6b7a8a; font-size: 9pt; font-weight: normal; }
+  .banner { background: #f9e3b8; border: 1px solid #d8b84a; padding: 4px 8px; font-size: 9pt; margin: 6px 0; }
+  .banner.ok { background: #e3f2e4; border-color: #7fbf87; }
+  .hd { background: #f6d9d0; border-left: 4px solid #c0392b; padding: 4px 8px; font-size: 9.5pt; }
+  .call { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  .call td { border: 1px solid #c9d3dd; padding: 8px 10px; vertical-align: middle; }
+  .badge { color: #fff; font-weight: bold; font-size: 15pt; text-align: center; width: 1.5in; }
+  .lead { font-size: 9.5pt; color: #33475c; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .tbl th, .tbl td { border: 1px solid #c9d3dd; padding: 3px 8px; text-align: left; }
+  .tbl th { background: #eef2f7; }
+  .limits li { font-size: 9.5pt; }
+  .espend { background: #fff3cd; border: 1px solid #e0c068; padding: 4px 8px; font-size: 8.5pt; margin-top: 14px; }
+  .foot { border-top: 1px solid #c9d3dd; margin-top: 12px; padding-top: 6px; font-size: 8pt; color: #6b7a8a; }
+</style></head>
+<body>
+<div class="pagehead">
+  <div class="tag">Outage Ahead · Shift briefing · Alameda County</div>
+  <h1>Tomorrow's outage briefing</h1>
+  <div class="sub">model pack 5c2f59384350 · weather-only mode yes · issued 2026-11-11T00:14:57</div>
+</div>
+
+<h2>Tomorrow — 2026-11-12 <span class="sub">(issued 2026-11-11T00:14:57, manual)</span></h2>
+<div class='banner'>WEATHER-ONLY: the outage archive ends 2025-12-31, so this call leans on the forecast and the season, not on yesterday's tally.</div>
+<table class="call"><tr>
+  <td class="badge" style="background:#e6a817">Moderate</td>
+  <td><strong>1,215 customers</strong> expected peak out<br>
+      <span class="muted">hold-out range: 764 – 2,125</span></td>
+  <td>alert score <strong>0.00%</strong><br>
+      <span class="muted">a ranking number, <u>not</u> a calibrated chance</span></td>
+</tr></table>
+<p class="lead">Lead time, from the hold-out: the top-30 watchlist caught <strong>36%</strong> of storm days at 1 night and <strong>36%</strong> at 5 nights (11 storm days, perfect-weather test).</p>
+
+<h3>Why, in plain words</h3>
+<ul>
+  <li>Tomorrow's gusts: <strong>39 km/h</strong> · rain: <strong>0.0 mm</strong> · high 23 °C / low 13 °C</li>
+  <li>Dry streak ending tomorrow: <strong>9 days</strong></li>
+  <li>Season and the 48-hour gust envelope dominate the model's ranking; gusts lead outages by a day or two.</li>
+</ul>
+<h3>What the three most similar recorded days did</h3>
+<table class="tbl"><thead><tr><th>Date</th><th>next-day gust</th><th>dry streak</th><th>what happened</th></tr></thead>
+<tbody>
+    <tr><td>2018-09-07</td><td>39 km/h</td><td>9d</td><td>quiet — 192 out</td></tr>
+    <tr><td>2022-09-27</td><td>39 km/h</td><td>9d</td><td>quiet — 101 out</td></tr>
+    <tr><td>2025-08-23</td><td>39 km/h</td><td>8d</td><td>quiet — 331 out</td></tr></tbody></table>
+<h3>Where to look first — measured emPOWER counts</h3>
+<table class="tbl"><thead><tr><th>#</th><th>ZIP</th><th>devices</th></tr></thead>
+<tbody>
+    <tr><td>#1</td><td>94587</td><td>473</td></tr>
+    <tr><td>#2</td><td>94544</td><td>456</td></tr>
+    <tr><td>#3</td><td>94541</td><td>424</td></tr>
+    <tr><td>#4</td><td>94501</td><td>404</td></tr>
+    <tr><td>#5</td><td>94577</td><td>403</td></tr></tbody></table>
+<p class="muted">Per the public ZIP table (9,194 devices across 48 ZIPs; the county total is 9,447). ZIP 94588 is absent from the public table — a documented quirk, not an oversight to patch over.</p>
+<h3>Where to wait out the outage — nearest library &amp; fire station</h3>
+<table class="tbl"><thead><tr><th>ZIP</th><th>devices</th><th>library (haversine km)</th><th>fire station</th></tr></thead>
+<tbody>
+    <tr><td>94587</td><td>473</td><td>Union City Library (4.2 km)</td><td>Alameda County Fire Station 32 (0.3 km)</td></tr>
+    <tr><td>94544</td><td>456</td><td>George Weekes Branch Hayward Public Library (1.9 km)</td><td>Hayward Fire Station Number 7 (0.7 km)</td></tr>
+    <tr><td>94541</td><td>424</td><td>Hayward Public Library (0.5 km)</td><td>Hayward Fire Station Number 1 (0.6 km)</td></tr>
+    <tr><td>94501</td><td>404</td><td>West End Branch - Alameda Free Library (0.5 km)</td><td>Alameda Fire Station 2 (0.2 km)</td></tr>
+    <tr><td>94577</td><td>403</td><td>San Leandro Community Library (1.7 km)</td><td>City of San Leandro Fire Station 10 (1.4 km)</td></tr></tbody></table>
+<p class="muted">OpenStreetMap (ODbL, community-maintained — verify before relying on it). Libraries are day-time charge spots; fire stations are 24/7 but are <strong>not</strong> official cooling sites. This is a distance table, not a cooling-center list — the county's list is live-only; call <strong>2-1-1</strong> (833-342-5211) for current charging/cooling sites.</p>
+<h3>What this cannot do</h3>
+<ul class="limits">
+  <li>Out of scope: <strong>cause</strong> — the model says when, never why, and never advice to residents.</li>
+  <li>Weather-driven failures only; PSPS shutoffs and non-weather events are not predicted by it.</li>
+  <li>2025's grid-hardening means the same weather knocks out 2–4× fewer customers; expect both tails to move.</li>
+  <li>Hold-out numbers are perfect-weather upper bounds; live accuracy will differ.</li>
+</ul>
+<div style="border-top: 2px dashed #c9d3dd; margin: 12px 0 0; padding-top: 4px;">
+  <div class="tag">Versión en español — borrador para revisión</div>
+
+<div class="espend">BORRADOR SIN REVISIÓN — pendiente de revisión por hablante nativo (borrador automático)</div>
+<h2>Mañana — 2026-11-12</h2>
+<div class='banner'>SOLO METEOROLOGÍA: el archivo de apagones termina el 2025-12-31, así que esta llamada se apoya en el pronóstico y la estación, no en el recuento de ayer.</div>
+<table class="call"><tr>
+  <td class="badge" style="background:#e6a817">Moderate</td>
+  <td><strong>1,215 clientes</strong> esperados en el pico<br>
+      <span class="muted">rango de validación: 764 – 2,125</span></td>
+  <td>puntaje de alerta <strong>0.00%</strong><br>
+      <span class="muted">un número de clasificación, <u>no</u> una probabilidad calibrada</span></td>
+</tr></table>
+<p class="lead">Tiempo de anticipación (validación): la lista superior de 30 atrapó <strong>36%</strong> de los días de tormenta con 1 noche y <strong>36%</strong> con 5 noches (11 días de tormenta, prueba con clima perfecto).</p>
+<h3>Por qué, en palabras sencillas</h3>
+<ul>
+  <li>Ráfagas mañana: <strong>39 km/h</strong> · lluvia: <strong>0.0 mm</strong> · máx 23 °C / mín 13 °C</li>
+  <li>Racha seca que termina mañana: <strong>9 días</strong></li>
+  <li>La estación y la envolvente de ráfagas de 48 horas dominan la clasificación del modelo.</li>
+</ul>
+<h3>Los tres días registrados más parecidos</h3>
+<table class="tbl"><thead><tr><th>Fecha</th><th>ráfaga siguiente</th><th>racha seca</th><th>qué pasó</th></tr></thead>
+<tbody>
+    <tr><td>2018-09-07</td><td>39 km/h</td><td>9d</td><td>quiet — 192 out</td></tr>
+    <tr><td>2022-09-27</td><td>39 km/h</td><td>9d</td><td>quiet — 101 out</td></tr>
+    <tr><td>2025-08-23</td><td>39 km/h</td><td>8d</td><td>quiet — 331 out</td></tr></tbody></table>
+<h3>Dónde mirar primero — recuentos medidos de emPOWER</h3>
+<table class="tbl"><thead><tr><th>#</th><th>Código postal</th><th>dispositivos</th></tr></thead>
+<tbody>
+    <tr><td>#1</td><td>94587</td><td>473</td></tr>
+    <tr><td>#2</td><td>94544</td><td>456</td></tr>
+    <tr><td>#3</td><td>94541</td><td>424</td></tr>
+    <tr><td>#4</td><td>94501</td><td>404</td></tr>
+    <tr><td>#5</td><td>94577</td><td>403</td></tr></tbody></table>
+<h3>Dónde esperar el corte — biblioteca y estación de bomberos más cercanas</h3>
+<table class="tbl"><thead><tr><th>CP</th><th>dispositivos</th><th>biblioteca (km)</th><th>estación de bomberos</th></tr></thead>
+<tbody>
+    <tr><td>94587</td><td>473</td><td>Union City Library (4.2 km)</td><td>Alameda County Fire Station 32 (0.3 km)</td></tr>
+    <tr><td>94544</td><td>456</td><td>George Weekes Branch Hayward Public Library (1.9 km)</td><td>Hayward Fire Station Number 7 (0.7 km)</td></tr>
+    <tr><td>94541</td><td>424</td><td>Hayward Public Library (0.5 km)</td><td>Hayward Fire Station Number 1 (0.6 km)</td></tr>
+    <tr><td>94501</td><td>404</td><td>West End Branch - Alameda Free Library (0.5 km)</td><td>Alameda Fire Station 2 (0.2 km)</td></tr>
+    <tr><td>94577</td><td>403</td><td>San Leandro Community Library (1.7 km)</td><td>City of San Leandro Fire Station 10 (1.4 km)</td></tr></tbody></table>
+<p class="muted">OpenStreetMap (ODbL, mantenido por la comunidad — verifique antes de depender de ello). Las bibliotecas son sitios de carga de día; las estaciones de bomberos operan 24/7 pero <strong>no</strong> son sitios oficiales de enfriamiento. Esta es una tabla de distancias, no una lista de centros de enfriamiento — la lista del condado cambia con cada aviso; llame al <strong>2-1-1</strong> (833-342-5211).</p>
+<h3>Lo que esto no puede hacer</h3>
+<ul class="limits">
+  <li>Fuera de alcance: <strong>la causa</strong> — el modelo dice cuándo, nunca por qué, y nunca aconseja a los residentes.</li>
+  <li>Solo fallas por el clima; los cortes PSPS y los eventos no meteorológicos no están previstos.</li>
+  <li>El refuerzo de la red de 2025 significa 2–4× menos clientes sin luz con el mismo clima.</li>
+  <li>Los números de validación son cotas superiores (clima perfecto); en vivo serán distintos.</li>
+</ul>
+</div>
+<div class="foot">
+  Sources: DOE/ORNL EAGLE-I archive (outages, 2018-2025) · HHS emPOWER public dataset (Nov 2026) · NOAA weather via Open-Meteo (km/h).
+  Every number on this page comes from a script-written artifact (live log, zip_priority.csv, metrics.json, leadtime.json).
+  No language model writes this page — only the fixed template above. English is the controlling text; the Spanish is a draft pending native review.
+</div>
+</body></html>

@@ -1,0 +1,230 @@
+{
+ "convention": "pooled-by-events: each fold flags its own top-k; headline = sum(caught)/sum(events) over 4 counties x 2 folds",
+ "counties": [
+  "alameda",
+  "contracosta",
+  "santaclara",
+  "sonoma"
+ ],
+ "events_total": 50,
+ "pooled": {
+  "caught10_wl": {
+   "n": 50,
+   "caught": 22,
+   "rate": 0.44,
+   "ci95": [
+    0.3,
+    0.58
+   ]
+  },
+  "caught10_det": {
+   "n": 50,
+   "caught": 19,
+   "rate": 0.38,
+   "ci95": [
+    0.26,
+    0.52
+   ]
+  },
+  "caught10_pers": {
+   "n": 50,
+   "caught": 17,
+   "rate": 0.34,
+   "ci95": [
+    0.22,
+    0.48
+   ]
+  },
+  "caught10_clim": {
+   "n": 50,
+   "caught": 2,
+   "rate": 0.04,
+   "ci95": [
+    0.0,
+    0.1
+   ]
+  },
+  "caught30_wl": {
+   "n": 50,
+   "caught": 32,
+   "rate": 0.64,
+   "ci95": [
+    0.5,
+    0.76
+   ]
+  },
+  "caught30_det": {
+   "n": 50,
+   "caught": 26,
+   "rate": 0.52,
+   "ci95": [
+    0.38,
+    0.66
+   ]
+  },
+  "caught30_pers": {
+   "n": 50,
+   "caught": 19,
+   "rate": 0.38,
+   "ci95": [
+    0.24,
+    0.52
+   ]
+  },
+  "caught30_clim": {
+   "n": 50,
+   "caught": 5,
+   "rate": 0.1,
+   "ci95": [
+    0.02,
+    0.2
+   ]
+  }
+ },
+ "paired_watchlist_vs_persistence_top30": {
+  "b_model_only": 17,
+  "c_persistence_only": 4,
+  "both": 15,
+  "neither": 14,
+  "diff_pooled": 0.26,
+  "diff_ci95": [
+   0.08,
+   0.44
+  ],
+  "sign_test_p_two_sided": 0.0072
+ },
+ "false_alarm_side": {
+  "top10": {
+   "flag_days": 80,
+   "storm": 22,
+   "near_miss": 12,
+   "quiet": 46,
+   "useful_share_storm_plus_near": 0.425
+  },
+  "top30": {
+   "flag_days": 240,
+   "storm": 32,
+   "near_miss": 32,
+   "quiet": 176,
+   "useful_share_storm_plus_near": 0.267
+  }
+ },
+ "cost_view": {
+  "grid_k": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   40,
+   50,
+   60,
+   90
+  ],
+  "caught_at_k": {
+   "5": {
+    "caught": 16,
+    "of": 50,
+    "rate": 0.32
+   },
+   "10": {
+    "caught": 22,
+    "of": 50,
+    "rate": 0.44
+   },
+   "15": {
+    "caught": 28,
+    "of": 50,
+    "rate": 0.56
+   },
+   "20": {
+    "caught": 29,
+    "of": 50,
+    "rate": 0.58
+   },
+   "25": {
+    "caught": 31,
+    "of": 50,
+    "rate": 0.62
+   },
+   "30": {
+    "caught": 32,
+    "of": 50,
+    "rate": 0.64
+   },
+   "40": {
+    "caught": 34,
+    "of": 50,
+    "rate": 0.68
+   },
+   "50": {
+    "caught": 34,
+    "of": 50,
+    "rate": 0.68
+   },
+   "60": {
+    "caught": 35,
+    "of": 50,
+    "rate": 0.7
+   },
+   "90": {
+    "caught": 38,
+    "of": 50,
+    "rate": 0.76
+   }
+  },
+  "k_to_catch_half": 15,
+  "k_to_catch_most_80pct": null
+ },
+ "per_county": {
+  "alameda": {
+   "events": 11,
+   "caught30_wl": 5,
+   "caught10_wl": 4,
+   "caught30_pers": 3,
+   "caught10_pers": 3
+  },
+  "contracosta": {
+   "events": 6,
+   "caught30_wl": 5,
+   "caught10_wl": 4,
+   "caught30_pers": 2,
+   "caught10_pers": 2
+  },
+  "santaclara": {
+   "events": 18,
+   "caught30_wl": 12,
+   "caught10_wl": 9,
+   "caught30_pers": 8,
+   "caught10_pers": 6
+  },
+  "sonoma": {
+   "events": 15,
+   "caught30_wl": 10,
+   "caught10_wl": 5,
+   "caught30_pers": 6,
+   "caught10_pers": 6
+  }
+ },
+ "alameda_frozen_headline_ci": {
+  "convention": "metrics.json: ranks pooled over both hold-out years, then top-k",
+  "events": 11,
+  "catch10": {
+   "rate": 0.273,
+   "ci95": [
+    0.0,
+    0.545
+   ]
+  },
+  "catch30": {
+   "rate": 0.364,
+   "ci95": [
+    0.091,
+    0.636
+   ]
+  }
+ },
+ "seed": 0,
+ "n_boot": 10000
+}

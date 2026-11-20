@@ -1,0 +1,86 @@
+{
+ "threshold": 10000,
+ "test_years": [
+  2024,
+  2025
+ ],
+ "test_days": 728,
+ "event_days": 11,
+ "catch10": 0.273,
+ "catch30": 0.364,
+ "catch5k10": 0.065,
+ "catch5k30": 0.129,
+ "persist5k10": 0.032,
+ "persist5k30": 0.086,
+ "climatology10": 0.0,
+ "climatology30": 0.091,
+ "persist10": 0.182,
+ "persist30": 0.273,
+ "det10": 0.182,
+ "det30": 0.182,
+ "mae": 1644,
+ "rmse": 2800,
+ "peak_median": 795,
+ "peak_p90": 5425,
+ "per_year": [
+  {
+   "year": 2024,
+   "test_days": 366,
+   "event_days": 8,
+   "catch10": 0.5,
+   "catch30": 0.5,
+   "catch5k10": 0.1,
+   "catch5k30": 0.2,
+   "climatology10": 0.0,
+   "climatology30": 0.125,
+   "persist10": 0.25,
+   "persist30": 0.25,
+   "det10": 0.25,
+   "det30": 0.5,
+   "mae": 1802,
+   "rmse": 3076,
+   "mae_storm": 12971,
+   "peak_median": 1023,
+   "peak_p90": 5798
+  },
+  {
+   "year": 2025,
+   "test_days": 362,
+   "event_days": 3,
+   "catch10": 0.0,
+   "catch30": 0.333,
+   "catch5k10": 0.07,
+   "catch5k30": 0.163,
+   "climatology10": 0.0,
+   "climatology30": 0.0,
+   "persist10": 0.333,
+   "persist30": 0.333,
+   "det10": 0.0,
+   "det30": 0.0,
+   "mae": 1484,
+   "rmse": 2491,
+   "mae_storm": 9951,
+   "peak_median": 672,
+   "peak_p90": 5354
+  }
+ ],
+ "hit_days": [
+  "2024-02-03",
+  "2024-02-04",
+  "2024-07-02",
+  "2024-12-13"
+ ],
+ "missed_days": [
+  "2024-01-11",
+  "2024-03-13",
+  "2024-03-31",
+  "2024-11-05",
+  "2025-02-12",
+  "2025-02-13",
+  "2025-08-11"
+ ],
+ "risk_scale": [
+  764.422,
+  2124.9951
+ ]
+}

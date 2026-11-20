@@ -1,0 +1,378 @@
+{
+ "experiment": "B4 simpler/steadier model families",
+ "protocol": "DECISIONS 2026-11-13 Part B4 (locked before run; 2024 decides, 2025 reported after, labeled already-known, never used to choose)",
+ "counties": [
+  "alameda",
+  "contracosta",
+  "santaclara",
+  "sonoma"
+ ],
+ "budgets": [
+  10,
+  15,
+  30,
+  50
+ ],
+ "threshold": 10000,
+ "weather": "real as-issued previous_day1 forecasts; observed-weather training rows",
+ "pooled": {
+  "2024": {
+   "model": {
+    "10": {
+     "events": 33,
+     "caught": 15,
+     "catch": 0.4545,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 17,
+     "catch": 0.5152,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 18,
+     "catch": 0.5455,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5758,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "logistic": {
+    "10": {
+     "events": 33,
+     "caught": 14,
+     "catch": 0.4242,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 15,
+     "catch": 0.4545,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5758,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 21,
+     "catch": 0.6364,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "v1_logistic_c0.01": {
+    "10": {
+     "events": 33,
+     "caught": 14,
+     "catch": 0.4242,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 16,
+     "catch": 0.4848,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 18,
+     "catch": 0.5455,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 24,
+     "catch": 0.7273,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "v1_logistic_c0.1": {
+    "10": {
+     "events": 33,
+     "caught": 14,
+     "catch": 0.4242,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 15,
+     "catch": 0.4545,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5758,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 21,
+     "catch": 0.6364,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "v2_monotone_hgb": {},
+   "v3_blend": {
+    "10": {
+     "events": 33,
+     "caught": 13,
+     "catch": 0.3939,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 15,
+     "catch": 0.4545,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5758,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 22,
+     "catch": 0.6667,
+     "flags_per_county_year": 50.0
+    }
+   }
+  },
+  "2025": {
+   "model": {
+    "10": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.3529,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 10,
+     "catch": 0.5882,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7059,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "logistic": {
+    "10": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.3529,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.3529,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 7,
+     "catch": 0.4118,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 10,
+     "catch": 0.5882,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "v1_logistic_c0.01": {
+    "10": {
+     "events": 17,
+     "caught": 10,
+     "catch": 0.5882,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7059,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "v1_logistic_c0.1": {
+    "10": {
+     "events": 17,
+     "caught": 10,
+     "catch": 0.5882,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7059,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "v2_monotone_hgb": {},
+   "v3_blend": {
+    "10": {
+     "events": 17,
+     "caught": 8,
+     "catch": 0.4706,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6471,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7059,
+     "flags_per_county_year": 50.0
+    }
+   }
+  }
+ },
+ "paired_2024_k30": {
+  "v1_logistic_c0.01_vs_model": {
+   "n": 33,
+   "mcnemar": {
+    "model_only": 5,
+    "baseline_only": 5,
+    "p": 1.0
+   },
+   "variant_only": 5,
+   "base_only": 5
+  },
+  "v1_logistic_c0.1_vs_model": {
+   "n": 33,
+   "mcnemar": {
+    "model_only": 5,
+    "baseline_only": 4,
+    "p": 1.0
+   },
+   "variant_only": 5,
+   "base_only": 4
+  },
+  "v2_monotone_hgb_vs_model": {
+   "n": 0,
+   "mcnemar": {
+    "model_only": 0,
+    "baseline_only": 0,
+    "p": null
+   },
+   "variant_only": 0,
+   "base_only": 0
+  },
+  "v3_blend_vs_model": {
+   "n": 33,
+   "mcnemar": {
+    "model_only": 2,
+    "baseline_only": 1,
+    "p": 1.0
+   },
+   "variant_only": 2,
+   "base_only": 1
+  },
+  "v1_logistic_c0.01_vs_logistic": {
+   "n": 33,
+   "mcnemar": {
+    "model_only": 2,
+    "baseline_only": 3,
+    "p": 1.0
+   },
+   "variant_only": 2,
+   "base_only": 3
+  },
+  "v1_logistic_c0.1_vs_logistic": {
+   "n": 33,
+   "mcnemar": {
+    "model_only": 1,
+    "baseline_only": 1,
+    "p": 1.0
+   },
+   "variant_only": 1,
+   "base_only": 1
+  },
+  "v2_monotone_hgb_vs_logistic": {
+   "n": 0,
+   "mcnemar": {
+    "model_only": 0,
+    "baseline_only": 0,
+    "p": null
+   },
+   "variant_only": 0,
+   "base_only": 0
+  },
+  "v3_blend_vs_logistic": {
+   "n": 33,
+   "mcnemar": {
+    "model_only": 3,
+    "baseline_only": 3,
+    "p": 1.0
+   },
+   "variant_only": 3,
+   "base_only": 3
+  }
+ },
+ "v2_errors": [
+  "alameda/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "alameda/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "contracosta/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "contracosta/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "santaclara/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "santaclara/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "sonoma/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'",
+  "sonoma/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'"
+ ]
+}

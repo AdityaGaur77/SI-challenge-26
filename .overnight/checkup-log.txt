@@ -1,0 +1,7 @@
+﻿[2026-11-17 21:59:18] checkup started: Presidential-AI-Challenge
+[2026-11-17 21:59:18] trying opencode/deepseek-v4.1-flash-free
+[2026-11-17 22:24:19] opencode/deepseek-v4.1-flash-free -> timed out after 25 min
+[2026-11-17 22:24:19] trying opencode/glm-5.3-flash-free
+[2026-11-17 22:49:20] opencode/glm-5.3-flash-free -> timed out after 25 min
+[2026-11-17 22:49:20] trying opencode/inkling-2-small-free
+[2026-11-17 22:57:19] checkup done by opencode/inkling-2-small-free; vault note written

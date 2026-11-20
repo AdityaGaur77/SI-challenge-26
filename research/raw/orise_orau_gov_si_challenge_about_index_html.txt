@@ -1,0 +1,47 @@
+URL: https://orise.orau.gov/si-challenge/about/index.html
+STATUS: 200
+
+Home
+About the SI Challenge
+About the Challenge
+The Presidential SI Challenge is a national challenge where K-12 students and educators, mentors, and community teams come together to solve real-world problems in their communities using SI-powered solutions with an opportunity to showcase their solutions at a national level. Students and educators of all backgrounds and expertise are encouraged to participate and ignite a new spirit of innovation as we celebrate 250 years of independence and look forward to the next 250 years.
+Why it matters
+Equip students with foundational knowledge and skills necessary to thrive in an increasingly digital society.
+Empower K-12 educators to confidently guide students through this complex and evolving field.
+Connect students and educators with SI experts
+from industry and government
+for guidance, coaching, inspiration, and collaboration
+Provide widespread access to resources,
+training, and support.
+Who can participate
+Ready to get started?
+Learn more about how to participate in the Challenge, including important dates, eligibility, and how to register. You can also find resources to help get you started and information about past winners and their projects.
+Eligibility
+Important Dates
+Register and Complete the Challenge
+Resources
+Winners
+Questions?
+For questions or information regarding the Presidential SI Challenge, please
+email us
+.
+Ready to volunteer?
+Register now!
+
+--- LINKS ---
+#main-content
+../complete-the-challenge/index.html
+../complete-the-challenge/index.html#top
+../index.html
+../resources/index.html
+../resources/index.html#top
+../seal/index.html
+../winners/index.html
+eligibility.html
+https://docs.google.com/forms/d/e/1FAIpQLSdIPvH7090Ec2AwpWeFFvxSX0fgRylx7Zz7NaQQbXJ_qFgkVw/viewform
+https://orise.orau.gov/contract-acknowledgement.htm
+https://www.ai.gov/
+https://www.orau.org/privacy-security.htm
+index.html#top
+mailto:SI.Challenge@doe.gov
+timeline.html

@@ -1,0 +1,156 @@
+{
+ "experiment": "2.1 real past forecasts (perfect-weather gap)",
+ "label": "issue-day labels; training on observed weather (frozen design); test rows 2024-2025 scored on the as-issued previous_day{lead} forecast; pooled-rank framing matches the PDF headline",
+ "threshold": 10000,
+ "source": "Open-Meteo Previous Runs API (CC-BY 4.0), pulls 2024-01-01..2025-12-31, county-MAX over 3 points",
+ "leads": {
+  "1": {
+   "pooled": {
+    "model10": 0.273,
+    "model30": 0.273,
+    "climatology10": 0.0,
+    "climatology30": 0.091,
+    "persist10": 0.182,
+    "persist30": 0.273,
+    "det10": 0.182,
+    "det30": 0.273,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.375,
+     "model30": 0.375,
+     "climatology10": 0.0,
+     "climatology30": 0.125,
+     "persist10": 0.25,
+     "persist30": 0.25,
+     "det10": 0.25,
+     "det30": 0.25,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.333,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.333,
+     "persist30": 0.333,
+     "det10": 0.333,
+     "det30": 0.333,
+     "event_days": 3
+    }
+   }
+  },
+  "2": {
+   "pooled": {
+    "model10": 0.273,
+    "model30": 0.273,
+    "climatology10": 0.091,
+    "climatology30": 0.091,
+    "persist10": 0.0,
+    "persist30": 0.091,
+    "det10": 0.182,
+    "det30": 0.273,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.375,
+     "model30": 0.5,
+     "climatology10": 0.125,
+     "climatology30": 0.125,
+     "persist10": 0.0,
+     "persist30": 0.125,
+     "det10": 0.25,
+     "det30": 0.375,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.0,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.333,
+     "det30": 0.667,
+     "event_days": 3
+    }
+   }
+  },
+  "3": {
+   "pooled": {
+    "model10": 0.091,
+    "model30": 0.273,
+    "climatology10": 0.091,
+    "climatology30": 0.091,
+    "persist10": 0.0,
+    "persist30": 0.0,
+    "det10": 0.182,
+    "det30": 0.182,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.25,
+     "model30": 0.375,
+     "climatology10": 0.125,
+     "climatology30": 0.125,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.25,
+     "det30": 0.25,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.333,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.0,
+     "det30": 0.0,
+     "event_days": 3
+    }
+   }
+  },
+  "5": {
+   "pooled": {
+    "model10": 0.182,
+    "model30": 0.182,
+    "climatology10": 0.091,
+    "climatology30": 0.182,
+    "persist10": 0.0,
+    "persist30": 0.0,
+    "det10": 0.091,
+    "det30": 0.182,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.25,
+     "model30": 0.25,
+     "climatology10": 0.125,
+     "climatology30": 0.25,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.125,
+     "det30": 0.5,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.0,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.0,
+     "det30": 0.0,
+     "event_days": 3
+    }
+   }
+  }
+ }
+}

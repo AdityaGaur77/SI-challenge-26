@@ -1,0 +1,48 @@
+{
+ "zip_visible_devices": 9194,
+ "zip_visible_o2": 1756,
+ "zip_visible_o2_share": 0.191,
+ "median_devices_per_1k_medicare": 32.57,
+ "median_medicare_share_of_65plus": 1.1026,
+ "low_density_zips": [
+  "94613",
+  "94618",
+  "94706",
+  "94707",
+  "94720"
+ ],
+ "high_density_zips": [
+  "94603",
+  "94621"
+ ],
+ "low_medicare_coverage_zips": [
+  "94710",
+  "94720"
+ ],
+ "top5_devices": [
+  "94587",
+  "94544",
+  "94541",
+  "94501",
+  "94577"
+ ],
+ "top5_o2": [
+  "94544",
+  "94541",
+  "94587",
+  "94536",
+  "94605"
+ ],
+ "top5_overlap": [
+  "94541",
+  "94544",
+  "94587"
+ ],
+ "note": "flags are relative to the county median, not weights; an under-count flag means 'look here first', not 'adjust the count'; medicare_share_of_65plus > 100% is expected (Medicare also covers the disabled under 65), not an error",
+ "convention": "county-wide headline = 9,447 devices / 1,808 O2 (HHS emPOWER county file, Nov 2026). This audit reports the 48 ZIP-table rows = 9,194 / 1,756 (ZIP 94588 absent; small counts masked). The two layers never mix.",
+ "acs_release": "acs2024_5yr",
+ "acs_missing_zips": [
+  "94604"
+ ],
+ "zips_audited": 48
+}

@@ -1,0 +1,35 @@
+{
+ "experiment": "2.11 more test years",
+ "label": "era-anchored folds on the frozen design; 2022/2023 score the same threshold and metric family as the headline folds \u2014 no recalibration",
+ "candidates": {
+  "2022": {
+   "test_days": 365,
+   "event_days": 10,
+   "biggest_day": 78293,
+   "catch30": 0.4,
+   "catch10": 0.2,
+   "mae": 2088,
+   "scorable": true
+  },
+  "2023": {
+   "test_days": 365,
+   "event_days": 16,
+   "biggest_day": 75396,
+   "catch30": 0.375,
+   "catch10": 0.125,
+   "mae": 2631,
+   "scorable": true
+  },
+  "2024_reference": {
+   "test_days": 366,
+   "event_days": 8,
+   "biggest_day": 28382
+  },
+  "2025_reference": {
+   "test_days": 362,
+   "event_days": 3,
+   "biggest_day": 11925
+  }
+ },
+ "note": "EAGLE-I per-utility coverage changed around 2023 (2023 renames the outage column to `sum` and adds rows). Pre-2023 winters under-record mid-level events (2019-02-13: gust 103 mph + 100 mm rain -> only 569 out; not physical). If 2022/2023 event counts are consistent with 2024/2025 they may enter as extra evidence; if they are suppressed they must not join, and why is stated."
+}

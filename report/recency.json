@@ -1,0 +1,82 @@
+{
+ "experiment": "2.9 2025 recency weighting",
+ "label": "issue-day labels, perfect-weather features, frozen folds/threshold; each variant kept ONLY if held-out catch30 improves (pooled or per fold)",
+ "variants": {
+  "A_frozen": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5,
+     "mae": 1802
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1484
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364,
+    "mae": 1644
+   }
+  },
+  "B_boost2.0": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5,
+     "mae": 1832
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1522
+    }
+   },
+   "pooled": {
+    "catch10": 0.182,
+    "catch30": 0.364,
+    "mae": 1678
+   }
+  },
+  "B_boost3.0": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.375,
+     "catch30": 0.5,
+     "mae": 1839
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1495
+    }
+   },
+   "pooled": {
+    "catch10": 0.182,
+    "catch30": 0.273,
+    "mae": 1668
+   }
+  },
+  "C_year_feat": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.375,
+     "catch30": 0.5,
+     "mae": 1821
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1503
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364,
+    "mae": 1663
+   }
+  }
+ }
+}

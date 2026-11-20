@@ -1,0 +1,550 @@
+r"""Live prediction log (WIN_PLAN item A1): issue tomorrow's forecast from the real NOAA
+forecast and save it, timestamped, BEFORE the day it predicts — for ALL FOUR counties,
+with three flags side by side per county:
+
+  1. model flag   — predicted peak >= EVENT_THRESHOLD (10,000 customers)
+  2. warning flag — official NWS watch/warning/advisory known by end of issue day and
+                   covering the target day (wind / red-flag / fire-weather / severe
+                   thunderstorm), from the NWS alerts API (US gov, public domain)
+  3. gust flag    — as-issued forecast gust >= 50 km/h (the frozen gust-rule threshold)
+
+  .venv\Scripts\python.exe src\daily_log.py --phase morning   # daily scheduled run (issuance)
+  .venv\Scripts\python.exe src\daily_log.py --truth           # one Cal OES county snapshot
+                                                               # (run on a schedule, e.g. hourly)
+  .venv\Scripts\python.exe src\daily_log.py --score           # fill in actuals from snapshots
+
+Rules this script keeps:
+- Alameda uses the exact frozen shipped model (src/model.pkl) — the log records what the
+  dashboard shows, nothing more. The other three counties use a LIVE-FIT of the frozen
+  design (same features/hyperparameters/seeds, trained on the last 3 complete years),
+  plainly labeled "live-fit per-county, not shipped" — never presented as the product.
+- Warning data: api.weather.gov alerts API (public domain, US government; VERIFIED
+  2026-11-12 — zone= parameter returns a FeatureCollection). No auth. If the fetch or an
+  alert's dates cannot be parsed, the flag is null and the raw events are kept — never
+  faked. The fair-test (src/fairtest.py) uses the IEM VTEC archive; the two are
+  cross-checked in the fair test, not in the live log.
+- The archive ends 2025-12-31, so live mode is weather-only by design: outage lags are
+  known only through yesterday; weather comes from NOAA. Risk levels that depend on the
+  frozen Alameda pack are printed for Alameda; other counties report raw predicted_peak.
+- One immutable file per target date: data/live_log/<target>.json. If it exists, the run
+  exits without changing it (the first issuance is the prediction; revisions never happen).
+- Same-day outage source (VERIFIED 2026-11-12): the Cal OES "Statewide Power Outages
+  (Public View)" county layer — public, "no restrictions on public use", updated ~15 min,
+  only current values (no history), and counts only incidents located inside the county.
+  `--truth` snapshots it; `--score` fills actuals from the worst (max) snapshot on the
+  target day. PG&E is absent from ODIN today and EAGLE-I's current-year file is not yet
+  published, so this IS the same-day source — stated, with the location caveat, everywhere.
+- Weather: Open-Meteo is the primary feed (forecast + archive, CC-BY, as in the rest of the
+  pipeline). If the live forecast host is unreachable at issue time (seen once, 2026-11-12),
+  the script falls back to the NOAA NWS gridpoint forecast (api.weather.gov, US gov, public
+  domain) for today+target only, labeled per county in the log; it never silently swaps.
+"""
+import argparse
+import hashlib
+import json
+import pickle
+import re
+import sys
+import time
+import urllib.error
+from urllib.error import URLError
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from config import (COUNTIES, EVENT_THRESHOLD, FILES, FORECAST_URL, PROC, REPORT, UA,  # noqa: E402
+                    WX_URL)
+
+ROOT = Path(__file__).resolve().parent.parent
+LOG_DIR = ROOT / "data" / "live_log"
+PKL = ROOT / "src" / "model.pkl"
+
+WXAPI = ("wind_speed_10m_max", "wind_gusts_10m_max", "precipitation_sum",
+         "temperature_2m_max", "temperature_2m_min")
+WXCOLS = ("wind", "gust", "precip", "tmax", "tmin")          # model.weather_df's renaming
+
+# NWS warnings the fair test counts (wind / fire-weather / severe weather), restricted to
+# the county's forecast zones (pre-registered in the Part A3 DECISIONS entry).
+WARN_ZONES = {
+    "alameda": ("CAZ508", "CAZ510", "CAZ515"),
+    "contracosta": ("CAZ508", "CAZ510", "CAZ515"),
+    "santaclara": ("CAZ512", "CAZ513", "CAZ515", "CAZ529"),
+    "sonoma": ("CAZ503", "CAZ504", "CAZ506"),
+}
+NWS_ALERTS = "https://api.weather.gov/alerts/active?zone={zone}"
+WARN_KEYWORDS = ("wind", "red flag", "fire weather", "severe thunderstorm")
+SCHEMA = "outage-ahead-live-log/2"
+# Same-day truth: Cal OES "Statewide Power Outages (Public View)" — Power Outages by County
+# layer. Public; data.ca.gov lists "No restrictions on public use"; updated every 15 minutes
+# by the state from utility public outage maps (PG&E / SCE / SDG&E / SMUD — PG&E covers the Bay).
+# VERIFIED 2026-11-12: query returns county NAME, impacted customers, incidents; PG&E absent
+# from ODIN today, and EAGLE-I's current-year file is not yet populated, so THIS is the
+# same-day source. It holds ONLY the current reading (no history), hence snapshotting is
+# required. County counts only catch outages located inside the county — documented caveat.
+TRUTH_BASE = ("https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/"
+              "Power_Outages_(View)/FeatureServer/2/query")
+TRUTH_LAYER = ("https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/"
+               "Power_Outages_(View)/FeatureServer/2?f=json")
+TRUTH_COUNTY_NAMES = {"alameda": "ALAMEDA", "contracosta": "CONTRA COSTA",
+                      "santaclara": "SANTA CLARA", "sonoma": "SONOMA"}
+TRUTH_DIR = ROOT / "data" / "truth"
+
+
+def _open_with_retry(url, attempts=4):
+    """Transient network resets happen; bounded backoff, never fake data."""
+    last = None
+    for i in range(attempts):
+        try:
+            return urllib.request.urlopen(
+                urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60)
+        except Exception as e:
+            last = e
+            if i < attempts - 1:
+                time.sleep(5 * (i + 1))
+    raise URLError(f"after {attempts} attempts: {last}")
+
+
+def _fetch_daily(url):
+    with _open_with_retry(url) as r:
+        return json.load(r)["daily"]
+
+
+def _fetch_json(url):
+    with _open_with_retry(url) as r:
+        return json.load(r)
+
+
+def _point_max(urls):
+    """Per-day COUNTY MAX over the station tripod (identical to app._point_max / pull.weather)."""
+    out = {}
+    for url in urls:
+        w = _fetch_daily(url)
+        for i, day in enumerate(w["time"]):
+            e = out.setdefault(day, {})
+            for c, nm in zip(WXAPI, WXCOLS):
+                v = w[c][i]
+                if v is not None and (nm not in e or v > e[nm]):
+                    e[nm] = v
+    df = pd.DataFrame.from_dict(out, orient="index").dropna(how="all")
+    df.index = pd.to_datetime(df.index)
+    return df.reindex(columns=list(WXCOLS))
+
+
+def _parse_iso(s):
+    if not s:
+        return None
+    try:
+        ts = pd.Timestamp(s)
+        if ts.tzinfo is None:
+            ts = ts.tz_localize("UTC")
+        return ts
+    except Exception:
+        return None
+
+
+# ---- NWS gridpoint fallback (used only when the open-meteo live forecast host is
+# unreachable at issue time; every file says so when it is used) -----------------
+LO_TZ = ZoneInfo("America/Los_Angeles")
+_ISO_DUR = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?$")
+
+
+def _epoch_range(iso_range):
+    start, _, dur = iso_range.partition("/")
+    start_ts = _parse_iso(start)
+    days = hours = minutes = 0
+    if dur:
+        m = _ISO_DUR.match(dur)
+        if m:
+            days, hours, minutes = (int(x) if x else 0 for x in m.groups())
+    if start_ts is None:
+        return None, None
+    return start_ts, start_ts + pd.Timedelta(days=days, hours=hours, minutes=minutes)
+
+
+def _grid_unit_conv(key, uom, v):
+    u = (uom or "").lower()
+    if key in ("maxTemperature", "minTemperature"):
+        return v if "degc" in u else (v - 32) * 5 / 9          # degC else degF
+    if key in ("windSpeed", "windGust", "windChill", "apparentTemperature"):
+        return v if ("km_h" in u or "km/h" in u) else v * 3.6   # else m/s
+    if key == "quantitativePrecipitation":
+        return v if ("mm" in u or "kg_m2" in u or "kgm2" in u) else v * 25.4   # else inches
+    return v
+
+
+def _day_values(values, key, uom, day_start, day_end):
+    out = []
+    for v in values or []:
+        ran = v.get("validTime", "")
+        s, e = _epoch_range(ran)
+        if s is None:
+            continue
+        s_lo, e_lo = s.tz_convert(LO_TZ), e.tz_convert(LO_TZ)
+        if s_lo >= day_start and s_lo < day_end:
+            out.append(_grid_unit_conv(key, uom, v["value"]))
+    return out
+
+
+def _nws_daily_for_point(lat, lon, day_dates):
+    """NWS gridpoint raw grids → per-day WXCOLS for `day_dates` (local days).
+
+    Unit handling is explicit: temperatures degC/degF, speeds km/h (else m/s),
+    precipitation mm (else inches). County day = max of hourly wind/gust values, tmax/tmin
+    = max/min, precip = sum of hourly-accumulated values attributed to their interval-start
+    day (noted in the file). Missing series → NaN, never invented.
+    """
+    pts = _fetch_json(f"https://api.weather.gov/points/{lat},{lon}")
+    grid = _fetch_json(pts["properties"]["forecastGridData"])["properties"]
+    rows = {}
+    for day in day_dates:
+        ds = pd.Timestamp(day, tz=LO_TZ)
+        de = ds + pd.Timedelta(days=1)
+        row = {}
+        for key, col, how in (("maxTemperature", "tmax", "max"),
+                              ("minTemperature", "tmin", "min"),
+                              ("windSpeed", "wind", "max"),
+                              ("windGust", "gust", "max"),
+                              ("quantitativePrecipitation", "precip", "sum")):
+            prop = grid.get(key) or {}
+            vs = _day_values(prop.get("values"), key, prop.get("uom"), ds, de)
+            if col == "precip":
+                row[col] = float(sum(vs)) if vs else 0.0
+            elif vs:
+                row[col] = float(max(vs)) if how == "max" else float(min(vs))
+            else:
+                row[col] = np.nan
+        rows[pd.Timestamp(day)] = row
+    df = pd.DataFrame.from_dict(rows, orient="index")
+    return df[list(WXCOLS)]
+
+
+def _forecast_frame(pts):
+    """(df, source_label) for the tripod forecast of today+tomorrow.
+
+    Primary: Open-Meteo live forecast (documented in the README/data card).
+    Fallback when that host refuses connections (seen 2026-11-12): NOAA NWS gridpoint
+    forecast — api.weather.gov, US government, public domain. Either way the label is
+    recorded in the log file, never silently swapped.
+    """
+    today = date.today()
+    target = today + timedelta(days=1)
+    try:
+        df = _point_max([FORECAST_URL.format(lat=lat, lon=lon) for lat, lon, _ in pts])
+        return df, "open-meteo live forecast (forecast_days=2)"
+    except Exception as e:
+        per_pt = [_nws_daily_for_point(lat, lon, [today, target]) for lat, lon, _ in pts]
+        acc = per_pt[0].copy()
+        for p in per_pt[1:]:
+            for c in acc.columns:
+                acc[c] = np.nanmax(np.vstack([acc[c].values, p[c].values]), axis=0)
+        acc = pd.DataFrame(acc, columns=list(WXCOLS), index=per_pt[0].index)
+        label = (f"open-meteo live forecast unreachable at issue time ({type(e).__name__}: {e}); "
+                 f"today+target rows parsed from NOAA NWS gridpoint forecast "
+                 f"(api.weather.gov; US gov, public domain)")
+        return acc, label
+
+
+def live_warning_flag(tag, target):
+    """(flag, detail) from the LIVE NWS alerts API. flag is True/False, or None on error.
+
+    An alert counts only if it is a wind / red-flag / fire-weather / severe-thunderstorm
+    product known to the API at issue time AND its valid window covers the target day.
+    """
+    zones = WARN_ZONES[tag]
+    events, unknown_cover = [], 0
+    try:
+        for z in zones:
+            data = _fetch_json(NWS_ALERTS.format(zone=z))
+            for f in data.get("features", []):
+                p = f.get("properties", {})
+                event = p.get("event", "")
+                if not any(k in event.lower() for k in WARN_KEYWORDS):
+                    continue
+                eff = _parse_iso(p.get("onset") or p.get("effective"))
+                exp = _parse_iso(p.get("expires") or p.get("ends"))
+                t0 = pd.Timestamp(target, tz=eff.tzinfo if eff is not None else "UTC") \
+                    if eff is not None else pd.Timestamp(target, tz="UTC")
+                covers = None
+                if eff is not None and exp is not None:
+                    covers = eff < t0 + pd.Timedelta(days=1) and exp > t0
+                if covers is False:
+                    continue                     # issued now, expires before target — not a t+1 warning
+                if covers is None:
+                    unknown_cover += 1
+                events.append(dict(zone=z, event=event,
+                                   onset=p.get("onset") or p.get("effective"),
+                                   expires=p.get("expires") or p.get("ends"),
+                                   covers_target_day=covers))
+    except Exception as e:                        # never fake a warning: null + the error text
+        return None, {"error": f"{type(e).__name__}: {e}"}
+    if unknown_cover:
+        return None, {"error": "alert(s) with unparseable dates", "events": events}
+    out_ev = [e for e in events if e.get("covers_target_day") is not False]
+    return (True if out_ev else False), {"events": out_ev}
+
+
+def _weather_history_path(tag):
+    return PROC / ("weather.csv" if tag == "alameda" else f"weather_{tag}.csv")
+
+
+def _live_fit_predict_peak(M, g_full, usable):
+    """Live refit of the frozen design on the last 3 complete years (the fold rule).
+    Deterministic: same features/hyperparameters/seeds as src/model.fold(). Not the
+    shipped product — a labeled estimate for the log only."""
+    hist = g_full[(g_full.index.year <= date.today().year - 1)
+                  & (g_full.index.year >= date.today().year - 3)]
+    h = hist[hist["target"].notna()]
+    if len(h) < 60:
+        raise RuntimeError(f"live fit needs >=60 usable training rows, got {len(h)}")
+    y = h["target"].values
+    is_ev = (y >= EVENT_THRESHOLD).astype(int)
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    reg = HistGradientBoostingRegressor(max_iter=600, learning_rate=0.05, max_leaf_nodes=15,
+                                        min_samples_leaf=15, random_state=0, early_stopping=False)
+    reg.fit(h[usable], np.log1p(np.clip(y, 0, None)), sample_weight=np.where(is_ev, 5, 1.0))
+    row = g_full.loc[[g_full.index.max()]].reindex(columns=usable)
+    return float(np.expm1(reg.predict(row))[0]), int(len(h))
+
+
+def issue(phase: str) -> int:
+    import model as M
+    pk = pickle.load(open(PKL, "rb"))
+    today = date.today()
+    target = today + timedelta(days=1)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = LOG_DIR / f"{target.isoformat()}.json"
+    if out_path.exists():
+        old = json.loads(out_path.read_text())
+        print(f"already logged for {target} (issued {old['issued_at_local']}, "
+              f"phase {old['phase']}) — log is immutable, leaving it untouched")
+        return 0
+
+    counties_doc = {}
+    weather_sources = {}
+    for tag, cfg in COUNTIES.items():
+        pts = cfg["pts"]
+        tm, wx_src = _forecast_frame(pts)
+        weather_sources[tag] = wx_src
+        tgt_ts = pd.Timestamp(target)
+        if tgt_ts not in tm.index:
+            raise RuntimeError(f"forecast did not return {target} (rows: {list(tm.index)})")
+        try:
+            wxa = _point_max([WX_URL.format(lat=lat, lon=lon,
+                                             a=(today - timedelta(days=21)).isoformat(),
+                                             b=(today - timedelta(days=1)).isoformat())
+                              for lat, lon, _ in pts])
+            wx_tail = pd.concat([wxa, tm], sort=False)
+        except Exception:
+            wx_tail = tm                           # forecast window only; lags stay NaN
+        wx_all = pd.concat([M.weather_df(_weather_history_path(tag)), wx_tail], sort=False)
+        wx_all = wx_all[~wx_all.index.duplicated(keep="last")].sort_index()
+        g = M.add_features(M.daily_totals(FILES, tag).join(wx_all, how="outer"))
+        for c in WXCOLS:
+            g[c] = g[c].interpolate(limit=3)
+        row = g.loc[[tgt_ts]].reindex(columns=M.FEATS)
+        if row.empty or not row.notna().any(axis=1).iloc[0]:
+            raise RuntimeError(f"could not build a feature row for {target} ({tag})")
+
+        if tag == "alameda":
+            p = float(max(pk["clf"].predict_proba(row)[0, 1],
+                          pk["clfw"].predict_proba(row.reindex(columns=pk["wfeats"]))[0, 1]))
+            mag = float(np.expm1(pk["reg"].predict(row)[0]))
+            lo, hi = pk["risk_scale"]
+            level = "Low" if mag < lo else ("Moderate" if mag < hi else "High")
+            model_pack = {"path": "src/model.pkl",
+                          "sha256": hashlib.sha256(PKL.read_bytes()).hexdigest()[:16],
+                          "note": "frozen shipped model (as in the dashboard)"}
+            pack_extra = {"alert_score": round(p, 4), "risk_level": level,
+                          "risk_scale_holdout": [round(lo, 1), round(hi, 1)]}
+        else:
+            usable = [f for f in M.FEATS if (g["target"].notna() & g[f].notna()).any()]
+            mag, n_train = _live_fit_predict_peak(M, g, usable)
+            model_pack = {"path": None,
+                          "note": "LIVE-FIT per-county frozen design (features/seeds identical "
+                                  "to src/model.py), trained on the last 3 complete years and "
+                                  "refit at issue time — NOT the shipped product",
+                          "train_window_years": [date.today().year - 3, date.today().year - 1],
+                          "train_rows": n_train}
+            pack_extra = {"alert_score": None, "risk_level": None}
+
+        gust_f = float(tm.loc[tgt_ts, "gust"])
+        warn_flag, warn_detail = live_warning_flag(tag, target)
+
+        wxg = wx_tail.groupby(level=0).max()
+        dry = (wxg["precip"].fillna(0) < 1.0).astype(int)
+        streak = int(dry.groupby((1 - dry).cumsum()).cumsum().iloc[-1])
+        high_dry = bool(streak >= 7 and gust_f >= 40)
+
+        entry = {
+            "county": tag,
+            "predicted_peak": round(mag, 1),
+            "model_flag_ge_10k": bool(mag >= EVENT_THRESHOLD),
+            "gust_flag_ge_50": bool(gust_f >= 50),
+            "warning_flag": warn_flag,
+            "warning_detail": warn_detail,
+            "forecast_gust_kmh": round(gust_f, 1),
+            "forecast_wind_kmh": round(float(tm.loc[tgt_ts, "wind"]), 1),
+            "forecast_precip_mm": round(float(tm.loc[tgt_ts, "precip"]), 1),
+            "tmax_c": round(float(tm.loc[tgt_ts, "tmax"]), 1),
+            "tmin_c": round(float(tm.loc[tgt_ts, "tmin"]), 1),
+            "dry_streak_days": streak,
+            "high_and_dry": high_dry,
+            "weather_source": weather_sources[tag],
+            "model_pack": model_pack,
+            **pack_extra,
+        }
+        counties_doc[tag] = entry
+        print(f"  {tag:11s} peak {mag:,.0f} · gust {gust_f:.0f} km/h · "
+              f"warn {('YES' if warn_flag else ('no' if warn_flag is False else 'ERR')):3s} · "
+              f"model-flag {'YES' if entry['model_flag_ge_10k'] else 'no'}")
+
+    # top-5 device ZIPs (Alameda layer; Alameda-specific artifact — kept only where true)
+    top5 = pd.read_csv(REPORT / "zip_priority.csv").head(5)
+    zips = [{"zip": str(int(r.Zip_Code)), "devices": int(r.Power_Dependent_Devices_DME)}
+            for r in top5.itertuples()]
+
+    archive_last = M.daily_totals(FILES).index.max().date().isoformat()
+    doc = {
+        "schema": SCHEMA,
+        "issued_at_local": datetime.now().isoformat(timespec="seconds"),
+        "issued_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "phase": phase,
+        "run_date": today.isoformat(),
+        "target_date": target.isoformat(),
+        "knowledge": f"NOAA forecast pulled at issue time (source per county in weather_sources); "
+                     f"public outage archive ends {archive_last}",
+        "archive_last_date": archive_last,
+        "weather_only": True,
+        "weather_sources": weather_sources,
+        "threshold": EVENT_THRESHOLD,
+        "counties": counties_doc,
+        "top5_zips_alameda": zips,
+        "warning_source": "NWS alerts API (api.weather.gov), zones pre-registered in DECISIONS A3; "
+                          "wind / red-flag / fire-weather / severe-thunderstorm products only",
+        "gust_rule": "forecast gust >= 50 km/h (frozen threshold, never tuned)",
+        "scored": None,
+    }
+    tmp = out_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=2))
+    tmp.replace(out_path)                        # atomic: a half-written log never exists
+    print(f"logged {target} for {len(counties_doc)} counties -> {out_path.name}")
+    return 0
+
+
+def fetch_truth_counts():
+    """One snapshot from the Cal OES county outage layer. Returns a dict the caller can
+    persist: per-county {customers, incidents} + fetch/layer timestamps."""
+    names = ",".join(f"'{n}'" for n in TRUTH_COUNTY_NAMES.values())
+    params = {
+        "where": f"upper(NAME) IN ({names})",
+        "outFields": "NAME,Number_Impacted_Customers,Number_Incidents",
+        "returnGeometry": "false",
+        "f": "json",
+    }
+    data = _fetch_json(TRUTH_BASE + "?" + urllib.parse.urlencode(params))
+    try:
+        layer = _fetch_json(TRUTH_LAYER)
+        asof = layer.get("editingInfo", {}).get("lastEditDate")
+        asof_iso = (datetime.fromtimestamp(asof / 1000, tz=timezone.utc).isoformat(timespec="seconds")
+                    if asof else None)
+    except Exception:
+        asof_iso = None
+    rev = {v: k for k, v in TRUTH_COUNTY_NAMES.items()}
+    counts = {}
+    for f in data.get("features", []):
+        a = f.get("attributes", {})
+        tag = rev.get(a.get("NAME"))
+        if tag:
+            counts[tag] = {"customers": int(a.get("Number_Impacted_Customers") or 0),
+                           "incidents": int(a.get("Number_Incidents") or 0)}
+    return {
+        "fetched_at_local": datetime.now().isoformat(timespec="seconds"),
+        "fetched_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "layer_last_edit_utc": asof_iso,
+        "source": "Cal OES Statewide Power Outages (Public View) — Power Outages by County "
+                  "(ArcGIS layer 2); PG&E/SCE/SDG&E/SMUD public maps; public; updated ~15 min; "
+                  "counts only incidents located inside the county",
+        "counties": counts,
+    }
+
+
+def truth() -> int:
+    """Append one snapshot of the Cal OES county outage layer to data/truth/<today>.json."""
+    TRUTH_DIR.mkdir(parents=True, exist_ok=True)
+    snap = fetch_truth_counts()
+    if not snap["counties"]:
+        raise RuntimeError("Cal OES layer returned no county features; not writing an empty snapshot")
+    day = date.today().isoformat()
+    dst = TRUTH_DIR / f"{day}.json"
+    snap["taken_at_local"] = snap["fetched_at_local"]
+    existing = json.loads(dst.read_text()) if dst.exists() else []
+    existing.append(snap)
+    tmp = dst.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(existing, indent=2))
+    tmp.replace(dst)
+    line = " · ".join(f"{t} {c['customers']:,}" for t, c in sorted(snap["counties"].items()))
+    print(f"truth snapshot {day} @ {snap['layer_last_edit_utc']}: {line} -> {dst.name}")
+    return 0
+
+
+def truth_peak(target_iso):
+    """Max customers-out seen in the snapshots taken ON `target_iso` (the best available
+    proxy for the EAGLE-I 15-min county peak). None when no snapshot exists that day."""
+    f = TRUTH_DIR / f"{target_iso}.json"
+    if not f.exists():
+        return None
+    snaps = json.loads(f.read_text())
+    best = {}
+    for s in snaps:
+        for tag, c in s.get("counties", {}).items():
+            best[tag] = max(best.get(tag, 0), c["customers"])
+    return {t: v for t, v in best.items()}
+
+
+def score() -> int:
+    """Fill 'scored' for logs whose target day was snapshotted by `truth()`."""
+    pending = []
+    for f in sorted(LOG_DIR.glob("2*.json")):
+        doc = json.loads(f.read_text())
+        t = doc.get("target_date")
+        if not t:
+            continue
+        if doc.get("scored") is not None or date.fromisoformat(t) > date.today():
+            continue
+        peaks = truth_peak(t)
+        if not peaks:
+            pending.append(t)
+            continue
+        doc["scored"] = {
+            "actual_peak_by_county": peaks,
+            "actual_peak_alameda": peaks.get("alameda"),
+            "storm_alameda": bool(peaks.get("alameda", 0) >= EVENT_THRESHOLD),
+            "source": "Cal OES Statewide Power Outages (Public View) — county layer; "
+                      "snapshots in data/truth/%s.json; counts only incidents inside the county" % t,
+            "scored_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        f.write_text(json.dumps(doc, indent=2))
+        ap = peaks.get("alameda")
+        print(f"scored {t}: Alameda peak snapshot {ap:,} "
+              f"(predicted {doc.get('counties', {}).get('alameda', {}).get('predicted_peak')})")
+    if pending:
+        print(f"{len(pending)} log(s) still pending — no Cal OES snapshot for their target day yet: "
+              f"{', '.join(pending)}. Run `python src/daily_log.py --truth` on a schedule.")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Live next-day outage prediction log (four counties)")
+    ap.add_argument("--phase", default="manual", choices=["morning", "evening", "manual"])
+    ap.add_argument("--score", action="store_true", help="fill in actuals from the Cal OES snapshots")
+    ap.add_argument("--truth", action="store_true", help="take one Cal OES county snapshot now")
+    a = ap.parse_args()
+    if a.truth:
+        sys.exit(truth())
+    sys.exit(score() if a.score else issue(a.phase))

@@ -1,0 +1,1578 @@
+
+==============================================================================
+emPOWER county file (data/processed/empower_county.json)
+==============================================================================
+[{"NAME": "Alameda", "Medicare_Benes": 281922, "Power_Dependent_Devices_DME": 9447, "O2_Services_Any_DME": 1808, "Any_Healthcare_Srvc_Any_DME": 4975}]
+
+==============================================================================
+emPOWER ZIP table (data/processed/empower_zip.csv)
+==============================================================================
+ZIP rows: 48   ZIP-visible devices: 9,194
+Top-5 (rank starts at 1):
+  #1 94587 devices 473 share 5.1%
+  #2 94544 devices 456 share 5.0%
+  #3 94541 devices 424 share 4.6%
+  #4 94501 devices 404 share 4.4%
+  #5 94577 devices 403 share 4.4%
+Top-10 share sum: 41.8% (devices 3,843)
+Tri-Valley ZIPs present in table: ['94550', '94551', '94566', '94568', '94586'] (94588 absent by design)  devices 1,020 = 11.1% of ZIP-visible
+94541 rank: #3   O2 devices (ZIP-visible sum): 1,756
+
+==============================================================================
+EAGLE-I Alameda row counts + cadence
+==============================================================================
+Total rows 2018-2025: 242,470
+Rows 2021-2025: 162,154
+Rows per year (cadence check; 96=15-min all day, 24=hourly):
+  2018: 17,391 rows over 17391 days, median samples/day 87
+  2019: 31,611 rows over 31611 days, median samples/day 93
+  2020: 31,314 rows over 31314 days, median samples/day 91
+  2021: 30,978 rows over 30978 days, median samples/day 95
+  2022: 31,404 rows over 31404 days, median samples/day 92
+  2023: 33,110 rows over 33110 days, median samples/day 96
+  2024: 33,469 rows over 33469 days, median samples/day 96
+  2025: 33,193 rows over 33193 days, median samples/day 96
+
+==============================================================================
+Daily peaks: storm days (>=10,000) by year + key dates
+==============================================================================
+
+2024: 8 storm days (>=10,000)
+  2024-02-05  peak 28,382  samples 96  qtr-hours>500 96
+  2024-12-14  peak 20,925  samples 96  qtr-hours>500 61
+  2024-02-04  peak 20,676  samples 96  qtr-hours>500 34
+  2024-01-12  peak 15,741  samples 96  qtr-hours>500 4
+  2024-03-14  peak 14,504  samples 91  qtr-hours>500 31
+  2024-11-06  peak 13,380  samples 96  qtr-hours>500 85
+  2024-07-03  peak 12,014  samples 96  qtr-hours>500 31
+  2024-04-01  peak 11,785  samples 78  qtr-hours>500 3
+
+2025: 3 storm days (>=10,000)
+  2025-02-13  peak 11,925  samples 96  qtr-hours>500 3
+  2025-02-14  peak 11,889  samples 96  qtr-hours>500 15
+  2025-08-12  peak 10,593  samples 96  qtr-hours>500 21
+
+Median daily peak (all days 2018-2025): 622
+  peak 2024-02-03: 251  qtr-hours>500 0
+  peak 2024-02-04: 20,676  qtr-hours>500 34
+  peak 2024-01-11: 240  qtr-hours>500 0
+  peak 2024-07-02: 8,932  qtr-hours>500 61
+  peak 2024-12-13: 3,334  qtr-hours>500 18
+  peak 2024-12-14: 20,925  qtr-hours>500 61
+  peak 2024-11-05: 4,499  qtr-hours>500 17
+  peak 2024-03-13: 1,748  qtr-hours>500 3
+  peak 2024-03-31: 37  qtr-hours>500 0
+  peak 2025-02-12: 885  qtr-hours>500 19
+  peak 2025-02-13: 11,925  qtr-hours>500 3
+  peak 2025-08-11: 1,859  qtr-hours>500 9
+
+==============================================================================
+Weather (data/processed/weather.csv via model.weather_df) — key-day gusts
+==============================================================================
+  2024-02-03: gust 36 km/h  precip 9.0 mm  tmin 7 C
+  2024-02-04: gust 106 km/h  precip 37.6 mm  tmin 10 C
+  2024-02-05: gust 63 km/h  precip 13.9 mm  tmin 9 C
+  2024-01-11: gust 44 km/h  precip 0.0 mm  tmin 3 C
+  2024-01-12: gust 26 km/h  precip 0.0 mm  tmin 4 C
+  2024-12-13: gust 73 km/h  precip 4.5 mm  tmin 10 C
+  2024-12-14: gust 94 km/h  precip 44.9 mm  tmin 8 C
+  2025-02-12: gust 45 km/h  precip 10.1 mm  tmin 5 C
+  2025-02-13: gust 78 km/h  precip 52.2 mm  tmin 11 C
+  2025-02-14: gust 58 km/h  precip 3.9 mm  tmin 6 C
+  2025-08-11: gust 42 km/h  precip 0.0 mm  tmin 15 C
+  2025-08-12: gust 45 km/h  precip 0.0 mm  tmin 14 C
+  dry streak ending 2025-08-11: 90 days (precip < 1.0 mm)
+  dry streak ending 2025-08-12: 91 days (precip < 1.0 mm)
+
+==============================================================================
+report/metrics.json (frozen headline)
+==============================================================================
+{
+ "threshold": 10000,
+ "test_years": [
+  2024,
+  2025
+ ],
+ "test_days": 728,
+ "event_days": 11,
+ "catch10": 0.273,
+ "catch30": 0.364,
+ "catch5k10": 0.065,
+ "catch5k30": 0.129,
+ "persist5k10": 0.032,
+ "persist5k30": 0.086,
+ "climatology10": 0.0,
+ "climatology30": 0.091,
+ "persist10": 0.182,
+ "persist30": 0.273,
+ "det10": 0.182,
+ "det30": 0.182,
+ "mae": 1644,
+ "rmse": 2800,
+ "peak_median": 795,
+ "peak_p90": 5425,
+ "per_year": [
+  {
+   "year": 2024,
+   "test_days": 366,
+   "event_days": 8,
+   "catch10": 0.5,
+   "catch30": 0.5,
+   "catch5k10": 0.1,
+   "catch5k30": 0.2,
+   "climatology10": 0.0,
+   "climatology30": 0.125,
+   "persist10": 0.25,
+   "persist30": 0.25,
+   "det10": 0.25,
+   "det30": 0.5,
+   "mae": 1802,
+   "rmse": 3076,
+   "mae_storm": 12971,
+   "peak_median": 1023,
+   "peak_p90": 5798
+  },
+  {
+   "year": 2025,
+   "test_days": 362,
+   "event_days": 3,
+   "catch10": 0.0,
+   "catch30": 0.333,
+   "catch5k10": 0.07,
+   "catch5k30": 0.163,
+   "climatology10": 0.0,
+   "climatology30": 0.0,
+   "persist10": 0.333,
+   "persist30": 0.333,
+   "det10": 0.0,
+   "det30": 0.0,
+   "mae": 1484,
+   "rmse": 2491,
+   "mae_storm": 9951,
+   "peak_median": 672,
+   "peak_p90": 5354
+  }
+ ],
+ "hit_days": [
+  "2024-02-03",
+  "2024-02-04",
+  "2024-07-02",
+  "2024-12-13"
+ ],
+ "missed_days": [
+  "2024-01-11",
+  "2024-03-13",
+  "2024-03-31",
+  "2024-11-05",
+  "2025-02-12",
+  "2025-02-13",
+  "2025-08-11"
+ ],
+ "risk_scale": [
+  764.422,
+  2124.9951
+ ]
+}
+
+==============================================================================
+Hold-out event table (issue-day labels: the storm lands the NEXT day)
+rank/probability per src/events.py — the authoritative quote source
+==============================================================================
+--- 2024: 8 events (cold-start: 7) ---
+            rank  actual  predicted  prob%  gust_next  dry_d
+2024-02-03     1   20676      12393   94.7      106.0      0
+2024-02-04     2   28382       7969   99.1       63.0      0
+2024-07-02     3   12014       6662    0.2       43.0     39
+2024-12-13     7   20925       3773    0.3       94.0      0
+2024-11-05   115   13380        994    0.0       66.0      4
+2024-03-13   196   14504        703    0.0       68.0      2
+2024-03-31   215   11785        642    0.0       32.0      2
+2024-01-11   268   15741        507    0.0       26.0      2
+--- 2025: 3 events (cold-start: 2) ---
+            rank  actual  predicted  prob%  gust_next  dry_d
+2025-02-13    24   11889       2594    0.0       58.0      0
+2025-02-12    67   11925       1619    0.0       78.0      0
+2025-08-11   324   10593        342    0.0       45.0     91
+
+Top-10/top-30 pooled over both folds (watchlist) is in metrics.json; the two labels above are ISSUE days — every judge-facing sentence names the landing day instead.
+
+==============================================================================
+report/calibration.json (experiment 2.8: quote gate, Brier, quantile ranges)
+==============================================================================
+brier: model 0.0223 | climatology 0.0155 | persistence 0.0146 | BSS vs climatology -0.4387
+head bin p>=0.5: n=10 events=2 obs=0.2 pred=0.9086833708805979 wilson=[0.057, 0.51]
+head bin p>=0.7: n=8 events=2 obs=0.25 pred=0.9859763969528974 wilson=[0.071, 0.591]
+head bin p>=0.9: n=8 events=2 obs=0.25 pred=0.9859763969528974 wilson=[0.071, 0.591]
+quote gate: FAIL — quotes un-gated only if p>=0.9 bin has n>=5, observed rate inside its own Wilson CI, and BSS>0
+=> decision: raw probability quotes REMOVED from judge-facing copy; ranks + measured catch rates only; app labels the number an alert score
+2024: quantile coverage all=0.6584699453551912 events=0.25 q90>=TH=0.375 | pinball model=600.2438 global-baseline=613.0701
+2025: quantile coverage all=0.6933701657458563 events=0.0 q90>=TH=0.0 | pinball model=478.7999 global-baseline=460.8918
+
+==============================================================================
+report/leadtime.json (experiment 2.2: catch vs lead)
+==============================================================================
+lead 1 (pooled-rank): model 0.273/0.364 · det 0.182/0.182 · climatology 0.0/0.091 · persist 0.182/0.273
+    2024: model 0.5/0.5 · det 0.25/0.5
+    2025: model 0.0/0.333 · det 0.0/0.0
+lead 2 (pooled-rank): model 0.273/0.273 · det 0.182/0.273 · climatology 0.091/0.091 · persist 0.0/0.091
+    2024: model 0.375/0.375 · det 0.25/0.375
+    2025: model 0.0/0.0 · det 0.0/0.0
+lead 3 (pooled-rank): model 0.273/0.273 · det 0.273/0.273 · climatology 0.091/0.091 · persist 0.0/0.0
+    2024: model 0.375/0.5 · det 0.375/0.375
+    2025: model 0.0/0.333 · det 0.0/0.0
+lead 5 (pooled-rank): model 0.273/0.364 · det 0.182/0.273 · climatology 0.091/0.182 · persist 0.0/0.0
+    2024: model 0.375/0.5 · det 0.375/0.5
+    2025: model 0.0/0.333 · det 0.0/0.0
+lead-1 matches frozen metrics.json: {'model10': True, 'model30': True, 'climatology10': True, 'climatology30': True, 'persist10': True, 'persist30': True, 'det10': True, 'det30': True}
+=> finding: model holds ~1/3 of storm days 5 nights out vs 9% climatology; persistence collapses 27%->0% over the same range; n=11 events so the 2-3n dip is noise
+
+==============================================================================
+3.2 emPOWER vs census audit (report/empower_audit.json + empower_audit.csv)
+==============================================================================
+{
+ "zip_visible_devices": 9194,
+ "zip_visible_o2": 1756,
+ "zip_visible_o2_share": 0.191,
+ "median_devices_per_1k_medicare": 32.57,
+ "median_medicare_share_of_65plus": 1.1026,
+ "low_density_zips": [
+  "94613",
+  "94618",
+  "94706",
+  "94707",
+  "94720"
+ ],
+ "high_density_zips": [
+  "94603",
+  "94621"
+ ],
+ "low_medicare_coverage_zips": [
+  "94710",
+  "94720"
+ ],
+ "top5_devices": [
+  "94587",
+  "94544",
+  "94541",
+  "94501",
+  "94577"
+ ],
+ "top5_o2": [
+  "94544",
+  "94541",
+  "94587",
+  "94536",
+  "94605"
+ ],
+ "top5_overlap": [
+  "94541",
+  "94544",
+  "94587"
+ ],
+ "note": "flags are relative to the county median, not weights; an under-count flag means 'look here first', not 'adjust the count'; medicare_share_of_65plus > 100% is expected (Medicare also covers the disabled under 65), not an error",
+ "convention": "county-wide headline = 9,447 devices / 1,808 O2 (HHS emPOWER county file, Nov 2026). This audit reports the 48 ZIP-table rows = 9,194 / 1,756 (ZIP 94588 absent; small counts masked). The two layers never mix.",
+ "acs_release": "acs2024_5yr",
+ "acs_missing_zips": [
+  "94604"
+ ],
+ "zips_audited": 48
+}
+CSV rows: 48 | ZIP-visible devices: 9194
+median devices_per_1k_medicare: 32.57
+
+==============================================================================
+3.6 one-command county runner — Harris County TX (report/county_harris_metrics.json)
+==============================================================================
+{
+ "county": "harris",
+ "fips": "48201",
+ "test_years": [
+  2024,
+  2025
+ ],
+ "folds": [
+  {
+   "year": 2024,
+   "days": 366,
+   "event_days": 41,
+   "catch10": 0.171,
+   "catch30": 0.439,
+   "mae": 28883,
+   "peak_max": 1660703
+  },
+  {
+   "year": 2025,
+   "days": 364,
+   "event_days": 40,
+   "catch10": 0.175,
+   "catch30": 0.35,
+   "mae": 4335,
+   "peak_max": 148911
+  }
+ ],
+ "event_days": 81,
+ "catch10": 0.173,
+ "catch30": 0.395,
+ "note": "same frozen design as Alameda (era-anchored folds, TH=10,000, identical features/baselines); zero re-tuning; weather tripod = census internal point \u00b10.35\u00b0 rule; not the hand-tuned Alameda tripod",
+ "artifact": "county_harris_metrics.json"
+}
+emPOWER county layer: Harris — devices 23,638, Medicare beneficiaries 673,929, O2 4,364
+ZIP layer rows: 130 · summed devices: 23,134
+
+==============================================================================
+report/explanations.json (2.10: per-day reasons, verified on known storms)
+==============================================================================
+{
+ "experiment": "2.10 explain each forecast",
+ "label": "issue-day labels; top-3 z-score features per hold-out storm day vs the fold's training-era distribution; plain-word templates fixed by author",
+ "storm_days": [
+  {
+   "date": "2024-01-11",
+   "year": 2024,
+   "target_day": "2024-01-12",
+   "actual": 15741,
+   "top_reasons": [
+    {
+     "feature": "dry_wind_next",
+     "value": 0.0,
+     "z": -1.88,
+     "words": "wind-on-dry-fuel factor 0 (-1.9 sigma)"
+    },
+    {
+     "feature": "tmin_next",
+     "value": 3.7,
+     "z": -1.79,
+     "words": "overnight low 4 \u00b0C tomorrow (-1.8 sigma)"
+    },
+    {
+     "feature": "wind_next",
+     "value": 11.9,
+     "z": -1.76,
+     "words": "sustained wind 12 km/h tomorrow (-1.8 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-02-03",
+   "year": 2024,
+   "target_day": "2024-02-04",
+   "actual": 20676,
+   "top_reasons": [
+    {
+     "feature": "wet_wind_next",
+     "value": 5967.12,
+     "z": 5.57,
+     "words": "wind-on-wet-ground factor 5967 (+5.6 sigma)"
+    },
+    {
+     "feature": "gust_next",
+     "value": 105.8,
+     "z": 5.35,
+     "words": "gusts 106 km/h tomorrow (+5.3 sigma)"
+    },
+    {
+     "feature": "precip_next",
+     "value": 37.6,
+     "z": 4.81,
+     "words": "rain 37.6 mm tomorrow (+4.8 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-02-04",
+   "year": 2024,
+   "target_day": "2024-02-05",
+   "actual": 28382,
+   "top_reasons": [
+    {
+     "feature": "gust3max_next",
+     "value": 105.8,
+     "z": 4.58,
+     "words": "48h gust envelope 106 km/h (+4.6 sigma)"
+    },
+    {
+     "feature": "wet_wind_next",
+     "value": 3811.5,
+     "z": 3.56,
+     "words": "wind-on-wet-ground factor 3812 (+3.6 sigma)"
+    },
+    {
+     "feature": "precip3_next",
+     "value": 60.5,
+     "z": 3.4,
+     "words": "rain 60.5 mm in the 2-day window ahead (+3.4 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-03-13",
+   "year": 2024,
+   "target_day": "2024-03-14",
+   "actual": 14504,
+   "top_reasons": [
+    {
+     "feature": "gust_next",
+     "value": 68.0,
+     "z": 2.12,
+     "words": "gusts 68 km/h tomorrow (+2.1 sigma)"
+    },
+    {
+     "feature": "precip30_next",
+     "value": 211.2,
+     "z": 1.92,
+     "words": "trailing-30-day rain 211 mm (+1.9 sigma)"
+    },
+    {
+     "feature": "dry_wind_next",
+     "value": 0.0,
+     "z": -1.88,
+     "words": "wind-on-dry-fuel factor 0 (-1.9 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-03-31",
+   "year": 2024,
+   "target_day": "2024-04-01",
+   "actual": 11785,
+   "top_reasons": [
+    {
+     "feature": "dry_wind_next",
+     "value": 0.0,
+     "z": -1.88,
+     "words": "wind-on-dry-fuel factor 0 (-1.9 sigma)"
+    },
+    {
+     "feature": "doy_sin",
+     "value": 1.0,
+     "z": 1.41,
+     "words": "doy_sin = 1.0 (+1.4 sigma)"
+    },
+    {
+     "feature": "hours_roll7_mean",
+     "value": 23.75,
+     "z": 1.26,
+     "words": "7-day average outage-hours 23.8 (+1.3 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-07-02",
+   "year": 2024,
+   "target_day": "2024-07-03",
+   "actual": 12014,
+   "top_reasons": [
+    {
+     "feature": "tmax_next",
+     "value": 40.8,
+     "z": 2.99,
+     "words": "afternoon high 41 \u00b0C tomorrow (+3.0 sigma)"
+    },
+    {
+     "feature": "tmin_next",
+     "value": 21.4,
+     "z": 2.87,
+     "words": "overnight low 21 \u00b0C tomorrow (+2.9 sigma)"
+    },
+    {
+     "feature": "hours_t",
+     "value": 61.0,
+     "z": 2.85,
+     "words": "today saw 61 outage-hours (+2.8 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-11-05",
+   "year": 2024,
+   "target_day": "2024-11-06",
+   "actual": 13380,
+   "top_reasons": [
+    {
+     "feature": "gust_next",
+     "value": 65.9,
+     "z": 1.94,
+     "words": "gusts 66 km/h tomorrow (+1.9 sigma)"
+    },
+    {
+     "feature": "wind_next",
+     "value": 30.8,
+     "z": 1.77,
+     "words": "sustained wind 31 km/h tomorrow (+1.8 sigma)"
+    },
+    {
+     "feature": "gust3max_next",
+     "value": 65.9,
+     "z": 1.41,
+     "words": "48h gust envelope 66 km/h (+1.4 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2024-12-13",
+   "year": 2024,
+   "target_day": "2024-12-14",
+   "actual": 20925,
+   "top_reasons": [
+    {
+     "feature": "wet_wind_next",
+     "value": 7153.4,
+     "z": 6.68,
+     "words": "wind-on-wet-ground factor 7153 (+6.7 sigma)"
+    },
+    {
+     "feature": "precip_next",
+     "value": 44.9,
+     "z": 5.75,
+     "words": "rain 44.9 mm tomorrow (+5.7 sigma)"
+    },
+    {
+     "feature": "gust_next",
+     "value": 94.0,
+     "z": 4.34,
+     "words": "gusts 94 km/h tomorrow (+4.3 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-12",
+   "year": 2025,
+   "target_day": "2025-02-13",
+   "actual": 11925,
+   "top_reasons": [
+    {
+     "feature": "precip_next",
+     "value": 52.2,
+     "z": 7.1,
+     "words": "rain 52.2 mm tomorrow (+7.1 sigma)"
+    },
+    {
+     "feature": "wet_wind_next",
+     "value": 5024.0,
+     "z": 5.04,
+     "words": "wind-on-wet-ground factor 5024 (+5.0 sigma)"
+    },
+    {
+     "feature": "precip3_next",
+     "value": 64.0,
+     "z": 3.84,
+     "words": "rain 64.0 mm in the 2-day window ahead (+3.8 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-13",
+   "year": 2025,
+   "target_day": "2025-02-14",
+   "actual": 11889,
+   "top_reasons": [
+    {
+     "feature": "precip3_next",
+     "value": 66.2,
+     "z": 3.97,
+     "words": "rain 66.2 mm in the 2-day window ahead (+4.0 sigma)"
+    },
+    {
+     "feature": "wet_wind_next",
+     "value": 3839.6,
+     "z": 3.85,
+     "words": "wind-on-wet-ground factor 3840 (+3.9 sigma)"
+    },
+    {
+     "feature": "gust3max_next",
+     "value": 78.5,
+     "z": 2.62,
+     "words": "48h gust envelope 78 km/h (+2.6 sigma)"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-11",
+   "year": 2025,
+   "target_day": "2025-08-12",
+   "actual": 10593,
+   "top_reasons": [
+    {
+     "feature": "psps_wind_next",
+     "value": 4095.0,
+     "z": 5.51,
+     "words": "PSPS-pattern factor 4095 (+5.5 sigma)"
+    },
+    {
+     "feature": "dry_streak_next",
+     "value": 91.0,
+     "z": 5.43,
+     "words": "dry-fuel streak 91 days ahead (+5.4 sigma)"
+    },
+    {
+     "feature": "hours_roll7_mean",
+     "value": 25.0,
+     "z": 1.35,
+     "words": "7-day average outage-hours 25.0 (+1.4 sigma)"
+    }
+   ]
+  }
+ ]
+}
+
+==============================================================================
+report/psps_head.json (2.6: CPUC PSPS record; proof-of-concept head FAILS)
+==============================================================================
+{
+ "experiment": "2.6 PSPS watch head",
+ "label": "issue-day labels; era-anchored folds 2024<-2021-23, 2025<-2022-24; dry-wind features; PG&E-wide windows as the label (no Alameda-specific claim)",
+ "windows": [
+  {
+   "start": "2018-10-14",
+   "end": "2018-10-17",
+   "name": "PGE PSPS Event 10/14/18"
+  },
+  {
+   "start": "2019-06-07",
+   "end": "2019-06-09",
+   "name": "PGE PSPS Event 06/07/19"
+  },
+  {
+   "start": "2019-09-23",
+   "end": "2019-09-26",
+   "name": "PGE PSPS Event 09/23/19"
+  },
+  {
+   "start": "2019-10-05",
+   "end": "2019-10-06",
+   "name": "PGE PSPS Event 10/05/19"
+  },
+  {
+   "start": "2019-10-09",
+   "end": "2019-10-12",
+   "name": "PGE PSPS Event 10/09/19"
+  },
+  {
+   "start": "2019-10-23",
+   "end": "2019-10-25",
+   "name": "PGE PSPS Event 10/23/19"
+  },
+  {
+   "start": "2019-10-26",
+   "end": "2019-11-01",
+   "name": "PGE PSPS Event 10/26/19"
+  },
+  {
+   "start": "2019-11-20",
+   "end": "2019-11-21",
+   "name": "PGE PSPS Event 11/20/19"
+  },
+  {
+   "start": "2020-09-07",
+   "end": "2020-09-10",
+   "name": "PGE PSPS Event 09/07/20"
+  },
+  {
+   "start": "2020-09-27",
+   "end": "2020-09-29",
+   "name": "PGE PSPS Event 09/26/20"
+  },
+  {
+   "start": "2020-10-14",
+   "end": "2020-10-17",
+   "name": "PGE PSPS Event 10/14/20"
+  },
+  {
+   "start": "2020-10-21",
+   "end": "2020-10-23",
+   "name": "PGE PSPS Event 10/21/20"
+  },
+  {
+   "start": "2020-10-25",
+   "end": "2020-10-28",
+   "name": "PGE PSPS Event 10/25/20"
+  },
+  {
+   "start": "2020-12-02",
+   "end": "2020-12-03",
+   "name": "PGE PSPS Event 12/02/20"
+  },
+  {
+   "start": "2021-01-19",
+   "end": "2021-01-20",
+   "name": "PGE PSPS Event 01/18/21"
+  },
+  {
+   "start": "2021-08-17",
+   "end": "2021-08-19",
+   "name": "PGE PSPS Event 08/17/21"
+  },
+  {
+   "start": "2021-09-20",
+   "end": "2021-09-21",
+   "name": "PGE PSPS Event 09/20/21"
+  },
+  {
+   "start": "2021-10-11",
+   "end": "2021-10-12",
+   "name": "PGE PSPS Event 10/11/21"
+  },
+  {
+   "start": "2021-10-14",
+   "end": "2021-10-16",
+   "name": "PGE PSPS Event 10/14/21"
+  },
+  {
+   "start": "2023-08-30",
+   "end": "2023-08-31",
+   "name": "PG&E PSPS Event 08/30/23"
+  },
+  {
+   "start": "2023-09-20",
+   "end": "2023-09-21",
+   "name": "PG&E PSPS Event 09/20/23"
+  },
+  {
+   "start": "2024-07-02",
+   "end": "2024-07-03",
+   "name": "PG&E PSPS Event 07/02/24"
+  },
+  {
+   "start": "2024-07-20",
+   "end": "2024-07-21",
+   "name": "PG&E PSPS Event 07/20/24"
+  },
+  {
+   "start": "2024-09-30",
+   "end": "2024-10-01",
+   "name": "PG&E PSPS Event 09/30/24"
+  },
+  {
+   "start": "2024-10-17",
+   "end": "2024-10-20",
+   "name": "PG&E PSPS Event 10/17/24"
+  },
+  {
+   "start": "2024-11-05",
+   "end": "2024-11-08",
+   "name": "PG&E PSPS Event 11/05/24"
+  },
+  {
+   "start": "2024-12-09",
+   "end": "2024-12-10",
+   "name": "PG&E PSPS Event 12/09/24"
+  },
+  {
+   "start": "2025-01-12",
+   "end": "2025-01-15",
+   "name": "PG&E PSPS Event 01/13/25"
+  },
+  {
+   "start": "2025-01-20",
+   "end": "2025-01-21",
+   "name": "PG&E PSPS Event 01/20/25"
+  },
+  {
+   "start": "2025-01-22",
+   "end": "2025-01-24",
+   "name": "PG&E PSPS Event 01/22/25"
+  },
+  {
+   "start": "2025-06-18",
+   "end": "2025-07-22",
+   "name": "PG&E PSPS Event 06/19/25"
+  }
+ ],
+ "per_year": {
+  "2024": {
+   "window_days": 16,
+   "avg_precision": 0.2484,
+   "rule_flagged": 113,
+   "rule_hits": 5,
+   "top5_hits": 3,
+   "window_recall_top5": 0.1875,
+   "notes": "rule = dry_streak>=7 & gust_next>=40 km/h"
+  },
+  "2025": {
+   "window_days": 44,
+   "avg_precision": 0.261,
+   "rule_flagged": 107,
+   "rule_hits": 33,
+   "top5_hits": 1,
+   "window_recall_top5": 0.0227,
+   "notes": "rule = dry_streak>=7 & gust_next>=40 km/h"
+  }
+ },
+ "comparison": {
+  "2024": {
+   "hand_rule_hits": 5,
+   "head_top5_hits": 3
+  },
+  "2025": {
+   "hand_rule_hits": 33,
+   "head_top5_hits": 1
+  }
+ }
+}
+
+==============================================================================
+report/one_model.json (2.3: one model for many counties; PG&E Northern CA)
+==============================================================================
+{
+ "experiment": "2.3 one model for many counties (PG&E Northern California)",
+ "label": "issue-day labels, era-anchored folds, TH=10,000; internal-point tripod rule (\u00b10.35\u00b0, no hand-picking); scaled share-of-customers target; leakage-safe county features",
+ "customers": {
+  "alameda": 749404,
+  "contracosta": 485326,
+  "santaclara": 844031,
+  "sonoma": 213483
+ },
+ "runs": {
+  "LOCO": {
+   "alameda": {
+    "2024": {
+     "event_days": 8,
+     "catch10": 0.5,
+     "catch30": 0.5,
+     "mae": 2583
+    },
+    "2025": {
+     "event_days": 3,
+     "catch10": 0.333,
+     "catch30": 0.333,
+     "mae": 2433
+    }
+   },
+   "contracosta": {
+    "2024": {
+     "event_days": 5,
+     "catch10": 0.6,
+     "catch30": 0.8,
+     "mae": 2064
+    },
+    "2025": {
+     "event_days": 1,
+     "catch10": 0.0,
+     "catch30": 0.0,
+     "mae": 1702
+    }
+   },
+   "santaclara": {
+    "2024": {
+     "event_days": 10,
+     "catch10": 0.5,
+     "catch30": 0.8,
+     "mae": 3339
+    },
+    "2025": {
+     "event_days": 8,
+     "catch10": 0.375,
+     "catch30": 0.375,
+     "mae": 2776
+    }
+   },
+   "sonoma": {
+    "2024": {
+     "event_days": 10,
+     "catch10": 0.2,
+     "catch30": 0.2,
+     "mae": 1809
+    },
+    "2025": {
+     "event_days": 5,
+     "catch10": 0.2,
+     "catch30": 0.8,
+     "mae": 1266
+    }
+   }
+  },
+  "pooled_all": {
+   "alameda": {
+    "2024": {
+     "event_days": 8,
+     "catch10": 0.375,
+     "catch30": 0.375,
+     "mae": 2907
+    },
+    "2025": {
+     "event_days": 3,
+     "catch10": 0.0,
+     "catch30": 0.0,
+     "mae": 2582
+    }
+   },
+   "contracosta": {
+    "2024": {
+     "event_days": 5,
+     "catch10": 0.6,
+     "catch30": 0.8,
+     "mae": 2059
+    },
+    "2025": {
+     "event_days": 1,
+     "catch10": 0.0,
+     "catch30": 0.0,
+     "mae": 1629
+    }
+   },
+   "santaclara": {
+    "2024": {
+     "event_days": 10,
+     "catch10": 0.4,
+     "catch30": 0.5,
+     "mae": 3041
+    },
+    "2025": {
+     "event_days": 8,
+     "catch10": 0.375,
+     "catch30": 0.5,
+     "mae": 2619
+    }
+   },
+   "sonoma": {
+    "2024": {
+     "event_days": 10,
+     "catch10": 0.4,
+     "catch30": 0.4,
+     "mae": 1622
+    },
+    "2025": {
+     "event_days": 5,
+     "catch10": 0.6,
+     "catch30": 0.6,
+     "mae": 1155
+    }
+   }
+  }
+ },
+ "comparison": {
+  "alameda": {
+   "loco_catch30_pooled": 0.454,
+   "pooled_all_catch30_pooled": 0.273,
+   "per_county_model_catch30": 0.417,
+   "per_county_model_catch10": 0.25,
+   "event_days": 11
+  },
+  "contracosta": {
+   "loco_catch30_pooled": 0.667,
+   "pooled_all_catch30_pooled": 0.667,
+   "per_county_model_catch30": 0.5,
+   "per_county_model_catch10": 0.4,
+   "event_days": 6
+  },
+  "santaclara": {
+   "loco_catch30_pooled": 0.611,
+   "pooled_all_catch30_pooled": 0.5,
+   "per_county_model_catch30": 0.65,
+   "per_county_model_catch10": 0.5,
+   "event_days": 18
+  },
+  "sonoma": {
+   "loco_catch30_pooled": 0.4,
+   "pooled_all_catch30_pooled": 0.467,
+   "per_county_model_catch30": 0.7,
+   "per_county_model_catch10": 0.35,
+   "event_days": 15
+  }
+ },
+ "note": "LOCO = tested county excluded from its own fold. Rankings use the same 10,000-customer event definition as the per-county models. Reference: report/multi_county.json (hand-picked tripods, unscaled target)."
+}
+
+==============================================================================
+report/recency.json (2.9: recency-weighting variants; all failed)
+==============================================================================
+{
+ "experiment": "2.9 2025 recency weighting",
+ "label": "issue-day labels, perfect-weather features, frozen folds/threshold; each variant kept ONLY if held-out catch30 improves (pooled or per fold)",
+ "variants": {
+  "A_frozen": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5,
+     "mae": 1802
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1484
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364,
+    "mae": 1644
+   }
+  },
+  "B_boost2.0": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.5,
+     "catch30": 0.5,
+     "mae": 1832
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1522
+    }
+   },
+   "pooled": {
+    "catch10": 0.182,
+    "catch30": 0.364,
+    "mae": 1678
+   }
+  },
+  "B_boost3.0": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.375,
+     "catch30": 0.5,
+     "mae": 1839
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1495
+    }
+   },
+   "pooled": {
+    "catch10": 0.182,
+    "catch30": 0.273,
+    "mae": 1668
+   }
+  },
+  "C_year_feat": {
+   "per_year": {
+    "2024": {
+     "catch10": 0.375,
+     "catch30": 0.5,
+     "mae": 1821
+    },
+    "2025": {
+     "catch10": 0.0,
+     "catch30": 0.333,
+     "mae": 1503
+    }
+   },
+   "pooled": {
+    "catch10": 0.273,
+    "catch30": 0.364,
+    "mae": 1663
+   }
+  }
+ }
+}
+
+==============================================================================
+report/baselines.json (2.4: official-warning baseline, gust rule, logistic)
+==============================================================================
+{
+ "experiment": "2.4 better baselines",
+ "label": "issue-day vs landing-day alert coverage; frozen folds/threshold; corrected pooled-rank model reference",
+ "threshold": 10000,
+ "per_year": {
+  "2024": {
+   "event_days": 8,
+   "alert_issue": {
+    "caught": 3,
+    "flagged_days": 33
+   },
+   "alert_landing": {
+    "caught": 6,
+    "flagged_days": 33
+   },
+   "gust": {
+    "ge_40": {
+     "caught": 6,
+     "flagged_days": 219
+    },
+    "ge_50": {
+     "caught": 5,
+     "flagged_days": 51
+    },
+    "ge_60": {
+     "caught": 5,
+     "flagged_days": 20
+    }
+   },
+   "logistic": {
+    "logreg10": 0.375,
+    "logreg30": 0.5
+   },
+   "model_top30": 0.5,
+   "model_top10": 0.5,
+   "climatology30": 0.125,
+   "persist30": 0.25,
+   "det30": 0.5
+  },
+  "2025": {
+   "event_days": 3,
+   "alert_issue": {
+    "caught": 1,
+    "flagged_days": 22
+   },
+   "alert_landing": {
+    "caught": 2,
+    "flagged_days": 22
+   },
+   "gust": {
+    "ge_40": {
+     "caught": 3,
+     "flagged_days": 184
+    },
+    "ge_50": {
+     "caught": 2,
+     "flagged_days": 47
+    },
+    "ge_60": {
+     "caught": 1,
+     "flagged_days": 21
+    }
+   },
+   "logistic": {
+    "logreg10": 0.667,
+    "logreg30": 0.667
+   },
+   "model_top30": 0.333,
+   "model_top10": 0.0,
+   "climatology30": 0.0,
+   "persist30": 0.333,
+   "det30": 0.0
+  }
+ },
+ "pooled": {
+  "event_days": 11,
+  "alert_issue": {
+   "caught": 4,
+   "flagged_days": 55
+  },
+  "alert_landing": {
+   "caught": 8,
+   "flagged_days": 55
+  },
+  "model_top30": 0.364,
+  "model_top10": 0.273,
+  "climatology30": 0.091,
+  "persist30": 0.273,
+  "det30": 0.182
+ },
+ "note": "alert baseline overlaps the model's call on 2024-02-04/07-02/11-05 (issue) and adds Feb 3 / Dec 13 / Mar 13 on the landing day; it fired on 4 of 11 issue-days pooled = 36%, tying the model's pooled top-30; landing-day coverage 8 of 11 = 73% but one night late"
+}
+
+==============================================================================
+report/realforecast.json (2.1: as-issued forecast test; guard bit-identical)
+==============================================================================
+{
+ "experiment": "2.1 real past forecasts (perfect-weather gap)",
+ "label": "issue-day labels; training on observed weather (frozen design); test rows 2024-2025 scored on the as-issued previous_day{lead} forecast; pooled-rank framing matches the PDF headline",
+ "threshold": 10000,
+ "source": "Open-Meteo Previous Runs API (CC-BY 4.0), pulls 2024-01-01..2025-12-31, county-MAX over 3 points",
+ "leads": {
+  "1": {
+   "pooled": {
+    "model10": 0.273,
+    "model30": 0.273,
+    "climatology10": 0.0,
+    "climatology30": 0.091,
+    "persist10": 0.182,
+    "persist30": 0.273,
+    "det10": 0.182,
+    "det30": 0.273,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.375,
+     "model30": 0.375,
+     "climatology10": 0.0,
+     "climatology30": 0.125,
+     "persist10": 0.25,
+     "persist30": 0.25,
+     "det10": 0.25,
+     "det30": 0.25,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.333,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.333,
+     "persist30": 0.333,
+     "det10": 0.333,
+     "det30": 0.333,
+     "event_days": 3
+    }
+   }
+  },
+  "2": {
+   "pooled": {
+    "model10": 0.273,
+    "model30": 0.273,
+    "climatology10": 0.091,
+    "climatology30": 0.091,
+    "persist10": 0.0,
+    "persist30": 0.091,
+    "det10": 0.182,
+    "det30": 0.273,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.375,
+     "model30": 0.5,
+     "climatology10": 0.125,
+     "climatology30": 0.125,
+     "persist10": 0.0,
+     "persist30": 0.125,
+     "det10": 0.25,
+     "det30": 0.375,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.0,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.333,
+     "det30": 0.667,
+     "event_days": 3
+    }
+   }
+  },
+  "3": {
+   "pooled": {
+    "model10": 0.091,
+    "model30": 0.273,
+    "climatology10": 0.091,
+    "climatology30": 0.091,
+    "persist10": 0.0,
+    "persist30": 0.0,
+    "det10": 0.182,
+    "det30": 0.182,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.25,
+     "model30": 0.375,
+     "climatology10": 0.125,
+     "climatology30": 0.125,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.25,
+     "det30": 0.25,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.333,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.0,
+     "det30": 0.0,
+     "event_days": 3
+    }
+   }
+  },
+  "5": {
+   "pooled": {
+    "model10": 0.182,
+    "model30": 0.182,
+    "climatology10": 0.091,
+    "climatology30": 0.182,
+    "persist10": 0.0,
+    "persist30": 0.0,
+    "det10": 0.091,
+    "det30": 0.182,
+    "event_days": 11
+   },
+   "per_year": {
+    "2024": {
+     "model10": 0.25,
+     "model30": 0.25,
+     "climatology10": 0.125,
+     "climatology30": 0.25,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.125,
+     "det30": 0.5,
+     "event_days": 8
+    },
+    "2025": {
+     "model10": 0.0,
+     "model30": 0.0,
+     "climatology10": 0.0,
+     "climatology30": 0.0,
+     "persist10": 0.0,
+     "persist30": 0.0,
+     "det10": 0.0,
+     "det30": 0.0,
+     "event_days": 3
+    }
+   }
+  }
+ }
+}
+
+==============================================================================
+Feature count fed to the heads (PDF says 'twenty-two')
+==============================================================================
+len(model.FEATS) = 22
+peak_lag0, peak_lag1, peak_lag2, peak_lag6, roll7_mean, roll7_max, hours_t, hours_roll7_mean, doy_sin, doy_cos, wind_next, gust_next, precip_next, tmax_next, tmin_next, gust3max_next, precip3_next, wet_wind_next, dry_wind_next, precip30_next, dry_streak_next, psps_wind_next
+
+==============================================================================
+report/multi_county.json (per-county generalization)
+==============================================================================
+[
+ {
+  "county": "alameda",
+  "test_days": 728,
+  "event_days": 11,
+  "caught_days": 5,
+  "catch10": 0.25,
+  "catch30": 0.417,
+  "climatology10": 0.0,
+  "climatology30": 0.062,
+  "persist10": 0.292,
+  "persist30": 0.292,
+  "det10": 0.125,
+  "det30": 0.25,
+  "mae": 1644,
+  "peak_median": 795,
+  "peak_max": 28382,
+  "seconds": 19.8
+ },
+ {
+  "county": "contracosta",
+  "test_days": 728,
+  "event_days": 6,
+  "caught_days": 5,
+  "catch10": 0.4,
+  "catch30": 0.5,
+  "climatology10": 0.0,
+  "climatology30": 0.0,
+  "persist10": 0.2,
+  "persist30": 0.2,
+  "det10": 0.3,
+  "det30": 0.3,
+  "mae": 1604,
+  "peak_median": 604,
+  "peak_max": 41219,
+  "seconds": 16.9
+ },
+ {
+  "county": "santaclara",
+  "test_days": 728,
+  "event_days": 18,
+  "caught_days": 12,
+  "catch10": 0.5,
+  "catch30": 0.65,
+  "climatology10": 0.0,
+  "climatology30": 0.062,
+  "persist10": 0.338,
+  "persist30": 0.45,
+  "det10": 0.425,
+  "det30": 0.6,
+  "mae": 1965,
+  "peak_median": 1106,
+  "peak_max": 145840,
+  "seconds": 19.4
+ },
+ {
+  "county": "sonoma",
+  "test_days": 728,
+  "event_days": 15,
+  "caught_days": 10,
+  "catch10": 0.35,
+  "catch30": 0.7,
+  "climatology10": 0.0,
+  "climatology30": 0.0,
+  "persist10": 0.4,
+  "persist30": 0.4,
+  "det10": 0.45,
+  "det30": 0.55,
+  "mae": 1166,
+  "peak_median": 387,
+  "peak_max": 51885,
+  "seconds": 17.9
+ }
+]
+
+==============================================================================
+Safety page numbers (bay_stats false-alarm side; metrics.json above has the drift ratios)
+==============================================================================
+bay_stats false_alarm_side:
+  top10 = {"flag_days": 80, "storm": 22, "near_miss": 12, "quiet": 46, "useful_share_storm_plus_near": 0.425}
+  top30 = {"flag_days": 240, "storm": 32, "near_miss": 32, "quiet": 176, "useful_share_storm_plus_near": 0.267}
+drift ratios derive from metrics.json MAE / median_daily_peak: 2024 1802/1023 = 1.76x, 2025 1484/672 = 2.21x (printed at the top of this file).
+
+==============================================================================
+report/fairtest.json (Part B1/B5: real previous-day forecasts, every baseline, equal budgets)
+==============================================================================
+protocol: DECISIONS 2026-11-12 Part A3 (locked before this run)
+weather: Open-Meteo Previous Runs _previous_day1, county-MAX over the frozen tripod; training rows observed (archive starts 2024)
+--- 2024 curves ---
+  2024 k=10 model                    15/33 = 45.5%  flags/cty-yr 10.0
+  2024 k=15 model                    17/33 = 51.5%  flags/cty-yr 15.0
+  2024 k=30 model                    18/33 = 54.5%  flags/cty-yr 30.0
+  2024 k=50 model                    19/33 = 57.6%  flags/cty-yr 50.0
+  2024 k=10 warning                  7/33 = 21.2%  flags/cty-yr 10.0
+  2024 k=15 warning                  8/33 = 24.2%  flags/cty-yr 15.0
+  2024 k=30 warning                  11/33 = 33.3%  flags/cty-yr 19.5
+  2024 k=50 warning                  11/33 = 33.3%  flags/cty-yr 19.5
+  2024 k=10 gust                     10/33 = 30.3%  flags/cty-yr 10.0
+  2024 k=15 gust                     11/33 = 33.3%  flags/cty-yr 15.0
+  2024 k=30 gust                     14/33 = 42.4%  flags/cty-yr 30.0
+  2024 k=50 gust                     17/33 = 51.5%  flags/cty-yr 50.0
+  2024 k=10 logistic                 14/33 = 42.4%  flags/cty-yr 10.0
+  2024 k=15 logistic                 15/33 = 45.5%  flags/cty-yr 15.0
+  2024 k=30 logistic                 19/33 = 57.6%  flags/cty-yr 30.0
+  2024 k=50 logistic                 21/33 = 63.6%  flags/cty-yr 50.0
+  2024 k=10 persistence              11/33 = 33.3%  flags/cty-yr 10.0
+  2024 k=15 persistence              11/33 = 33.3%  flags/cty-yr 15.0
+  2024 k=30 persistence              12/33 = 36.4%  flags/cty-yr 30.0
+  2024 k=50 persistence              13/33 = 39.4%  flags/cty-yr 50.0
+  2024 k=10 climatology              0/33 = 0.0%  flags/cty-yr 10.0
+  2024 k=15 climatology              0/33 = 0.0%  flags/cty-yr 15.0
+  2024 k=30 climatology              1/33 = 3.0%  flags/cty-yr 30.0
+  2024 k=50 climatology              3/33 = 9.1%  flags/cty-yr 50.0
+  2024 k=10 pair_warning_then_model  8/33 = 24.2%  flags/cty-yr 10.0
+  2024 k=15 pair_warning_then_model  10/33 = 30.3%  flags/cty-yr 15.0
+  2024 k=30 pair_warning_then_model  19/33 = 57.6%  flags/cty-yr 30.0
+  2024 k=50 pair_warning_then_model  21/33 = 63.6%  flags/cty-yr 50.0
+--- 2024 k=30 bootstrap ---
+n_events 33
+  model                        catch=0.545 CI [0.3636, 0.7273]
+  warning                      catch=0.333 CI [0.1818, 0.5152]
+  gust                         catch=0.424 CI [0.2727, 0.6061]
+  logistic                     catch=0.576 CI [0.4242, 0.7576]
+  persistence                  catch=0.364 CI [0.2121, 0.5455]
+  climatology                  catch=0.030 CI [0.0, 0.0909]
+  pair_warning_then_model      catch=0.576 CI [0.3939, 0.7273]
+  model_vs_warning             diff=+0.212 CI [0.0, 0.4242] mcnemar 10:3 p=0.0923
+  model_vs_gust                diff=+0.121 CI [-0.0909, 0.3333] mcnemar 8:4 p=0.3877
+  model_vs_logistic            diff=-0.030 CI [-0.1818, 0.1212] mcnemar 3:4 p=1.0
+  model_vs_persistence         diff=+0.182 CI [0.0, 0.3636] mcnemar 9:3 p=0.146
+  model_vs_climatology         diff=+0.515 CI [0.3333, 0.697] mcnemar 18:1 p=0.0001
+  model_vs_pair_warning_then_model diff=-0.030 CI [-0.1515, 0.0909] mcnemar 2:3 p=1.0
+  pair_vs_warning              diff=+0.242 CI [0.0909, 0.3939] mcnemar 8:0 p=0.0078
+  pair_vs_model                diff=+0.030 CI [-0.0909, 0.1515] mcnemar 3:2 p=1.0
+  pair_vs_gust                 diff=+0.151 CI [-0.0303, 0.3333] mcnemar 8:3 p=0.2266
+--- 2024 B5 warning-conditional ---
+  warning_days = 78
+  warning_events = 11
+  spearman = 0.3403
+  spearman_ci = [0.0996, 0.5565]
+  top_third_days = 26
+  top_third_events = 8
+  top_third_event_share = 0.7273
+  top_third_customer_share = 0.6957
+  size_mae_model = 5514.0
+  size_mae_warning_mean = 8411.0
+  warning_mean_train = 8803.0
+  warning_mean_n_days = 105
+  pair_product k=30: {'pair_warning_then_model': {'events': 33, 'caught': 19, 'catch': 0.5757575757575758, 'flags': 120, 'flags_per_county_year': 30.0}, 'warning': {'events': 33, 'caught': 11, 'catch': 0.3333333333333333, 'flags': 78, 'flags_per_county_year': 19.5}, 'model': {'events': 33, 'caught': 18, 'catch': 0.5454545454545454, 'flags': 120, 'flags_per_county_year': 30.0}, 'gust': {'events': 33, 'caught': 14, 'catch': 0.42424242424242425, 'flags': 120, 'flags_per_county_year': 30.0}}
+  model_alone_on_warning_days k=10/15/30: {'10': {'events': 11, 'caught': 8, 'flagged': 40}, '15': {'events': 11, 'caught': 10, 'flagged': 60}, '30': {'events': 11, 'caught': 11, 'flagged': 78}}
+--- 2025 curves ---
+  2025 k=10 model                    6/17 = 35.3%  flags/cty-yr 10.0
+  2025 k=15 model                    10/17 = 58.8%  flags/cty-yr 15.0
+  2025 k=30 model                    11/17 = 64.7%  flags/cty-yr 30.0
+  2025 k=50 model                    12/17 = 70.6%  flags/cty-yr 50.0
+  2025 k=10 warning                  2/17 = 11.8%  flags/cty-yr 8.25
+  2025 k=15 warning                  2/17 = 11.8%  flags/cty-yr 8.25
+  2025 k=30 warning                  2/17 = 11.8%  flags/cty-yr 8.25
+  2025 k=50 warning                  2/17 = 11.8%  flags/cty-yr 8.25
+  2025 k=10 gust                     6/17 = 35.3%  flags/cty-yr 10.0
+  2025 k=15 gust                     8/17 = 47.1%  flags/cty-yr 15.0
+  2025 k=30 gust                     12/17 = 70.6%  flags/cty-yr 30.0
+  2025 k=50 gust                     12/17 = 70.6%  flags/cty-yr 50.0
+  2025 k=10 logistic                 6/17 = 35.3%  flags/cty-yr 10.0
+  2025 k=15 logistic                 6/17 = 35.3%  flags/cty-yr 15.0
+  2025 k=30 logistic                 7/17 = 41.2%  flags/cty-yr 30.0
+  2025 k=50 logistic                 10/17 = 58.8%  flags/cty-yr 50.0
+  2025 k=10 persistence              6/17 = 35.3%  flags/cty-yr 10.0
+  2025 k=15 persistence              6/17 = 35.3%  flags/cty-yr 15.0
+  2025 k=30 persistence              7/17 = 41.2%  flags/cty-yr 30.0
+  2025 k=50 persistence              8/17 = 47.1%  flags/cty-yr 50.0
+  2025 k=10 climatology              0/17 = 0.0%  flags/cty-yr 10.0
+  2025 k=15 climatology              0/17 = 0.0%  flags/cty-yr 15.0
+  2025 k=30 climatology              1/17 = 5.9%  flags/cty-yr 30.0
+  2025 k=50 climatology              4/17 = 23.5%  flags/cty-yr 50.0
+  2025 k=10 pair_warning_then_model  3/17 = 17.6%  flags/cty-yr 10.0
+  2025 k=15 pair_warning_then_model  7/17 = 41.2%  flags/cty-yr 15.0
+  2025 k=30 pair_warning_then_model  11/17 = 64.7%  flags/cty-yr 30.0
+  2025 k=50 pair_warning_then_model  12/17 = 70.6%  flags/cty-yr 50.0
+--- 2025 k=30 bootstrap ---
+n_events 17
+  model                        catch=0.647 CI [0.4118, 0.8824]
+  warning                      catch=0.118 CI [0.0, 0.2941]
+  gust                         catch=0.706 CI [0.4706, 0.8824]
+  logistic                     catch=0.412 CI [0.1765, 0.6471]
+  persistence                  catch=0.412 CI [0.1765, 0.6471]
+  climatology                  catch=0.059 CI [0.0, 0.1765]
+  pair_warning_then_model      catch=0.647 CI [0.4118, 0.8824]
+  model_vs_warning             diff=+0.529 CI [0.2941, 0.7647] mcnemar 9:0 p=0.0039
+  model_vs_gust                diff=-0.059 CI [-0.2353, 0.1176] mcnemar 1:2 p=1.0
+  model_vs_logistic            diff=+0.235 CI [0.0, 0.4706] mcnemar 5:1 p=0.2188
+  model_vs_persistence         diff=+0.235 CI [0.0, 0.4706] mcnemar 5:1 p=0.2188
+  model_vs_climatology         diff=+0.588 CI [0.3529, 0.8235] mcnemar 10:0 p=0.002
+  model_vs_pair_warning_then_model diff=+0.000 CI [0.0, 0.0] mcnemar 0:0 p=None
+  pair_vs_warning              diff=+0.529 CI [0.2941, 0.7647] mcnemar 9:0 p=0.0039
+  pair_vs_model                diff=+0.000 CI [0.0, 0.0] mcnemar 0:0 p=None
+  pair_vs_gust                 diff=-0.059 CI [-0.2353, 0.1176] mcnemar 1:2 p=1.0
+--- 2025 B5 warning-conditional ---
+  warning_days = 33
+  warning_events = 2
+  spearman = 0.3015
+  spearman_ci = [-0.0682, 0.6138]
+  top_third_days = 11
+  top_third_events = 2
+  top_third_event_share = 1.0
+  top_third_customer_share = 0.5535
+  size_mae_model = 3876.0
+  size_mae_warning_mean = 6957.0
+  warning_mean_train = 8751.0
+  warning_mean_n_days = 148
+  pair_product k=30: {'pair_warning_then_model': {'events': 17, 'caught': 11, 'catch': 0.6470588235294118, 'flags': 120, 'flags_per_county_year': 30.0}, 'warning': {'events': 17, 'caught': 2, 'catch': 0.11764705882352941, 'flags': 33, 'flags_per_county_year': 8.25}, 'model': {'events': 17, 'caught': 11, 'catch': 0.6470588235294118, 'flags': 120, 'flags_per_county_year': 30.0}, 'gust': {'events': 17, 'caught': 12, 'catch': 0.7058823529411765, 'flags': 120, 'flags_per_county_year': 30.0}}
+  model_alone_on_warning_days k=10/15/30: {'10': {'events': 2, 'caught': 2, 'flagged': 33}, '15': {'events': 2, 'caught': 2, 'flagged': 33}, '30': {'events': 2, 'caught': 2, 'flagged': 33}}
+
+==============================================================================
+report/b4_variants.json (Part B4: logistic-shrink, monotone HGB (unavailable), rank-blend)
+==============================================================================
+v2_errors: ["alameda/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "alameda/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "contracosta/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "contracosta/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "santaclara/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "santaclara/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "sonoma/2024: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'", "sonoma/2025: TypeError: HistGradientBoostingRegressor.__init__() got an unexpected keyword argument 'monotone_constraints'"]
+  2024 k=30 model                    18/33 catch=0.545
+  2024 k=30 logistic                 19/33 catch=0.576
+  2024 k=30 v1_logistic_c0.01        18/33 catch=0.545
+  2024 k=30 v1_logistic_c0.1         19/33 catch=0.576
+  2024 k=30 v3_blend                 19/33 catch=0.576
+  2025 k=30 model                    11/17 catch=0.647
+  2025 k=30 logistic                 7/17 catch=0.412
+  2025 k=30 v1_logistic_c0.01        11/17 catch=0.647
+  2025 k=30 v1_logistic_c0.1         11/17 catch=0.647
+  2025 k=30 v3_blend                 11/17 catch=0.647
+  paired v1_logistic_c0.01_vs_model variant_only=5 base_only=5 p=1.0
+  paired v1_logistic_c0.1_vs_model  variant_only=5 base_only=4 p=1.0
+  paired v2_monotone_hgb_vs_model   variant_only=0 base_only=0 p=None
+  paired v3_blend_vs_model          variant_only=2 base_only=1 p=1.0
+  paired v1_logistic_c0.01_vs_logistic variant_only=2 base_only=3 p=1.0
+  paired v1_logistic_c0.1_vs_logistic variant_only=1 base_only=1 p=1.0
+  paired v2_monotone_hgb_vs_logistic variant_only=0 base_only=0 p=None
+  paired v3_blend_vs_logistic       variant_only=3 base_only=3 p=1.0
+
+==============================================================================
+report/b2_county_audit.json (Part B2 audit: 16 of 47 qualified by the frozen rule)
+==============================================================================
+included: 16 -> ['alameda', 'contracosta', 'kern', 'marin', 'monterey', 'nevada', 'placer', 'plumas', 'sacramento', 'sanfrancisco', 'sanjoaquin', 'sanmateo', 'santaclara', 'santacruz', 'solano', 'sonoma']
+event days 2024+2025 by county: {'alameda': 11, 'alpine': 0, 'amador': 2, 'butte': 2, 'calaveras': 4, 'colusa': 0, 'contracosta': 6, 'eldorado': 3, 'fresno': 3, 'glenn': 0, 'humboldt': 1, 'kern': 7, 'kings': 0, 'lake': 0, 'lassen': 0, 'madera': 2, 'marin': 7, 'mariposa': 0, 'mendocino': 3, 'merced': 1, 'monterey': 17, 'napa': 3, 'nevada': 5, 'placer': 5, 'plumas': 6, 'sacramento': 26, 'sanbenito': 2, 'sanfrancisco': 11, 'sanjoaquin': 8, 'sanluisobispo': 3, 'sanmateo': 15, 'santabarbara': 3, 'santaclara': 18, 'santacruz': 15, 'shasta': 2, 'sierra': 0, 'siskiyou': 4, 'solano': 6, 'sonoma': 15, 'stanislaus': 2, 'sutter': 1, 'tehama': 0, 'trinity': 0, 'tulare': 2, 'tuolumne': 1, 'yolo': 1, 'yuba': 1}
+  2024_all16               events 105 · catch10 0.448 · catch30 0.571
+  2024_new12_clean         events  72 · catch10 0.444 · catch30 0.556
+  2024_all4                events  33 · catch10 0.455 · catch30 0.606
+  2025_all16               events  72 · catch10 0.292 · catch30 0.417
+  2025_new12_clean         events  55 · catch10 0.255 · catch30 0.364
+  2025_all4                events  17 · catch10 0.412 · catch30 0.588
+  both_all16               events 177 · catch10 0.385 · catch30 0.508
+  both_new12_clean         events 127 · catch10 0.362 · catch30 0.473
+  both_all4                events  50 · catch10 0.440 · catch30 0.600
+
+(claims_check done — transcribe with the CHECKED marks into report/claims.md)

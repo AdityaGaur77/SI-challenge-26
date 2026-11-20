@@ -1,0 +1,151 @@
+{
+ "experiment": "2.7 weather vs non-weather storm days",
+ "label": "issue-day labels; landing-day observed gust >= 40 km/h = wind-driven; frozen folds/threshold; no tuning",
+ "gust_rule_kmh": 40.0,
+ "events": [
+  {
+   "issue": "2024-01-11",
+   "landing": "2024-01-12",
+   "year": 2024,
+   "actual": 15741,
+   "gust_kmh": 25.6,
+   "caught": false,
+   "wind_driven": false
+  },
+  {
+   "issue": "2024-02-03",
+   "landing": "2024-02-04",
+   "year": 2024,
+   "actual": 20676,
+   "gust_kmh": 105.8,
+   "caught": true,
+   "wind_driven": true
+  },
+  {
+   "issue": "2024-02-04",
+   "landing": "2024-02-05",
+   "year": 2024,
+   "actual": 28382,
+   "gust_kmh": 63.0,
+   "caught": true,
+   "wind_driven": true
+  },
+  {
+   "issue": "2024-03-13",
+   "landing": "2024-03-14",
+   "year": 2024,
+   "actual": 14504,
+   "gust_kmh": 68.0,
+   "caught": false,
+   "wind_driven": true
+  },
+  {
+   "issue": "2024-03-31",
+   "landing": "2024-04-01",
+   "year": 2024,
+   "actual": 11785,
+   "gust_kmh": 31.7,
+   "caught": false,
+   "wind_driven": false
+  },
+  {
+   "issue": "2024-07-02",
+   "landing": "2024-07-03",
+   "year": 2024,
+   "actual": 12014,
+   "gust_kmh": 42.8,
+   "caught": true,
+   "wind_driven": true
+  },
+  {
+   "issue": "2024-11-05",
+   "landing": "2024-11-06",
+   "year": 2024,
+   "actual": 13380,
+   "gust_kmh": 65.9,
+   "caught": false,
+   "wind_driven": true
+  },
+  {
+   "issue": "2024-12-13",
+   "landing": "2024-12-14",
+   "year": 2024,
+   "actual": 20925,
+   "gust_kmh": 94.0,
+   "caught": true,
+   "wind_driven": true
+  },
+  {
+   "issue": "2025-02-12",
+   "landing": "2025-02-13",
+   "year": 2025,
+   "actual": 11925,
+   "gust_kmh": 78.5,
+   "caught": false,
+   "wind_driven": true
+  },
+  {
+   "issue": "2025-02-13",
+   "landing": "2025-02-14",
+   "year": 2025,
+   "actual": 11889,
+   "gust_kmh": 58.0,
+   "caught": true,
+   "wind_driven": true
+  },
+  {
+   "issue": "2025-08-11",
+   "landing": "2025-08-12",
+   "year": 2025,
+   "actual": 10593,
+   "gust_kmh": 45.0,
+   "caught": false,
+   "wind_driven": true
+  }
+ ],
+ "per_year": {
+  "2024": {
+   "event_days": 8,
+   "weather_driven": {
+    "n": 6,
+    "caught": 4,
+    "gust_min": 42.8,
+    "gust_max": 105.8
+   },
+   "non_weather": {
+    "n": 2,
+    "caught": 0,
+    "gust_list": [
+     25.6,
+     31.7
+    ]
+   }
+  },
+  "2025": {
+   "event_days": 3,
+   "weather_driven": {
+    "n": 3,
+    "caught": 1,
+    "gust_min": 45.0,
+    "gust_max": 78.5
+   },
+   "non_weather": {
+    "n": 0,
+    "caught": 0,
+    "gust_list": []
+   }
+  }
+ },
+ "pooled": {
+  "event_days": 11,
+  "weather_driven": {
+   "n": 9,
+   "caught": 5
+  },
+  "non_weather": {
+   "n": 2,
+   "caught": 0
+  }
+ },
+ "note": "non-weather events (grid ops, PSPS-pattern days) are OUT OF SCOPE for the model; this split measures exactly what fraction of the hold-out is in scope and how well the watchlist does on it"
+}

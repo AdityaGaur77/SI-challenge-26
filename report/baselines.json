@@ -1,0 +1,92 @@
+{
+ "experiment": "2.4 better baselines",
+ "label": "issue-day vs landing-day alert coverage; frozen folds/threshold; corrected pooled-rank model reference",
+ "threshold": 10000,
+ "per_year": {
+  "2024": {
+   "event_days": 8,
+   "alert_issue": {
+    "caught": 3,
+    "flagged_days": 33
+   },
+   "alert_landing": {
+    "caught": 6,
+    "flagged_days": 33
+   },
+   "gust": {
+    "ge_40": {
+     "caught": 6,
+     "flagged_days": 219
+    },
+    "ge_50": {
+     "caught": 5,
+     "flagged_days": 51
+    },
+    "ge_60": {
+     "caught": 5,
+     "flagged_days": 20
+    }
+   },
+   "logistic": {
+    "logreg10": 0.375,
+    "logreg30": 0.5
+   },
+   "model_top30": 0.5,
+   "model_top10": 0.5,
+   "climatology30": 0.125,
+   "persist30": 0.25,
+   "det30": 0.5
+  },
+  "2025": {
+   "event_days": 3,
+   "alert_issue": {
+    "caught": 1,
+    "flagged_days": 22
+   },
+   "alert_landing": {
+    "caught": 2,
+    "flagged_days": 22
+   },
+   "gust": {
+    "ge_40": {
+     "caught": 3,
+     "flagged_days": 184
+    },
+    "ge_50": {
+     "caught": 2,
+     "flagged_days": 47
+    },
+    "ge_60": {
+     "caught": 1,
+     "flagged_days": 21
+    }
+   },
+   "logistic": {
+    "logreg10": 0.667,
+    "logreg30": 0.667
+   },
+   "model_top30": 0.333,
+   "model_top10": 0.0,
+   "climatology30": 0.0,
+   "persist30": 0.333,
+   "det30": 0.0
+  }
+ },
+ "pooled": {
+  "event_days": 11,
+  "alert_issue": {
+   "caught": 4,
+   "flagged_days": 55
+  },
+  "alert_landing": {
+   "caught": 8,
+   "flagged_days": 55
+  },
+  "model_top30": 0.364,
+  "model_top10": 0.273,
+  "climatology30": 0.091,
+  "persist30": 0.273,
+  "det30": 0.182
+ },
+ "note": "alert baseline overlaps the model's call on 2024-02-04/07-02/11-05 (issue) and adds Feb 3 / Dec 13 / Mar 13 on the landing day; it fired on 4 of 11 issue-days pooled = 36%, tying the model's pooled top-30; landing-day coverage 8 of 11 = 73% but one night late"
+}

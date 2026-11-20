@@ -1,0 +1,733 @@
+{
+ "protocol": "DECISIONS 2026-11-12 B2 pre-registration (tag b2-preregistered-2026-11-12)",
+ "source": "PG&E Electric tariffbook Advice 6900-E (47 counties); FIPS verified vs Census 2023 Gazetteer",
+ "extraction": "one pass per national yearly zip, streaming, keep-existing rule; 2023 sum renamed",
+ "event_threshold": 10000,
+ "generated_at": "2026-11-12T23:52:23",
+ "included_count": 16,
+ "included": [
+  "alameda",
+  "contracosta",
+  "kern",
+  "marin",
+  "monterey",
+  "nevada",
+  "placer",
+  "plumas",
+  "sacramento",
+  "sanfrancisco",
+  "sanjoaquin",
+  "sanmateo",
+  "santaclara",
+  "santacruz",
+  "solano",
+  "sonoma"
+ ],
+ "counties": {
+  "alameda": {
+   "fips": "06001",
+   "fips_name": "06001",
+   "rows": {
+    "2021": 30978,
+    "2022": 31404,
+    "2023": 33110,
+    "2024": 33469,
+    "2025": 33193
+   },
+   "events_2024_2025": 11,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "alpine": {
+   "fips": "06003",
+   "fips_name": "06003",
+   "rows": {
+    "2021": 6229,
+    "2022": 1390,
+    "2023": 2949,
+    "2024": 1481,
+    "2025": 1862
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "amador": {
+   "fips": "06005",
+   "fips_name": "06005",
+   "rows": {
+    "2021": 13272,
+    "2022": 12634,
+    "2023": 14030,
+    "2024": 10369,
+    "2025": 12840
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "butte": {
+   "fips": "06007",
+   "fips_name": "06007",
+   "rows": {
+    "2021": 22402,
+    "2022": 21429,
+    "2023": 24512,
+    "2024": 22730,
+    "2025": 21794
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "calaveras": {
+   "fips": "06009",
+   "fips_name": "06009",
+   "rows": {
+    "2021": 17446,
+    "2022": 16264,
+    "2023": 18101,
+    "2024": 15663,
+    "2025": 14243
+   },
+   "events_2024_2025": 4,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "colusa": {
+   "fips": "06011",
+   "fips_name": "06011",
+   "rows": {
+    "2021": 9909,
+    "2022": 9174,
+    "2023": 10097,
+    "2024": 10600,
+    "2025": 9130
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "contracosta": {
+   "fips": "06013",
+   "fips_name": "06013",
+   "rows": {
+    "2021": 29466,
+    "2022": 30253,
+    "2023": 31759,
+    "2024": 31730,
+    "2025": 31473
+   },
+   "events_2024_2025": 6,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "eldorado": {
+   "fips": "06017",
+   "fips_name": "06017",
+   "rows": {
+    "2021": 26117,
+    "2022": 23745,
+    "2023": 24608,
+    "2024": 22748,
+    "2025": 21555
+   },
+   "events_2024_2025": 3,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "fresno": {
+   "fips": "06019",
+   "fips_name": "06019",
+   "rows": {
+    "2021": 31563,
+    "2022": 32578,
+    "2023": 33519,
+    "2024": 33217,
+    "2025": 33301
+   },
+   "events_2024_2025": 3,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "glenn": {
+   "fips": "06021",
+   "fips_name": "06021",
+   "rows": {
+    "2021": 8395,
+    "2022": 8677,
+    "2023": 9265,
+    "2024": 9034,
+    "2025": 9334
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "humboldt": {
+   "fips": "06023",
+   "fips_name": "06023",
+   "rows": {
+    "2021": 23488,
+    "2022": 23230,
+    "2023": 23804,
+    "2024": 23841,
+    "2025": 20965
+   },
+   "events_2024_2025": 1,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "kern": {
+   "fips": "06029",
+   "fips_name": "06029",
+   "rows": {
+    "2021": 29391,
+    "2022": 31129,
+    "2023": 32855,
+    "2024": 32479,
+    "2025": 31270
+   },
+   "events_2024_2025": 7,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "kings": {
+   "fips": "06031",
+   "fips_name": "06031",
+   "rows": {
+    "2021": 15969,
+    "2022": 14695,
+    "2023": 18998,
+    "2024": 17229,
+    "2025": 15317
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "lake": {
+   "fips": "06033",
+   "fips_name": "06033",
+   "rows": {
+    "2021": 15883,
+    "2022": 15795,
+    "2023": 17726,
+    "2024": 16893,
+    "2025": 16137
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "lassen": {
+   "fips": "06035",
+   "fips_name": "06035",
+   "rows": {
+    "2021": 1291,
+    "2022": 1132,
+    "2023": 931,
+    "2024": 1077,
+    "2025": 1537
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "madera": {
+   "fips": "06039",
+   "fips_name": "06039",
+   "rows": {
+    "2021": 19811,
+    "2022": 19907,
+    "2023": 23898,
+    "2024": 19213,
+    "2025": 19276
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "marin": {
+   "fips": "06041",
+   "fips_name": "06041",
+   "rows": {
+    "2021": 20728,
+    "2022": 21345,
+    "2023": 24000,
+    "2024": 24967,
+    "2025": 22723
+   },
+   "events_2024_2025": 7,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "mariposa": {
+   "fips": "06043",
+   "fips_name": "06043",
+   "rows": {
+    "2021": 11253,
+    "2022": 12571,
+    "2023": 13464,
+    "2024": 8567,
+    "2025": 9754
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "mendocino": {
+   "fips": "06045",
+   "fips_name": "06045",
+   "rows": {
+    "2021": 20883,
+    "2022": 17282,
+    "2023": 18745,
+    "2024": 19167,
+    "2025": 18057
+   },
+   "events_2024_2025": 3,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "merced": {
+   "fips": "06047",
+   "fips_name": "06047",
+   "rows": {
+    "2021": 19287,
+    "2022": 19487,
+    "2023": 21743,
+    "2024": 20486,
+    "2025": 19138
+   },
+   "events_2024_2025": 1,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "monterey": {
+   "fips": "06053",
+   "fips_name": "06053",
+   "rows": {
+    "2021": 28036,
+    "2022": 29692,
+    "2023": 30992,
+    "2024": 31763,
+    "2025": 30823
+   },
+   "events_2024_2025": 17,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "napa": {
+   "fips": "06055",
+   "fips_name": "06055",
+   "rows": {
+    "2021": 19501,
+    "2022": 19832,
+    "2023": 21735,
+    "2024": 22603,
+    "2025": 21139
+   },
+   "events_2024_2025": 3,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "nevada": {
+   "fips": "06057",
+   "fips_name": "06057",
+   "rows": {
+    "2021": 19428,
+    "2022": 18217,
+    "2023": 19620,
+    "2024": 17871,
+    "2025": 17440
+   },
+   "events_2024_2025": 5,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "placer": {
+   "fips": "06061",
+   "fips_name": "06061",
+   "rows": {
+    "2021": 28215,
+    "2022": 24347,
+    "2023": 21219,
+    "2024": 22419,
+    "2025": 21587
+   },
+   "events_2024_2025": 5,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "plumas": {
+   "fips": "06063",
+   "fips_name": "06063",
+   "rows": {
+    "2021": 17701,
+    "2022": 8667,
+    "2023": 7803,
+    "2024": 8357,
+    "2025": 6880
+   },
+   "events_2024_2025": 6,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "sacramento": {
+   "fips": "06067",
+   "fips_name": "06067",
+   "rows": {
+    "2021": 27186,
+    "2022": 26629,
+    "2023": 29495,
+    "2024": 26695,
+    "2025": 26864
+   },
+   "events_2024_2025": 26,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "sanbenito": {
+   "fips": "06069",
+   "fips_name": "06069",
+   "rows": {
+    "2021": 8687,
+    "2022": 8296,
+    "2023": 10306,
+    "2024": 9130,
+    "2025": 8564
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "sanfrancisco": {
+   "fips": "06075",
+   "fips_name": "06075",
+   "rows": {
+    "2021": 22369,
+    "2022": 24465,
+    "2023": 26674,
+    "2024": 25869,
+    "2025": 27420
+   },
+   "events_2024_2025": 11,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "sanjoaquin": {
+   "fips": "06077",
+   "fips_name": "06077",
+   "rows": {
+    "2021": 28249,
+    "2022": 29534,
+    "2023": 30725,
+    "2024": 29167,
+    "2025": 29248
+   },
+   "events_2024_2025": 8,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "sanluisobispo": {
+   "fips": "06079",
+   "fips_name": "06079",
+   "rows": {
+    "2021": 23525,
+    "2022": 24444,
+    "2023": 26492,
+    "2024": 26213,
+    "2025": 26577
+   },
+   "events_2024_2025": 3,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "sanmateo": {
+   "fips": "06081",
+   "fips_name": "06081",
+   "rows": {
+    "2021": 29136,
+    "2022": 30555,
+    "2023": 32140,
+    "2024": 32242,
+    "2025": 31379
+   },
+   "events_2024_2025": 15,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "santabarbara": {
+   "fips": "06083",
+   "fips_name": "06083",
+   "rows": {
+    "2021": 23919,
+    "2022": 25441,
+    "2023": 28097,
+    "2024": 24949,
+    "2025": 24603
+   },
+   "events_2024_2025": 3,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "santaclara": {
+   "fips": "06085",
+   "fips_name": "06085",
+   "rows": {
+    "2021": 32318,
+    "2022": 33460,
+    "2023": 34468,
+    "2024": 34438,
+    "2025": 33841
+   },
+   "events_2024_2025": 18,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "santacruz": {
+   "fips": "06087",
+   "fips_name": "06087",
+   "rows": {
+    "2021": 26297,
+    "2022": 25536,
+    "2023": 28496,
+    "2024": 27452,
+    "2025": 25956
+   },
+   "events_2024_2025": 15,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "shasta": {
+   "fips": "06089",
+   "fips_name": "06089",
+   "rows": {
+    "2021": 21005,
+    "2022": 19723,
+    "2023": 21620,
+    "2024": 21060,
+    "2025": 19517
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "sierra": {
+   "fips": "06091",
+   "fips_name": "06091",
+   "rows": {
+    "2021": 6271,
+    "2022": 5609,
+    "2023": 6088,
+    "2024": 5318,
+    "2025": 4704
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "siskiyou": {
+   "fips": "06093",
+   "fips_name": "06093",
+   "rows": {
+    "2021": 11193,
+    "2022": 15951,
+    "2023": 15785,
+    "2024": 15323,
+    "2025": 15466
+   },
+   "events_2024_2025": 4,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "solano": {
+   "fips": "06095",
+   "fips_name": "06095",
+   "rows": {
+    "2021": 26390,
+    "2022": 25859,
+    "2023": 30254,
+    "2024": 27511,
+    "2025": 29045
+   },
+   "events_2024_2025": 6,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "sonoma": {
+   "fips": "06097",
+   "fips_name": "06097",
+   "rows": {
+    "2021": 26271,
+    "2022": 25387,
+    "2023": 26547,
+    "2024": 28155,
+    "2025": 26468
+   },
+   "events_2024_2025": 15,
+   "status": "include",
+   "complete_2021_2025": true,
+   "included": true
+  },
+  "stanislaus": {
+   "fips": "06099",
+   "fips_name": "06099",
+   "rows": {
+    "2021": 9179,
+    "2022": 9597,
+    "2023": 13173,
+    "2024": 10822,
+    "2025": 9647
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "sutter": {
+   "fips": "06101",
+   "fips_name": "06101",
+   "rows": {
+    "2021": 13972,
+    "2022": 12787,
+    "2023": 17112,
+    "2024": 14350,
+    "2025": 13741
+   },
+   "events_2024_2025": 1,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "tehama": {
+   "fips": "06103",
+   "fips_name": "06103",
+   "rows": {
+    "2021": 15647,
+    "2022": 15848,
+    "2023": 16871,
+    "2024": 16219,
+    "2025": 13179
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "trinity": {
+   "fips": "06105",
+   "fips_name": "06105",
+   "rows": {
+    "2021": 6874,
+    "2022": 5732,
+    "2023": 4677,
+    "2024": 3580,
+    "2025": 2929
+   },
+   "events_2024_2025": 0,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "tulare": {
+   "fips": "06107",
+   "fips_name": "06107",
+   "rows": {
+    "2021": 25187,
+    "2022": 24108,
+    "2023": 26634,
+    "2024": 23867,
+    "2025": 21468
+   },
+   "events_2024_2025": 2,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "tuolumne": {
+   "fips": "06109",
+   "fips_name": "06109",
+   "rows": {
+    "2021": 16981,
+    "2022": 15108,
+    "2023": 19459,
+    "2024": 13605,
+    "2025": 14085
+   },
+   "events_2024_2025": 1,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "yolo": {
+   "fips": "06113",
+   "fips_name": "06113",
+   "rows": {
+    "2021": 20459,
+    "2022": 22648,
+    "2023": 24229,
+    "2024": 22242,
+    "2025": 20784
+   },
+   "events_2024_2025": 1,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  },
+  "yuba": {
+   "fips": "06115",
+   "fips_name": "06115",
+   "rows": {
+    "2021": 16660,
+    "2022": 15871,
+    "2023": 16444,
+    "2024": 14563,
+    "2025": 13467
+   },
+   "events_2024_2025": 1,
+   "status": "exclude: fewer than 5 hold-out event days",
+   "complete_2021_2025": true,
+   "included": false
+  }
+ }
+}

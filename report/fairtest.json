@@ -1,0 +1,3228 @@
+{
+ "experiment": "B1/B5 fair test",
+ "protocol": "DECISIONS 2026-11-12 Part A3 (locked before this run)",
+ "counties": [
+  "alameda",
+  "contracosta",
+  "santaclara",
+  "sonoma"
+ ],
+ "development_year": 2024,
+ "final_year": 2025,
+ "budgets": [
+  10,
+  15,
+  30,
+  50
+ ],
+ "threshold": 10000,
+ "weather": "Open-Meteo Previous Runs _previous_day1, county-MAX over the frozen tripod; training rows observed (archive starts 2024)",
+ "label": "2024 development; 2025 final (four-county 2025 already known - sanity check)",
+ "per_county": {
+  "2024": {
+   "alameda": {
+    "model": {
+     "10": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 19
+     },
+     "50": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 19
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 5,
+      "catch": 0.625,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 8,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    }
+   },
+   "contracosta": {
+    "model": {
+     "10": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 19
+     },
+     "50": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 19
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 50
+     }
+    }
+   },
+   "santaclara": {
+    "model": {
+     "10": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 6,
+      "catch": 0.6,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 7,
+      "catch": 0.7,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 7,
+      "catch": 0.7,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 10,
+      "caught": 1,
+      "catch": 0.1,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 1,
+      "catch": 0.1,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 20
+     },
+     "50": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 20
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 3,
+      "catch": 0.3,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 7,
+      "catch": 0.7,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 7,
+      "catch": 0.7,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 10,
+      "caught": 3,
+      "catch": 0.3,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 3,
+      "catch": 0.3,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 7,
+      "catch": 0.7,
+      "flagged": 50
+     }
+    }
+   },
+   "sonoma": {
+    "model": {
+     "10": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 10,
+      "caught": 1,
+      "catch": 0.1,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 20
+     },
+     "50": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 20
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 10,
+      "caught": 3,
+      "catch": 0.3,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 6,
+      "catch": 0.6,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 6,
+      "catch": 0.6,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 8,
+      "catch": 0.8,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 5,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 10,
+      "caught": 2,
+      "catch": 0.2,
+      "flagged": 10
+     },
+     "15": {
+      "events": 10,
+      "caught": 4,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 10,
+      "caught": 6,
+      "catch": 0.6,
+      "flagged": 30
+     },
+     "50": {
+      "events": 10,
+      "caught": 6,
+      "catch": 0.6,
+      "flagged": 50
+     }
+    }
+   }
+  },
+  "2025": {
+   "alameda": {
+    "model": {
+     "10": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 30
+     },
+     "50": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 8
+     },
+     "15": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 8
+     },
+     "30": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 8
+     },
+     "50": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 8
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 15
+     },
+     "30": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 30
+     },
+     "50": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 10
+     },
+     "15": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 15
+     },
+     "30": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 30
+     },
+     "50": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 10
+     },
+     "15": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 15
+     },
+     "30": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 30
+     },
+     "50": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 3,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 10
+     },
+     "15": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 15
+     },
+     "30": {
+      "events": 3,
+      "caught": 1,
+      "catch": 0.3333333333333333,
+      "flagged": 30
+     },
+     "50": {
+      "events": 3,
+      "caught": 2,
+      "catch": 0.6666666666666666,
+      "flagged": 50
+     }
+    }
+   },
+   "contracosta": {
+    "model": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 8
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 8
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 8
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 8
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 1,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    }
+   },
+   "santaclara": {
+    "model": {
+     "10": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 6,
+      "catch": 0.75,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 6,
+      "catch": 0.75,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 6,
+      "catch": 0.75,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 8
+     },
+     "15": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 8
+     },
+     "30": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 8
+     },
+     "50": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 8
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 5,
+      "catch": 0.625,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 7,
+      "catch": 0.875,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 7,
+      "catch": 0.875,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 2,
+      "catch": 0.25,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 3,
+      "catch": 0.375,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 5,
+      "catch": 0.625,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 8,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 8,
+      "caught": 1,
+      "catch": 0.125,
+      "flagged": 10
+     },
+     "15": {
+      "events": 8,
+      "caught": 4,
+      "catch": 0.5,
+      "flagged": 15
+     },
+     "30": {
+      "events": 8,
+      "caught": 6,
+      "catch": 0.75,
+      "flagged": 30
+     },
+     "50": {
+      "events": 8,
+      "caught": 6,
+      "catch": 0.75,
+      "flagged": 50
+     }
+    }
+   },
+   "sonoma": {
+    "model": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 50
+     }
+    },
+    "warning": {
+     "10": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 9
+     },
+     "15": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 9
+     },
+     "30": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 9
+     },
+     "50": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 9
+     }
+    },
+    "gust": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 50
+     }
+    },
+    "logistic": {
+     "10": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 3,
+      "catch": 0.6,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 50
+     }
+    },
+    "persistence": {
+     "10": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 50
+     }
+    },
+    "climatology": {
+     "10": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 0,
+      "catch": 0.0,
+      "flagged": 50
+     }
+    },
+    "pair_warning_then_model": {
+     "10": {
+      "events": 5,
+      "caught": 1,
+      "catch": 0.2,
+      "flagged": 10
+     },
+     "15": {
+      "events": 5,
+      "caught": 2,
+      "catch": 0.4,
+      "flagged": 15
+     },
+     "30": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 30
+     },
+     "50": {
+      "events": 5,
+      "caught": 4,
+      "catch": 0.8,
+      "flagged": 50
+     }
+    }
+   }
+  }
+ },
+ "curves": {
+  "2024": {
+   "model": {
+    "10": {
+     "events": 33,
+     "caught": 15,
+     "catch": 0.45454545454545453,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 17,
+     "catch": 0.5151515151515151,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 18,
+     "catch": 0.5454545454545454,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5757575757575758,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "warning": {
+    "10": {
+     "events": 33,
+     "caught": 7,
+     "catch": 0.21212121212121213,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 8,
+     "catch": 0.24242424242424243,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 11,
+     "catch": 0.3333333333333333,
+     "flags": 78,
+     "flags_per_county_year": 19.5
+    },
+    "50": {
+     "events": 33,
+     "caught": 11,
+     "catch": 0.3333333333333333,
+     "flags": 78,
+     "flags_per_county_year": 19.5
+    }
+   },
+   "gust": {
+    "10": {
+     "events": 33,
+     "caught": 10,
+     "catch": 0.30303030303030304,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 11,
+     "catch": 0.3333333333333333,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 14,
+     "catch": 0.42424242424242425,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 17,
+     "catch": 0.5151515151515151,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "logistic": {
+    "10": {
+     "events": 33,
+     "caught": 14,
+     "catch": 0.42424242424242425,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 15,
+     "catch": 0.45454545454545453,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5757575757575758,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 21,
+     "catch": 0.6363636363636364,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "persistence": {
+    "10": {
+     "events": 33,
+     "caught": 11,
+     "catch": 0.3333333333333333,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 11,
+     "catch": 0.3333333333333333,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 12,
+     "catch": 0.36363636363636365,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 13,
+     "catch": 0.3939393939393939,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "climatology": {
+    "10": {
+     "events": 33,
+     "caught": 0,
+     "catch": 0.0,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 0,
+     "catch": 0.0,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 1,
+     "catch": 0.030303030303030304,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 3,
+     "catch": 0.09090909090909091,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "pair_warning_then_model": {
+    "10": {
+     "events": 33,
+     "caught": 8,
+     "catch": 0.24242424242424243,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 33,
+     "caught": 10,
+     "catch": 0.30303030303030304,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 33,
+     "caught": 19,
+     "catch": 0.5757575757575758,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 33,
+     "caught": 21,
+     "catch": 0.6363636363636364,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   }
+  },
+  "2025": {
+   "model": {
+    "10": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.35294117647058826,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 10,
+     "catch": 0.5882352941176471,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6470588235294118,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7058823529411765,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "warning": {
+    "10": {
+     "events": 17,
+     "caught": 2,
+     "catch": 0.11764705882352941,
+     "flags": 33,
+     "flags_per_county_year": 8.25
+    },
+    "15": {
+     "events": 17,
+     "caught": 2,
+     "catch": 0.11764705882352941,
+     "flags": 33,
+     "flags_per_county_year": 8.25
+    },
+    "30": {
+     "events": 17,
+     "caught": 2,
+     "catch": 0.11764705882352941,
+     "flags": 33,
+     "flags_per_county_year": 8.25
+    },
+    "50": {
+     "events": 17,
+     "caught": 2,
+     "catch": 0.11764705882352941,
+     "flags": 33,
+     "flags_per_county_year": 8.25
+    }
+   },
+   "gust": {
+    "10": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.35294117647058826,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 8,
+     "catch": 0.47058823529411764,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7058823529411765,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7058823529411765,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "logistic": {
+    "10": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.35294117647058826,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.35294117647058826,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 7,
+     "catch": 0.4117647058823529,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 10,
+     "catch": 0.5882352941176471,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "persistence": {
+    "10": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.35294117647058826,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 6,
+     "catch": 0.35294117647058826,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 7,
+     "catch": 0.4117647058823529,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 8,
+     "catch": 0.47058823529411764,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "climatology": {
+    "10": {
+     "events": 17,
+     "caught": 0,
+     "catch": 0.0,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 0,
+     "catch": 0.0,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 1,
+     "catch": 0.058823529411764705,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 4,
+     "catch": 0.23529411764705882,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   },
+   "pair_warning_then_model": {
+    "10": {
+     "events": 17,
+     "caught": 3,
+     "catch": 0.17647058823529413,
+     "flags": 40,
+     "flags_per_county_year": 10.0
+    },
+    "15": {
+     "events": 17,
+     "caught": 7,
+     "catch": 0.4117647058823529,
+     "flags": 60,
+     "flags_per_county_year": 15.0
+    },
+    "30": {
+     "events": 17,
+     "caught": 11,
+     "catch": 0.6470588235294118,
+     "flags": 120,
+     "flags_per_county_year": 30.0
+    },
+    "50": {
+     "events": 17,
+     "caught": 12,
+     "catch": 0.7058823529411765,
+     "flags": 200,
+     "flags_per_county_year": 50.0
+    }
+   }
+  }
+ },
+ "binary": {
+  "2024": {
+   "gust_ge_50": {
+    "events": 33,
+    "caught": 15,
+    "flagged": 187,
+    "catch": 0.45454545454545453,
+    "flags_per_county_year": 46.75
+   },
+   "model_peak_ge_10k": {
+    "events": 33,
+    "caught": 9,
+    "flagged": 16,
+    "catch": 0.2727272727272727,
+    "flags_per_county_year": 4.0
+   },
+   "warning_any": {
+    "events": 33,
+    "caught": 11,
+    "flagged": 78,
+    "catch": 0.3333333333333333,
+    "flags_per_county_year": 19.5
+   }
+  },
+  "2025": {
+   "gust_ge_50": {
+    "events": 17,
+    "caught": 11,
+    "flagged": 152,
+    "catch": 0.6470588235294118,
+    "flags_per_county_year": 38.0
+   },
+   "model_peak_ge_10k": {
+    "events": 17,
+    "caught": 3,
+    "flagged": 19,
+    "catch": 0.17647058823529413,
+    "flags_per_county_year": 4.75
+   },
+   "warning_any": {
+    "events": 17,
+    "caught": 2,
+    "flagged": 33,
+    "catch": 0.11764705882352941,
+    "flags_per_county_year": 8.25
+   }
+  }
+ },
+ "b5": {
+  "2024": {
+   "warning_days": 78,
+   "warning_events": 11,
+   "spearman": 0.3403,
+   "spearman_ci": [
+    0.0996,
+    0.5565
+   ],
+   "top_third_days": 26,
+   "top_third_events": 8,
+   "top_third_event_share": 0.7273,
+   "top_third_customer_share": 0.6957,
+   "size_mae_model": 5514.0,
+   "size_mae_warning_mean": 8411.0,
+   "warning_mean_train": 8803.0,
+   "warning_mean_n_days": 105,
+   "pair_product": {
+    "10": {
+     "pair_warning_then_model": {
+      "events": 33,
+      "caught": 8,
+      "catch": 0.24242424242424243,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     },
+     "warning": {
+      "events": 33,
+      "caught": 7,
+      "catch": 0.21212121212121213,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     },
+     "model": {
+      "events": 33,
+      "caught": 15,
+      "catch": 0.45454545454545453,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     },
+     "gust": {
+      "events": 33,
+      "caught": 10,
+      "catch": 0.30303030303030304,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     }
+    },
+    "15": {
+     "pair_warning_then_model": {
+      "events": 33,
+      "caught": 10,
+      "catch": 0.30303030303030304,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     },
+     "warning": {
+      "events": 33,
+      "caught": 8,
+      "catch": 0.24242424242424243,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     },
+     "model": {
+      "events": 33,
+      "caught": 17,
+      "catch": 0.5151515151515151,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     },
+     "gust": {
+      "events": 33,
+      "caught": 11,
+      "catch": 0.3333333333333333,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     }
+    },
+    "30": {
+     "pair_warning_then_model": {
+      "events": 33,
+      "caught": 19,
+      "catch": 0.5757575757575758,
+      "flags": 120,
+      "flags_per_county_year": 30.0
+     },
+     "warning": {
+      "events": 33,
+      "caught": 11,
+      "catch": 0.3333333333333333,
+      "flags": 78,
+      "flags_per_county_year": 19.5
+     },
+     "model": {
+      "events": 33,
+      "caught": 18,
+      "catch": 0.5454545454545454,
+      "flags": 120,
+      "flags_per_county_year": 30.0
+     },
+     "gust": {
+      "events": 33,
+      "caught": 14,
+      "catch": 0.42424242424242425,
+      "flags": 120,
+      "flags_per_county_year": 30.0
+     }
+    },
+    "50": {
+     "pair_warning_then_model": {
+      "events": 33,
+      "caught": 21,
+      "catch": 0.6363636363636364,
+      "flags": 200,
+      "flags_per_county_year": 50.0
+     },
+     "warning": {
+      "events": 33,
+      "caught": 11,
+      "catch": 0.3333333333333333,
+      "flags": 78,
+      "flags_per_county_year": 19.5
+     },
+     "model": {
+      "events": 33,
+      "caught": 19,
+      "catch": 0.5757575757575758,
+      "flags": 200,
+      "flags_per_county_year": 50.0
+     },
+     "gust": {
+      "events": 33,
+      "caught": 17,
+      "catch": 0.5151515151515151,
+      "flags": 200,
+      "flags_per_county_year": 50.0
+     }
+    }
+   },
+   "model_alone_on_warning_days": {
+    "10": {
+     "events": 11,
+     "caught": 8,
+     "flagged": 40
+    },
+    "15": {
+     "events": 11,
+     "caught": 10,
+     "flagged": 60
+    },
+    "30": {
+     "events": 11,
+     "caught": 11,
+     "flagged": 78
+    },
+    "50": {
+     "events": 11,
+     "caught": 11,
+     "flagged": 78
+    }
+   }
+  },
+  "2025": {
+   "warning_days": 33,
+   "warning_events": 2,
+   "spearman": 0.3015,
+   "spearman_ci": [
+    -0.0682,
+    0.6138
+   ],
+   "top_third_days": 11,
+   "top_third_events": 2,
+   "top_third_event_share": 1.0,
+   "top_third_customer_share": 0.5535,
+   "size_mae_model": 3876.0,
+   "size_mae_warning_mean": 6957.0,
+   "warning_mean_train": 8751.0,
+   "warning_mean_n_days": 148,
+   "pair_product": {
+    "10": {
+     "pair_warning_then_model": {
+      "events": 17,
+      "caught": 3,
+      "catch": 0.17647058823529413,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     },
+     "warning": {
+      "events": 17,
+      "caught": 2,
+      "catch": 0.11764705882352941,
+      "flags": 33,
+      "flags_per_county_year": 8.25
+     },
+     "model": {
+      "events": 17,
+      "caught": 6,
+      "catch": 0.35294117647058826,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     },
+     "gust": {
+      "events": 17,
+      "caught": 6,
+      "catch": 0.35294117647058826,
+      "flags": 40,
+      "flags_per_county_year": 10.0
+     }
+    },
+    "15": {
+     "pair_warning_then_model": {
+      "events": 17,
+      "caught": 7,
+      "catch": 0.4117647058823529,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     },
+     "warning": {
+      "events": 17,
+      "caught": 2,
+      "catch": 0.11764705882352941,
+      "flags": 33,
+      "flags_per_county_year": 8.25
+     },
+     "model": {
+      "events": 17,
+      "caught": 10,
+      "catch": 0.5882352941176471,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     },
+     "gust": {
+      "events": 17,
+      "caught": 8,
+      "catch": 0.47058823529411764,
+      "flags": 60,
+      "flags_per_county_year": 15.0
+     }
+    },
+    "30": {
+     "pair_warning_then_model": {
+      "events": 17,
+      "caught": 11,
+      "catch": 0.6470588235294118,
+      "flags": 120,
+      "flags_per_county_year": 30.0
+     },
+     "warning": {
+      "events": 17,
+      "caught": 2,
+      "catch": 0.11764705882352941,
+      "flags": 33,
+      "flags_per_county_year": 8.25
+     },
+     "model": {
+      "events": 17,
+      "caught": 11,
+      "catch": 0.6470588235294118,
+      "flags": 120,
+      "flags_per_county_year": 30.0
+     },
+     "gust": {
+      "events": 17,
+      "caught": 12,
+      "catch": 0.7058823529411765,
+      "flags": 120,
+      "flags_per_county_year": 30.0
+     }
+    },
+    "50": {
+     "pair_warning_then_model": {
+      "events": 17,
+      "caught": 12,
+      "catch": 0.7058823529411765,
+      "flags": 200,
+      "flags_per_county_year": 50.0
+     },
+     "warning": {
+      "events": 17,
+      "caught": 2,
+      "catch": 0.11764705882352941,
+      "flags": 33,
+      "flags_per_county_year": 8.25
+     },
+     "model": {
+      "events": 17,
+      "caught": 12,
+      "catch": 0.7058823529411765,
+      "flags": 200,
+      "flags_per_county_year": 50.0
+     },
+     "gust": {
+      "events": 17,
+      "caught": 12,
+      "catch": 0.7058823529411765,
+      "flags": 200,
+      "flags_per_county_year": 50.0
+     }
+    }
+   },
+   "model_alone_on_warning_days": {
+    "10": {
+     "events": 2,
+     "caught": 2,
+     "flagged": 33
+    },
+    "15": {
+     "events": 2,
+     "caught": 2,
+     "flagged": 33
+    },
+    "30": {
+     "events": 2,
+     "caught": 2,
+     "flagged": 33
+    },
+    "50": {
+     "events": 2,
+     "caught": 2,
+     "flagged": 33
+    }
+   }
+  }
+ },
+ "bootstrap": {
+  "2024": {
+   "n_events": 33,
+   "stats": {
+    "model": {
+     "catch": 0.5455,
+     "ci": [
+      0.3636,
+      0.7273
+     ]
+    },
+    "warning": {
+     "catch": 0.3333,
+     "ci": [
+      0.1818,
+      0.5152
+     ]
+    },
+    "gust": {
+     "catch": 0.4242,
+     "ci": [
+      0.2727,
+      0.6061
+     ]
+    },
+    "logistic": {
+     "catch": 0.5758,
+     "ci": [
+      0.4242,
+      0.7576
+     ]
+    },
+    "persistence": {
+     "catch": 0.3636,
+     "ci": [
+      0.2121,
+      0.5455
+     ]
+    },
+    "climatology": {
+     "catch": 0.0303,
+     "ci": [
+      0.0,
+      0.0909
+     ]
+    },
+    "pair_warning_then_model": {
+     "catch": 0.5758,
+     "ci": [
+      0.3939,
+      0.7273
+     ]
+    },
+    "model_vs_warning": {
+     "diff": 0.2121,
+     "ci": [
+      0.0,
+      0.4242
+     ],
+     "mcnemar": {
+      "model_only": 10,
+      "baseline_only": 3,
+      "p": 0.0923
+     }
+    },
+    "model_vs_gust": {
+     "diff": 0.1212,
+     "ci": [
+      -0.0909,
+      0.3333
+     ],
+     "mcnemar": {
+      "model_only": 8,
+      "baseline_only": 4,
+      "p": 0.3877
+     }
+    },
+    "model_vs_logistic": {
+     "diff": -0.0303,
+     "ci": [
+      -0.1818,
+      0.1212
+     ],
+     "mcnemar": {
+      "model_only": 3,
+      "baseline_only": 4,
+      "p": 1.0
+     }
+    },
+    "model_vs_persistence": {
+     "diff": 0.1818,
+     "ci": [
+      0.0,
+      0.3636
+     ],
+     "mcnemar": {
+      "model_only": 9,
+      "baseline_only": 3,
+      "p": 0.146
+     }
+    },
+    "model_vs_climatology": {
+     "diff": 0.5152,
+     "ci": [
+      0.3333,
+      0.697
+     ],
+     "mcnemar": {
+      "model_only": 18,
+      "baseline_only": 1,
+      "p": 0.0001
+     }
+    },
+    "model_vs_pair_warning_then_model": {
+     "diff": -0.0303,
+     "ci": [
+      -0.1515,
+      0.0909
+     ],
+     "mcnemar": {
+      "model_only": 2,
+      "baseline_only": 3,
+      "p": 1.0
+     }
+    },
+    "pair_vs_warning": {
+     "diff": 0.2424,
+     "ci": [
+      0.0909,
+      0.3939
+     ],
+     "mcnemar": {
+      "model_only": 8,
+      "baseline_only": 0,
+      "p": 0.0078
+     }
+    },
+    "pair_vs_model": {
+     "diff": 0.0303,
+     "ci": [
+      -0.0909,
+      0.1515
+     ],
+     "mcnemar": {
+      "model_only": 3,
+      "baseline_only": 2,
+      "p": 1.0
+     }
+    },
+    "pair_vs_gust": {
+     "diff": 0.1515,
+     "ci": [
+      -0.0303,
+      0.3333
+     ],
+     "mcnemar": {
+      "model_only": 8,
+      "baseline_only": 3,
+      "p": 0.2266
+     }
+    }
+   },
+   "event_rows": [
+    {
+     "county": "alameda",
+     "date": "2024-01-11",
+     "actual": 15741.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 1,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "alameda",
+     "date": "2024-02-03",
+     "actual": 20676.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "alameda",
+     "date": "2024-02-04",
+     "actual": 28382.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "alameda",
+     "date": "2024-03-13",
+     "actual": 14504.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "alameda",
+     "date": "2024-03-31",
+     "actual": 11785.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "alameda",
+     "date": "2024-07-02",
+     "actual": 12014.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "alameda",
+     "date": "2024-11-05",
+     "actual": 13380.0,
+     "caught_model": 0,
+     "caught_warning": 1,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "alameda",
+     "date": "2024-12-13",
+     "actual": 20925.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "contracosta",
+     "date": "2024-02-03",
+     "actual": 17567.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "contracosta",
+     "date": "2024-02-04",
+     "actual": 41219.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "contracosta",
+     "date": "2024-07-03",
+     "actual": 11217.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "contracosta",
+     "date": "2024-08-07",
+     "actual": 14912.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "contracosta",
+     "date": "2024-12-13",
+     "actual": 19277.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-02-03",
+     "actual": 51882.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-02-04",
+     "actual": 145840.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-02-05",
+     "actual": 66056.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-02-06",
+     "actual": 20246.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-02-28",
+     "actual": 23907.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-07-01",
+     "actual": 14688.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-10-02",
+     "actual": 18320.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-10-05",
+     "actual": 12558.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-12-10",
+     "actual": 13050.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2024-12-13",
+     "actual": 16863.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-02-03",
+     "actual": 13196.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-02-04",
+     "actual": 51885.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-02-05",
+     "actual": 32925.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-02-06",
+     "actual": 19905.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-02-07",
+     "actual": 10942.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-02-19",
+     "actual": 12156.0,
+     "caught_model": 0,
+     "caught_warning": 1,
+     "caught_gust": 0,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-03-01",
+     "actual": 28498.0,
+     "caught_model": 0,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-05-16",
+     "actual": 12848.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-06-25",
+     "actual": 17528.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "sonoma",
+     "date": "2024-12-13",
+     "actual": 11403.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    }
+   ]
+  },
+  "2025": {
+   "n_events": 17,
+   "stats": {
+    "model": {
+     "catch": 0.6471,
+     "ci": [
+      0.4118,
+      0.8824
+     ]
+    },
+    "warning": {
+     "catch": 0.1176,
+     "ci": [
+      0.0,
+      0.2941
+     ]
+    },
+    "gust": {
+     "catch": 0.7059,
+     "ci": [
+      0.4706,
+      0.8824
+     ]
+    },
+    "logistic": {
+     "catch": 0.4118,
+     "ci": [
+      0.1765,
+      0.6471
+     ]
+    },
+    "persistence": {
+     "catch": 0.4118,
+     "ci": [
+      0.1765,
+      0.6471
+     ]
+    },
+    "climatology": {
+     "catch": 0.0588,
+     "ci": [
+      0.0,
+      0.1765
+     ]
+    },
+    "pair_warning_then_model": {
+     "catch": 0.6471,
+     "ci": [
+      0.4118,
+      0.8824
+     ]
+    },
+    "model_vs_warning": {
+     "diff": 0.5294,
+     "ci": [
+      0.2941,
+      0.7647
+     ],
+     "mcnemar": {
+      "model_only": 9,
+      "baseline_only": 0,
+      "p": 0.0039
+     }
+    },
+    "model_vs_gust": {
+     "diff": -0.0588,
+     "ci": [
+      -0.2353,
+      0.1176
+     ],
+     "mcnemar": {
+      "model_only": 1,
+      "baseline_only": 2,
+      "p": 1.0
+     }
+    },
+    "model_vs_logistic": {
+     "diff": 0.2353,
+     "ci": [
+      0.0,
+      0.4706
+     ],
+     "mcnemar": {
+      "model_only": 5,
+      "baseline_only": 1,
+      "p": 0.2188
+     }
+    },
+    "model_vs_persistence": {
+     "diff": 0.2353,
+     "ci": [
+      0.0,
+      0.4706
+     ],
+     "mcnemar": {
+      "model_only": 5,
+      "baseline_only": 1,
+      "p": 0.2188
+     }
+    },
+    "model_vs_climatology": {
+     "diff": 0.5882,
+     "ci": [
+      0.3529,
+      0.8235
+     ],
+     "mcnemar": {
+      "model_only": 10,
+      "baseline_only": 0,
+      "p": 0.002
+     }
+    },
+    "model_vs_pair_warning_then_model": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "model_only": 0,
+      "baseline_only": 0,
+      "p": null
+     }
+    },
+    "pair_vs_warning": {
+     "diff": 0.5294,
+     "ci": [
+      0.2941,
+      0.7647
+     ],
+     "mcnemar": {
+      "model_only": 9,
+      "baseline_only": 0,
+      "p": 0.0039
+     }
+    },
+    "pair_vs_model": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "model_only": 0,
+      "baseline_only": 0,
+      "p": null
+     }
+    },
+    "pair_vs_gust": {
+     "diff": -0.0588,
+     "ci": [
+      -0.2353,
+      0.1176
+     ],
+     "mcnemar": {
+      "model_only": 1,
+      "baseline_only": 2,
+      "p": 1.0
+     }
+    }
+   },
+   "event_rows": [
+    {
+     "county": "alameda",
+     "date": "2025-02-12",
+     "actual": 11925.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "alameda",
+     "date": "2025-02-13",
+     "actual": 11889.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "alameda",
+     "date": "2025-08-11",
+     "actual": 10593.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "contracosta",
+     "date": "2025-05-05",
+     "actual": 11336.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-02-12",
+     "actual": 12025.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 1,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-03-11",
+     "actual": 39388.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-03-12",
+     "actual": 22895.0,
+     "caught_model": 1,
+     "caught_warning": 1,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-03-30",
+     "actual": 40070.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-10-13",
+     "actual": 10738.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-12-23",
+     "actual": 30821.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-12-24",
+     "actual": 10850.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "santaclara",
+     "date": "2025-12-25",
+     "actual": 12282.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 0,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2025-07-18",
+     "actual": 19392.0,
+     "caught_model": 0,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 0
+    },
+    {
+     "county": "sonoma",
+     "date": "2025-11-14",
+     "actual": 15034.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 0,
+     "caught_logistic": 0,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2025-12-23",
+     "actual": 21741.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 0,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2025-12-24",
+     "actual": 20300.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    },
+    {
+     "county": "sonoma",
+     "date": "2025-12-25",
+     "actual": 16454.0,
+     "caught_model": 1,
+     "caught_warning": 0,
+     "caught_gust": 1,
+     "caught_logistic": 1,
+     "caught_persistence": 1,
+     "caught_climatology": 0,
+     "caught_pair_warning_then_model": 1
+    }
+   ]
+  }
+ },
+ "generated_at": "2026-11-13T06:25:01.874971+00:00"
+}

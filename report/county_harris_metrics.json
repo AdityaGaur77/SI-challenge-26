@@ -1,0 +1,33 @@
+{
+ "county": "harris",
+ "fips": "48201",
+ "test_years": [
+  2024,
+  2025
+ ],
+ "folds": [
+  {
+   "year": 2024,
+   "days": 366,
+   "event_days": 41,
+   "catch10": 0.171,
+   "catch30": 0.439,
+   "mae": 28883,
+   "peak_max": 1660703
+  },
+  {
+   "year": 2025,
+   "days": 364,
+   "event_days": 40,
+   "catch10": 0.175,
+   "catch30": 0.35,
+   "mae": 4335,
+   "peak_max": 148911
+  }
+ ],
+ "event_days": 81,
+ "catch10": 0.173,
+ "catch30": 0.395,
+ "note": "same frozen design as Alameda (era-anchored folds, TH=10,000, identical features/baselines); zero re-tuning; weather tripod = census internal point \u00b10.35\u00b0 rule; not the hand-tuned Alameda tripod",
+ "artifact": "county_harris_metrics.json"
+}

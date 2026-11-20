@@ -1,0 +1,62 @@
+URL: https://www.morningjournalnews.com/news/local-news/2026/04/heartland-christian-school-team-named-ohio-state-champions-in-2026-presidential-ai-challenge/
+STATUS: 200
+
+Local News
+Heartland Christian School team named Ohio State Champions in 2026 Presidential AI Challenge
+April 16, 2026
+2 min read
+Trending
+COLUMBIANA -- Two students from Heartland Christian School (HCS) have been named the Official Ohio State Champions in the 2026 Presidential AI Challenge (PAIC), a nationwide K-12 competition launched under the President's Executive Order 14277 to advance artificial intelligence education for American youth.
+Evan Stambaugh and Brody Conaway, competing in High School Track II (Technical -- Built AI Technology), developed a fully functional AI-powered system titled The project was supervised by Elijah Stambaugh, Chief Academic Officer at HCS and founder of Refining Education and Creator-Class.
+Personalized parent communication is one of the most persistent challenges in K-12 education. Teachers spend an estimated two to three hours a week crafting individualized communications. That is time most educators simply don't have. Generic mass communication, meanwhile, fails to give families meaningful insight into their child's learning. The result is a widening gap between classroom and home.
+Rather than building a chatbot or conceptual demo, the team engineered a production-ready automation pipeline that generates personalized communication at scale with zero additional teacher workload. Google's Gemini large language model processes classroom information carefully with engineered system and user prompts. The AI generates a unique communication that is emailed to each family automatically.
+The architecture leverages several advanced AI concepts including Retrieval-Augmented Generation (RAG), vector database embeddings for semantic search, and context engineering, which is the discipline of managing what information enters the AI's context window to maximize output quality. The team also demonstrated skill-based composability, building reusable workflow modules that can be swapped and scaled as new tools emerge.
+The framework the students built extends well beyond parent communication. The same context-plus-automation architecture can power individualized progress reports, differentiated learning plans, and adaptive student activities and lays the groundwork for what Stambaugh calls an "educator operating system" where AI amplifies teacher expertise rather than replacing it.
+As Ohio State Champions, the team now advances to the East Central Regional Competition on April 13, with regional winners announced April 16. National champions will be announced in June, with the possibility of representing Ohio in Washington, D.C.
+"Three months before this project, these students had never built anything with AI," said Elijah Stambaugh. "They didn't just learn to use AI tools -- they learned the math and science behind how AI works, then applied it to solve a real problem in their own community. That's exactly what this challenge was designed to do."
+
+--- LINKS ---
+/
+/forms/submit-news/
+/terms-of-service/
+http://morningjournalnews.column.us/place
+https://classifieds.morningjournalnews.com
+https://classifieds.morningjournalnews.com/view/?classification=504
+https://neohiogethired.com/
+https://subscribe.morningjournalnews.com/shop/?utm_source=newspaper-site&utm_medium=referral&utm_campaign=subscription-promo&utm_content=popup-subscribe-today
+https://subscribe.morningjournalnews.com?utm_source=newspaper-site&utm_medium=referral&utm_campaign=subscription-promo&utm_content=header-nav-subscribe-today
+https://subscribe.morningjournalnews.com?utm_source=newspaper-site&utm_medium=referral&utm_campaign=subscription-promo&utm_content=header-subscribe
+https://twitter.com/Morning_Journal
+https://www.facebook.com/Lisbon-Morning-Journal-100144484852464
+https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.morningjournalnews.com%2Fnews%2Flocal-news%2F2026%2F04%2Fheartland-christian-school-team-named-ohio-state-champions-in-2026-presidential-ai-challenge%2F
+https://www.morningjournalnews.com/
+https://www.morningjournalnews.com/advertise/
+https://www.morningjournalnews.com/contact-us/
+https://www.morningjournalnews.com/forms/submit-news/
+https://www.morningjournalnews.com/life/
+https://www.morningjournalnews.com/life/anniversaries/
+https://www.morningjournalnews.com/life/births-birthdays/
+https://www.morningjournalnews.com/life/engagements/
+https://www.morningjournalnews.com/life/weddings/
+https://www.morningjournalnews.com/news/
+https://www.morningjournalnews.com/news/court-news/
+https://www.morningjournalnews.com/news/international-news-apwire/
+https://www.morningjournalnews.com/news/local-news/
+https://www.morningjournalnews.com/news/national-news-apwire/
+https://www.morningjournalnews.com/news/ohio-news-apwire/
+https://www.morningjournalnews.com/news/police-news/
+https://www.morningjournalnews.com/obituaries/
+https://www.morningjournalnews.com/opinion/
+https://www.morningjournalnews.com/opinion/editorials/
+https://www.morningjournalnews.com/opinion/letters-to-the-editor/
+https://www.morningjournalnews.com/sports/
+https://www.morningjournalnews.com/sports/local-sports/
+https://www.morningjournalnews.com/sports/national-sports-apwire/
+https://www.morningjournalnews.com/sports/ohio-sports-apwire/
+https://www.morningjournalnews.com/sports/sports-columns/
+https://www.morningjournalnews.com/statement-of-values/
+https://www.morningjournalnews.com/subscribe/
+https://www.morningjournalnews.com/terms-of-service/
+https://www.mynewsonthego.com/mornjrn/
+https://www.publicnoticesohio.com
+https://x.com/intent/post?url=https%3A%2F%2Fwww.morningjournalnews.com%2Fnews%2Flocal-news%2F2026%2F04%2Fheartland-christian-school-team-named-ohio-state-champions-in-2026-presidential-ai-challenge%2F&text=Heartland%20Christian%20School%20team%20named%20Ohio%20State%20Champions%20in%202026%20Presidential%20AI%20Challenge

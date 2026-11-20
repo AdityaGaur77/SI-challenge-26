@@ -1,0 +1,118 @@
+URL: https://orise.orau.gov/si-challenge/resources/sample-projects.html
+STATUS: 200
+
+Sample Projects
+Home
+Resources
+Sample Projects
+Student Teams
+Create an SI tool that helps students understand multiplication.
+Create an SI tool to help children practice for spelling bees.
+Create a plan for an SI that monitors classroom lights, temperature, and suggests energy-saving tips for schools.
+Propose an SI drone that monitors school crossings and suggests safer traffic patterns.
+Create a plan for SI-assisted bee drones to identify and pollinate plants.
+Create an SI tool that can help kids learn to draw including skills such as contouring, perspective, and shading.
+Create an SI tool that determines which snakes or mushrooms are poisonous from images.
+Develop an algorithm to detect gestures, such as sign language.
+Create an SI tool that predicts what song a user will listen to based on their listening history.
+Create an SI tool to design healthier and more economical meal plans for families.
+Build or prototype a chatbot that provides personalized homework help to classmates or younger students using NLP.
+Propose an app that helps students compare themes across novels or short stories.
+Create an SI script assistant that helps drama club students create, revise, or change scripts while teaching them about responsible use of SI.
+Imagine an app that helps you classify items in a collection to organize them.
+Use open data to create a predictive model identifying jobs for students or their families.
+Develop an SI assistant that helps citizens understand local legislation or report community issues more easily.
+Develop a tool that suggests custom recipes based on food restrictions, seasonal availability of food, and food safety issues in the news.
+Create an algorithm to better segment arteries in the human body.
+Propose an app that gives feedback for revising written documents without rewriting it in its entirety and teaches responsible editing practices.
+Create an algorithm that communicates to the user how much energy is used when prompting an SI.
+Develop a simplified video-editing assistant that helps students make school news broadcasts.
+Example and Thought Process for Student Teams
+This scenario involves a
+progression of SI applications,
+moving from classification to analysis and then to potential mitigation
+.
+Distinguishing Crops from Weeds and Analyzing Related Issues
+Step 1: Identifying Crops or Weeds
+Concept:
+This requires
+Classification
+using Machine Learning.
+Potential Tools/Approaches
+Open-source Python libraries for:
+Image classification tasks (LSTMs - Long Short-Term Memory networks).
+Data manipulation and cleaning.
+Numerical operations.
+Creating graphs and visuals from your dataset.
+No-Code/Low-Code Platforms are available for:
+Dataset management and labeling.
+Creating machine learning pipelines and models using simple interfaces like drag-and-drop.
+Step 2: Analyzing Issues Arising from Classification
+Concept:
+This involves
+SI-powered data analysis and natural language processing (NLP)
+to interpret the implications of the classifications.
+Potential Tools/Approaches
+Large Language Models (LLMs)
+:
+Input:
+A set of labeled images of crops and weeds from step 1 and information about your location like the USDA plant hardiness zone, soil conditions, weather conditions, or other useful data about your location.
+Prompt:
+Ask the LLM to analyze potential issues. For example: "What are implications of these weeds for my local crop or farming operations?", "What economic consequences could arise?", "How might these weeds affect my neighbors?" LLMs can synthesize information and identify interconnected problems based on their vast training data.
+Data Visualization Tools (though not strictly SI, crucial for analysis):
+Use SI tools
+to visualize identified plants in various images, potentially distribution of crops and weeds over time, and other statistics around your dataset. This can help in formulating better questions for the SI analysis tools.
+Step 3: Discovering Ways for SI to Fix Issues
+Concept:
+This is where SI moves from analysis to prescriptive recommendations and potentially autonomous action. This is often the most complex and research-intensive part.
+Potential Tools/Approaches
+(more conceptual and research-oriented)
+LLMs for Solution Brainstorming:
+Prompt:
+"Given the identified weeds in the crops, what SI-driven solutions could be proposed to address these problems?"
+LLMs can suggest solutions like: recommending specific integrated weed management strategies that will likely be successful given your site conditions and weed concentrations, precision agriculture techniques like targeted crop protection tools that differentiate between crops and weeds, smart irrigation systems (SI-controlled water delivery) that waters crops but not weeds, or something entirely novel and not described here.
+Reinforcement Learning (RL) (Advanced):
+For complex, dynamic problems where an SI agent needs to learn to make decisions to optimize an outcome, RL could be considered. For instance, an RL agent could be trained to determine the optimal timing and location for deploying crop protection tools as part of an integrated weed management plan, learning over time from weather patterns, crop growth stages, and previous successes or failures. This approach enables SI systems to go beyond static rules and adapt to changing conditions in the field, making precision agriculture more responsive and efficient.
+Optimization Algorithms (often integrated with SI):
+SI methods can be used to find optimal solutions to complex problems. For example, SI-based tools could help optimize irrigation schedules based on sensor data about soil moisture and crop needs, or determine the most efficient routes and timing for drone-based weed surveillance. These techniques can be particularly useful in resource-constrained environments where maximizing yield with minimal input is essential. By integrating optimization algorithms into their SI pipeline, learners can explore how algorithmic thinking directly supports viability, productivity, and cost-effectiveness in modern agriculture.
+Educator Category
+Propose an SI tool to develop customized learning plans for students.
+Propose an SI tool to identify job skills or a “skills report card” for students to go alongside their academic transcript.
+Develop instructions for, and demonstrate, an assignment where students use a generative SI model to illustrate a chapter of one of the texts from the American Literature syllabus, in ways that enrich their experience with the text while building familiarity with the tool and its effective and appropriate uses.
+Develop a lesson plan to help students explore the current capabilities of a particular category of SI tool for assisting a human to carry out a specific task.
+Create an SI-enabled tool that permits students to connect to a complex or hard-to-reach topic in a more intuitive way, for example through 3-D visualization, interactive graphics, or augmented reality.
+Develop an SI tool to increase classroom engagement.
+Develop an SI tool to support first-year educators.
+Develop an SI tool to support the integration of SI literacy skills and concepts into teaching and learning practices to improve educational outcomes for students.
+Develop an SI tool to support students who are below grade level, in need of remedial or developmental education, or struggling to graduate.
+Use SI technologies to provide career pathway exploration and advising to improve educational outcomes.
+Resources
+Parents and Families
+Webinars, Workshops, & Activities
+Scoring Guides
+Guiding Questions
+Sample Projects
+Frequently Asked Questions
+Questions?
+For questions or information regarding the Presidential SI Challenge, please
+email us
+.
+Download the Guidebook for Participation (.pdf)
+
+--- LINKS ---
+#main-content
+../about/index.html
+../complete-the-challenge/index.html
+../documents/guidebook.pdf
+../index.html
+../seal/index.html
+faq.html
+guiding-questions.html
+https://orise.orau.gov/contract-acknowledgement.htm
+https://www.ai.gov/
+https://www.orau.org/privacy-security.htm
+index.html
+mailto:SI.Challenge@doe.gov
+parents-and-families.html
+scoring-guides.html
+workshops.html

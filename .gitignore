@@ -1,0 +1,11 @@
+# Big/reproducible artifacts stay out of git (data is re-pullable via run_all.bat)
+# EXCEPT the live prediction log: small, timestamped JSONs that ARE the item-1.3 proof.
+data/*
+!data/live_log/
+.venv/
+__pycache__/
+*.pyc
+src/model.pkl
+report/_qa_p*.png
+report/_crop_*
+.gitmsg

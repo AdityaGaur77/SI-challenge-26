@@ -1,0 +1,11 @@
+{
+ "outcomes": {
+  "missing_test_year_guard": "RuntimeError as designed: fold(2027): test year has 0 usable rows \u2014 nothing to score",
+  "dead_weather_feed": "finite predictions + valid probabilities on both folds (2024: n=366)\nfinite predictions + valid probabilities on both folds (2025: n=362)",
+  "all_quiet_year": "single-class weather training survived; outputs finite\nmax predicted 619 (real storms scaled to x0.05)",
+  "mid_storm_cutoff": "34 scored rows survive a mid-storm truncation (last row 2024-02-03)\non the truncated window: 2 events, 1 caught top-10 (50%)",
+  "extreme_rows_via_pack": "all-zero quiet day: predicted 1,751 out \u00b7 0.0% alert score\nabsurd weather extreme: predicted 2,042 out \u00b7 0.0% alert score\nall-1e6 overflow: predicted 7,700 out \u00b7 26.3% alert score",
+  "dead_row_inference": "all-NaN row: predicted 1,189 out \u00b7 0.0% alert score",
+  "timing": "feature build 0.2s \u00b7 both full folds 11.0s"
+ }
+}

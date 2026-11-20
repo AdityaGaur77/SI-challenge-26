@@ -1,0 +1,161 @@
+{
+  "schema": "outage-ahead-live-log/2",
+  "issued_at_local": "2026-11-13T00:06:42",
+  "issued_at_utc": "2026-11-13T08:06:42+00:00",
+  "phase": "morning",
+  "run_date": "2026-11-13",
+  "target_date": "2026-11-14",
+  "knowledge": "NOAA forecast pulled at issue time (source per county in weather_sources); public outage archive ends 2025-12-31",
+  "archive_last_date": "2025-12-31",
+  "weather_only": true,
+  "weather_sources": {
+    "alameda": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+    "contracosta": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+    "santaclara": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+    "sonoma": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)"
+  },
+  "threshold": 10000,
+  "counties": {
+    "alameda": {
+      "county": "alameda",
+      "predicted_peak": 1329.0,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 18.5,
+      "forecast_wind_kmh": 9.3,
+      "forecast_precip_mm": 0.5,
+      "tmax_c": 17.8,
+      "tmin_c": 10.6,
+      "dry_streak_days": 1,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+      "model_pack": {
+        "path": "src/model.pkl",
+        "sha256": "5c2f59384350bfcb",
+        "note": "frozen shipped model (as in the dashboard)"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        764.4,
+        2125.0
+      ]
+    },
+    "contracosta": {
+      "county": "contracosta",
+      "predicted_peak": 529.5,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 13.0,
+      "forecast_wind_kmh": 7.4,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 18.9,
+      "tmin_c": 11.1,
+      "dry_streak_days": 1,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "santaclara": {
+      "county": "santaclara",
+      "predicted_peak": 121.1,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 18.5,
+      "forecast_wind_kmh": 11.1,
+      "forecast_precip_mm": 0.3,
+      "tmax_c": 18.3,
+      "tmin_c": 8.9,
+      "dry_streak_days": 1,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "sonoma": {
+      "county": "sonoma",
+      "predicted_peak": 1232.2,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 18.5,
+      "forecast_wind_kmh": 7.4,
+      "forecast_precip_mm": 0.5,
+      "tmax_c": 17.8,
+      "tmin_c": 11.1,
+      "dry_streak_days": 1,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast unreachable at issue time (URLError: <urlopen error after 4 attempts: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>>); today+target rows parsed from NOAA NWS gridpoint forecast (api.weather.gov; US gov, public domain)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    }
+  },
+  "top5_zips_alameda": [
+    {
+      "zip": "94587",
+      "devices": 473
+    },
+    {
+      "zip": "94544",
+      "devices": 456
+    },
+    {
+      "zip": "94541",
+      "devices": 424
+    },
+    {
+      "zip": "94501",
+      "devices": 404
+    },
+    {
+      "zip": "94577",
+      "devices": 403
+    }
+  ],
+  "warning_source": "NWS alerts API (api.weather.gov), zones pre-registered in DECISIONS A3; wind / red-flag / fire-weather / severe-thunderstorm products only",
+  "gust_rule": "forecast gust >= 50 km/h (frozen threshold, never tuned)",
+  "scored": null
+}
