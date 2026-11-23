@@ -4,6 +4,7 @@
 """
 import json, pickle, urllib.request
 from datetime import date, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -11,6 +12,10 @@ import streamlit as st
 from config import (REPORT, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD, WX_POINTS,
                     FILES, TEST_YEARS, HOME_ZIPS)
 from model import FEATS, WXCOLS, add_features, daily_totals, weather_df
+import net
+
+# Anchor every artifact to this file, not the launch cwd: `streamlit run` from any directory must work.
+HERE = Path(__file__).resolve().parent
 
 st.set_page_config(page_title="Outage Ahead · Alameda County", page_icon="⚡", layout="wide")
 
@@ -64,7 +69,8 @@ WXAPI = ("wind_speed_10m_max", "wind_gusts_10m_max", "precipitation_sum",
 
 
 def _fetch_daily(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+    # Retried with bounded backoff (net.py): one transient reset must not blank the live tab.
+    with net.open_with_retry(url, attempts=3) as r:
         return json.load(r)["daily"]
 
 
@@ -103,11 +109,12 @@ def forecast7():
 
 @st.cache_resource
 def model_pack():
-    return pickle.load(open("src/model.pkl", "rb"))
+    with open(HERE / "model.pkl", "rb") as fh:
+        return pickle.load(fh)
 
 
 pk = model_pack()
-metrics = json.load(open(REPORT / "metrics.json"))
+metrics = json.loads((REPORT / "metrics.json").read_text())
 
 demo_mode = st.sidebar.checkbox(
     "Demo mode (no internet)",
@@ -125,7 +132,8 @@ def frame_with(wx_df):
 
 @st.cache_data(show_spinner=False)
 def replay_pack(tag, year):
-    return pickle.load(open(f"src/replay_{tag}_{year}.pkl", "rb"))
+    with open(HERE / f"replay_{tag}_{year}.pkl", "rb") as fh:
+        return pickle.load(fh)
 
 
 @st.cache_data(show_spinner=False)

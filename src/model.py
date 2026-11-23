@@ -63,6 +63,26 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     return g
 
 
+def issue_day_row(g: pd.DataFrame, run_date, cols) -> pd.DataFrame:
+    """The 1-row feature frame a planner scores on `run_date` (the ISSUE day).
+
+    Row t's *_next columns hold tomorrow's forecast (what the model was trained on).
+    The TARGET-day row (t+1) has those columns NaN past the end of the frame, so
+    scoring it silently degrades to a seasonality-only prediction. Every live path
+    must go through this helper so app and daily log cannot drift apart.
+    """
+    ts = pd.Timestamp(run_date)
+    if ts not in g.index:
+        raise RuntimeError(f"issue_day_row: no feature row for issue day {ts.date()}")
+    row = g.loc[[ts]].reindex(columns=list(cols))
+    # Check the DIRECT one-day forecast columns. Rolling *_next features (gust3max,
+    # precip3, precip30) borrow earlier rows' values, so they are NOT NaN on the last row.
+    direct = [f"{w}_next" for w in WXCOLS if f"{w}_next" in cols]
+    if direct and row[direct].isna().values.all():
+        raise RuntimeError(f"issue_day_row: {ts.date()} has no forecast (direct *_next all NaN)")
+    return row
+
+
 def daily_totals(files, tag="alameda"):
     d = pd.concat(pd.read_csv(PROC / f"eaglei_{tag}_{y}.csv") for y in files)
     d["date"] = pd.to_datetime(d["ts"]).dt.normalize()

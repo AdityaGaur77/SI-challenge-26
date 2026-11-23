@@ -60,6 +60,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import (COUNTIES, EVENT_THRESHOLD, FILES, FORECAST_URL, PROC, REPORT, UA,  # noqa: E402
                     WX_URL)
+import net  # noqa: E402  (shared retry helper)
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "data" / "live_log"
@@ -97,17 +98,8 @@ TRUTH_DIR = ROOT / "data" / "truth"
 
 
 def _open_with_retry(url, attempts=4):
-    """Transient network resets happen; bounded backoff, never fake data."""
-    last = None
-    for i in range(attempts):
-        try:
-            return urllib.request.urlopen(
-                urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60)
-        except Exception as e:
-            last = e
-            if i < attempts - 1:
-                time.sleep(5 * (i + 1))
-    raise URLError(f"after {attempts} attempts: {last}")
+    """Transient network resets happen; bounded backoff, never fake data (shared in net.py)."""
+    return net.open_with_retry(url, attempts=attempts)
 
 
 def _fetch_daily(url):
@@ -293,12 +285,37 @@ def _weather_history_path(tag):
     return PROC / ("weather.csv" if tag == "alameda" else f"weather_{tag}.csv")
 
 
-def _live_fit_predict_peak(M, g_full, usable):
-    """Live refit of the frozen design on the last 3 complete years (the fold rule).
-    Deterministic: same features/hyperparameters/seeds as src/model.fold(). Not the
-    shipped product — a labeled estimate for the log only."""
-    hist = g_full[(g_full.index.year <= date.today().year - 1)
-                  & (g_full.index.year >= date.today().year - 3)]
+def dry_streak(precip) -> tuple[int, bool]:
+    """Trailing run of consecutive days with known precip < 1.0 mm, walking back from the last
+    row. Returns (streak, stopped_by_nan). A NaN day ends the streak and is NEVER counted as dry:
+    the old fillna(0) scored missing precip as a dry day and inflated the fuel-dryness streak.
+    A wet day ends it normally. Empty input is (0, False)."""
+    streak = 0
+    for v in reversed(np.asarray(precip, dtype=float)):
+        if np.isnan(v):
+            return streak, True
+        if v >= 1.0:
+            return streak, False
+        streak += 1
+    return streak, False
+
+
+def _archivally_blind(archive_last, run_date) -> bool:
+    """True when the public outage archive ends before the issue day's previous day, so the
+    outage-lag features are NaN for the issue day and the live prediction (and the live-fit
+    training window) is weather/season-only. Takes date objects (not datetimes) so the
+    boundary is explicit: archive_last == run_date - 1 is NOT blind."""
+    return archive_last < run_date - timedelta(days=1)
+
+
+def _live_fit_predict_peak(M, g_full, usable, run_date):
+    """Live refit of the frozen design on the last 3 complete years before `run_date`
+    (the fold rule). Scores the ISSUE-day row on `run_date` (its *_next columns hold
+    tomorrow's forecast), never the target-day row. Deterministic: same features/
+    hyperparameters/seeds as src/model.fold(). Not the shipped product — a labeled
+    estimate for the log only."""
+    yr = pd.Timestamp(run_date).year
+    hist = g_full[(g_full.index.year <= yr - 1) & (g_full.index.year >= yr - 3)]
     h = hist[hist["target"].notna()]
     if len(h) < 60:
         raise RuntimeError(f"live fit needs >=60 usable training rows, got {len(h)}")
@@ -308,7 +325,7 @@ def _live_fit_predict_peak(M, g_full, usable):
     reg = HistGradientBoostingRegressor(max_iter=600, learning_rate=0.05, max_leaf_nodes=15,
                                         min_samples_leaf=15, random_state=0, early_stopping=False)
     reg.fit(h[usable], np.log1p(np.clip(y, 0, None)), sample_weight=np.where(is_ev, 5, 1.0))
-    row = g_full.loc[[g_full.index.max()]].reindex(columns=usable)
+    row = M.issue_day_row(g_full, run_date, usable)
     return float(np.expm1(reg.predict(row))[0]), int(len(h))
 
 
@@ -324,6 +341,10 @@ def issue(phase: str) -> int:
         print(f"already logged for {target} (issued {old['issued_at_local']}, "
               f"phase {old['phase']}) — log is immutable, leaving it untouched")
         return 0
+
+    # Read the archive end ONCE per issue (not per county / per call).
+    archive_last_d = M.daily_totals(FILES).index.max().date()
+    archive_blind = _archivally_blind(archive_last_d, today)
 
     counties_doc = {}
     weather_sources = {}
@@ -347,9 +368,12 @@ def issue(phase: str) -> int:
         g = M.add_features(M.daily_totals(FILES, tag).join(wx_all, how="outer"))
         for c in WXCOLS:
             g[c] = g[c].interpolate(limit=3)
-        row = g.loc[[tgt_ts]].reindex(columns=M.FEATS)
-        if row.empty or not row.notna().any(axis=1).iloc[0]:
-            raise RuntimeError(f"could not build a feature row for {target} ({tag})")
+        # Score the ISSUE-day row: its *_next columns hold tomorrow's forecast, which is
+        # what the model was trained on. The target-day row has those NaN (see issue_day_row).
+        try:
+            row = M.issue_day_row(g, today, M.FEATS)
+        except RuntimeError as e:
+            raise RuntimeError(f"could not build a feature row for {target} ({tag}): {e}") from e
 
         if tag == "alameda":
             p = float(max(pk["clf"].predict_proba(row)[0, 1],
@@ -364,12 +388,12 @@ def issue(phase: str) -> int:
                           "risk_scale_holdout": [round(lo, 1), round(hi, 1)]}
         else:
             usable = [f for f in M.FEATS if (g["target"].notna() & g[f].notna()).any()]
-            mag, n_train = _live_fit_predict_peak(M, g, usable)
+            mag, n_train = _live_fit_predict_peak(M, g, usable, today)
             model_pack = {"path": None,
                           "note": "LIVE-FIT per-county frozen design (features/seeds identical "
                                   "to src/model.py), trained on the last 3 complete years and "
                                   "refit at issue time — NOT the shipped product",
-                          "train_window_years": [date.today().year - 3, date.today().year - 1],
+                          "train_window_years": [today.year - 3, today.year - 1],
                           "train_rows": n_train}
             pack_extra = {"alert_score": None, "risk_level": None}
 
@@ -377,8 +401,7 @@ def issue(phase: str) -> int:
         warn_flag, warn_detail = live_warning_flag(tag, target)
 
         wxg = wx_tail.groupby(level=0).max()
-        dry = (wxg["precip"].fillna(0) < 1.0).astype(int)
-        streak = int(dry.groupby((1 - dry).cumsum()).cumsum().iloc[-1])
+        streak, dry_gap = dry_streak(wxg["precip"])
         high_dry = bool(streak >= 7 and gust_f >= 40)
 
         entry = {
@@ -394,6 +417,7 @@ def issue(phase: str) -> int:
             "tmax_c": round(float(tm.loc[tgt_ts, "tmax"]), 1),
             "tmin_c": round(float(tm.loc[tgt_ts, "tmin"]), 1),
             "dry_streak_days": streak,
+            "dry_streak_gap": dry_gap,
             "high_and_dry": high_dry,
             "weather_source": weather_sources[tag],
             "model_pack": model_pack,
@@ -409,7 +433,7 @@ def issue(phase: str) -> int:
     zips = [{"zip": str(int(r.Zip_Code)), "devices": int(r.Power_Dependent_Devices_DME)}
             for r in top5.itertuples()]
 
-    archive_last = M.daily_totals(FILES).index.max().date().isoformat()
+    archive_last = archive_last_d.isoformat()
     doc = {
         "schema": SCHEMA,
         "issued_at_local": datetime.now().isoformat(timespec="seconds"),
@@ -420,6 +444,14 @@ def issue(phase: str) -> int:
         "knowledge": f"NOAA forecast pulled at issue time (source per county in weather_sources); "
                      f"public outage archive ends {archive_last}",
         "archive_last_date": archive_last,
+        "archivally_blind": archive_blind,
+        "archival_note": (
+            f"Outage-lag features are NaN past the public archive end ({archive_last}). "
+            "Live predictions are weather/season-only, and the live-fit county training "
+            "window (last 3 complete years) is archivally blind past that date too."
+            if archive_blind else
+            f"Public outage archive ends {archive_last}; outage-lag features are populated "
+            "for the issue day."),
         "weather_only": True,
         "weather_sources": weather_sources,
         "threshold": EVENT_THRESHOLD,
