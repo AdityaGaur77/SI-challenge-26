@@ -1,0 +1,10 @@
+Outage Ahead - Presidential SI Challenge 2026-27 submission
+
+- Reframe: briefing budget (which 10 days, which ZIPs), not a forecaster
+- Headline: 42% vs 18% at equal 10-day budget (80 vs 73 flags), 4 counties, 50 big days
+- Transfer test: 46% of 127 big days on 12 unseen counties at 30-day budget
+- Honesty feature: heavier model fails 8.7 pp pre-registered bar (p=0.052), simpler model ships
+- PDF: 10 pages, 0.63 MB, all fonts >= 12 pt, all 7 required headings
+- All numbers traced to result files, claims_check.py and final_check.py green
+- 64 tests pass, stress battery clean
+- Daily logs 12-14 Nov 2026 with same-day truth scoring
