@@ -88,7 +88,7 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
 
 ## Done (Nov 12 — Part B1/B5 fair test)
 
-- [x] **Part A3 PRE-REGISTERED** (DECISIONS 2026-11-12, tag `pre-part-b-2026-11-12` `d614dcd`):
+- [x] **Part A3 PRE-REGISTERED** (DECISIONS 2026-11-12, tag `pre-part-b-2026-11-12` `d614dcd` — from an earlier local repo, not in this repo's history):
   four counties (Alameda/Contra Costa/Santa Clara/Sonoma), real `_previous_day1` previous-runs
   forecasts for test rows, observed-weather training, 2024 = development / 2025 = final pass,
   equal budgets 10/15/30/50 per county-year, methods = model / warning / gust ≥ 50 / logistic /
@@ -137,7 +137,7 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
 - [x] **2.0 protocol LOCKED** in DECISIONS.md (7 rules: same folds/threshold/baselines;
   frozen artifacts never re-run; keep only if held-out improves; quotes gated on 2.8;
   perfect-weather vs real-forecast labeled; VERIFY before external sources; tests+stress
-  to close). Committed `e88d370`.
+  to close). Committed `e88d370` (earlier local repo; not in this repo's history).
 - [x] **2.8 calibration COMPLETE** (`src/calibration.py` → calibration.json + reliability.png;
   9 hermetic tests): quote gate **FAILED** — Brier model 0.0223 vs climatology 0.0155 vs
   persistence 0.0146 (BSS −0.44); p≥0.9 days were storms 2/8 pooled (2/2 in 2024, 0/6 in

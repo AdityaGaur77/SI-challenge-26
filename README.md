@@ -18,7 +18,7 @@ before the storm hits.
 ```bat
 .venv\Scripts\python.exe src\pull.py all      :: EAGLE-I + emPOWER + 3-station weather, idempotent
 .venv\Scripts\python.exe src\model.py         :: era-anchored hold-out folds (2024, 2025) -> metrics + charts + model.pkl
-.venv\Scripts\python.exe -m pytest tests -q   :: 15 behavioural tests (hermetic, patched, ~15 s)
+.venv\Scripts\python.exe -m pytest tests -q   :: 76 hermetic tests across 13 files (~2 min)
 .venv\Scripts\python.exe src\stress.py        :: adversarial battery: dead feeds, empty years, extremes
 .venv\Scripts\python.exe -m streamlit run src\app.py   :: replay (4 counties × 2 hold-out years) / live demo / ZIP priorities / demo mode (no internet)
 ```
@@ -41,7 +41,9 @@ Everything caches into `data\`; delete `data\processed\` to force a re-pull.
 | `src/shots.py` | headless app screenshots for the PDF (playwright, works with no visible browser) |
 | `src/build_pdf.py` | assembles `report/Outage_Ahead_submission.pdf` (needs `pip install reportlab`) |
 | `src/qa_pdf.py` | renders the built PDF to PNGs + prints the page count (needs `pip install pypdf pypdfium2`) |
-| `tests/test_core.py` | 45 hermetic behavioural tests of the frozen pipeline |
+| `src/daily_log.py` | daily live log: tomorrow's prediction for four counties, timestamped before the day |
+| `src/net.py` | shared HTTP fetch with retry/backoff (used by app and daily log) |
+| `tests/` | 76 hermetic tests in 13 files (`test_core.py` is the frozen-pipeline core) |
 | `DATA_CARD.md` | sources, licenses, masking promises, known gaps (nothing hand-typed) |
 | `REPRODUCE.md` | "reproduce in 10 minutes" — the exact commands |
 | `HOSTED_DEMO.md` | the hosted-demo plan (prepare only; user decides) |
