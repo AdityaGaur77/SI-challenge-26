@@ -11,6 +11,7 @@ a model trained ONLY on earlier years (rolling hold-out), and we report event-ca
 top-10 / top-30 predicted risk days vs a month-of-year climatology baseline.
 """
 import json, pickle
+from pathlib import Path
 from datetime import datetime, timezone
 
 import numpy as np
@@ -81,6 +82,17 @@ def issue_day_row(g: pd.DataFrame, run_date, cols) -> pd.DataFrame:
     if direct and row[direct].isna().values.all():
         raise RuntimeError(f"issue_day_row: {ts.date()} has no forecast (direct *_next all NaN)")
     return row
+
+
+MODEL_PKL = Path(__file__).resolve().parent / "model.pkl"
+
+
+def _atomic_pickle(obj, path) -> None:
+    """Write to a temp file, then rename: a crash mid-dump cannot corrupt the frozen model."""
+    path = Path(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(pickle.dumps(obj))
+    tmp.replace(path)
 
 
 def daily_totals(files, tag="alameda"):
@@ -214,10 +226,10 @@ def main():
                risk_scale=[round(float(q), 4) for q in np.quantile(score, (0.5, 0.9))])
     (REPORT / "metrics.json").write_text(json.dumps(res, indent=1))
     m = fits[TEST_YEARS[-1]]
-    pickle.dump(dict(reg=m["reg"], clf=m["clf"], clfw=m["clfw"], feats=FEATS, wfeats=WFEATS,
+    _atomic_pickle(dict(reg=m["reg"], clf=m["clf"], clfw=m["clfw"], feats=FEATS, wfeats=WFEATS,
                      fips=FIPS, risk_scale=res["risk_scale"],
                      trained_at=datetime.now(timezone.utc).isoformat(timespec="seconds")),
-                open("src/model.pkl", "wb"))
+                  MODEL_PKL)
 
     # ZIP priority table: who to pre-stage for, ranked by measured demand
     z = pd.read_csv(PROC / "empower_zip.csv").drop_duplicates("Zip_Code")

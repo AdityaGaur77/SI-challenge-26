@@ -331,7 +331,7 @@ def _live_fit_predict_peak(M, g_full, usable, run_date):
 
 def issue(phase: str) -> int:
     import model as M
-    pk = pickle.load(open(PKL, "rb"))
+    pk = pickle.loads(PKL.read_bytes())
     today = date.today()
     target = today + timedelta(days=1)
     LOG_DIR.mkdir(parents=True, exist_ok=True)

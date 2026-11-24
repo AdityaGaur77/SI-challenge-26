@@ -11,7 +11,7 @@ import pandas as pd
 import streamlit as st
 from config import (REPORT, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD, WX_POINTS,
                     FILES, TEST_YEARS, HOME_ZIPS)
-from model import FEATS, WXCOLS, add_features, daily_totals, weather_df
+from model import FEATS, WXCOLS, add_features, daily_totals, issue_day_row, weather_df
 import net
 
 # Anchor every artifact to this file, not the launch cwd: `streamlit run` from any directory must work.
@@ -270,8 +270,11 @@ with tab_live:
             wxa, msg2 = None, None
             st.warning("Weather archive unreachable — running on the forecast window only.")
         wx = tm if wxa is None else pd.concat([wxa, tm], sort=False)
-        row = frame_with(wx.groupby(level=0).max().asfreq("D"))
-        row = row.reindex(columns=FEATS).tail(1)   # single row, ordered
+        try:   # score TODAY's row: its *_next columns hold tomorrow's forecast (see issue_day_row)
+            row = issue_day_row(frame_with(wx.groupby(level=0).max().asfreq("D")), date.today(), FEATS)
+        except RuntimeError as err:
+            st.error(f"Cannot build today's forecast row ({err}) — the replay tab still works offline.")
+            st.stop()
         p = float(max(pk["clf"].predict_proba(row)[0, 1],
                       pk["clfw"].predict_proba(row.reindex(columns=pk["wfeats"]))[0, 1]))
         mag = float(np.expm1(pk["reg"].predict(row))[0])

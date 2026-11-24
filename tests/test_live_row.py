@@ -101,3 +101,12 @@ def test_dry_streak_cases():
     assert dl.dry_streak([5.0, 0.0, 0.0]) == (2, False)   # wet day resets the trailing run
     assert dl.dry_streak([0.0, nan, 0.0, 0.0]) == (2, True)  # NaN is not dry: stops the run
     assert dl.dry_streak([]) == (0, False)                # empty input
+
+
+def test_atomic_pickle_round_trip(tmp_path):
+    import pickle
+    import model as M
+    out = tmp_path / "model.pkl"
+    M._atomic_pickle({"a": 1}, out)
+    assert pickle.loads(out.read_bytes()) == {"a": 1}
+    assert not (tmp_path / "model.pkl.tmp").exists()
