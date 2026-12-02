@@ -3,6 +3,32 @@
 Per WIN_PLAN.md rule 7. Newest at top. This file records choices and their evidence; STATUS.md
 records work state. Every new model idea gets a tested-and-kept or tested-and-failed line here.
 
+## 2026-12-01 — PRE-REGISTERED: product coverage expands from 4 to the 16 B2 counties
+
+Written before any per-county number for the product is computed or looked at.
+
+- **Choice:** the app, briefing and daily log cover all **16 counties that passed the B2 rule**
+  (2026-11-12): alameda, contracosta, kern, marin, monterey, nevada, placer, plumas, sacramento,
+  sanfrancisco, sanjoaquin, sanmateo, santaclara, santacruz, solano, sonoma. No county is added or
+  dropped because of its result. The 31 PG&E counties that failed B2 are named in the app as
+  "too few past outage days to measure (0-4 in 2024-25)", never silently left out.
+- **Model:** the frozen design (same features, same per-county training, no re-tuning, no new
+  features) is fitted per county. This is "coverage", not a new model: B7's verdict stands — the
+  pooled LOCO model is "tested and not adopted", and the PDF headline (four counties, 42% vs 18% at
+  a ten-day budget) does not change.
+- **What each county card shows (fixed now):** that county's own held-out catch rate at k=10 and
+  k=30 for 2024+2025 (train on earlier years only, B2/B7 fold rules), its event count, and the
+  persistence and warning baselines beside it, from one script whose output file is committed.
+- **Honest label rule (fixed now):** a county whose held-out k=30 catch rate is not above
+  persistence, or which has fewer than 8 held-out events, gets the label "baseline level — rely on
+  the official warning feed" instead of a confident card. It still appears; it is not hidden.
+- **"Where" half:** emPOWER ZIP device counts and the nearest library / fire station table are
+  pulled for each of the 16 counties with the same method as Alameda. A county with no emPOWER
+  ZIP data says so.
+- **Why:** the owner asked for the tool to serve beyond one county; B2/B7 already measured the
+  frozen design on these counties, so coverage can grow without a new claim. Rules check
+  (`.work/RULES_DIGEST.md`): Standard Track has no county limit; no fabricated data.
+
 ## 2026-11-19 — Part C decided: the project is a briefing budget, not a forecaster
 
 - **Choice:** keep the domain and the data work; change what the project claims to be. The
