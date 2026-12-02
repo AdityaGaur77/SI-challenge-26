@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outage Ahead</title>
+<meta name="description" content="Plan ahead for power outages if someone at home uses a medical device. 16 Northern California counties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root {
+  --night: #0f2733;
+  --night-2: #17394a;
+  --paper: #edf2f3;
+  --card: #ffffff;
+  --ink: #102a38;
+  --muted: #4f6470;
+  --lamp: #f2b632;
+  --measured: #0072b2;
+  --baseline: #c26a00;
+  --line: #c9d5da;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.62 var(--body); }
+a { color: var(--measured); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.prose { max-width: 66ch; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.01em; margin: 0; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 800; margin-bottom: 14px; }
+h3 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+p { margin: 0 0 14px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--lamp); color: var(--night); padding: 8px 14px; z-index: 2000; }
+.skip:focus { left: 8px; }
+
+/* hero: the porch light */
+.hero { background: radial-gradient(1200px 520px at 78% -10%, #24506488, transparent 60%), var(--night); color: #e9f1f4; padding: 28px 0 72px; position: relative; overflow: hidden; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--display); }
+.brand { font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.bulb { width: 14px; height: 14px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 6px #f2b63222, 0 0 24px 6px #f2b63255; animation: flicker 4.5s 1 .6s both; }
+@keyframes flicker { 0%{opacity:1} 8%{opacity:.15} 12%{opacity:1} 18%{opacity:.3} 22%,100%{opacity:1} }
+.bar nav { display: flex; gap: 22px; font-size: 15px; }
+.bar nav a { color: #b8cbd3; text-decoration: none; }
+.bar nav a:hover { color: #fff; }
+.hero h1 { font-size: clamp(42px, 7.4vw, 92px); font-weight: 800; max-width: 13ch; margin: 64px 0 22px; color: #fff; }
+.lede { font-size: 20px; max-width: 54ch; color: #c9d9df; }
+.lookup { margin-top: 36px; max-width: 640px; }
+.lookup label { display: block; font-family: var(--display); font-size: 17px; color: #e9f1f4; margin-bottom: 8px; }
+.zipline { display: flex; align-items: stretch; border-bottom: 4px solid var(--lamp); }
+.zipline input { flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; font: 800 clamp(48px, 9vw, 96px)/1 var(--display); letter-spacing: .06em; padding: 6px 0; }
+.zipline input::placeholder { color: #ffffff30; }
+.zipline input:focus-visible { outline: none; }
+.zipline:focus-within { border-bottom-color: #fff; }
+.zipline button { background: var(--lamp); color: var(--night); border: 0; font: 600 18px var(--display); padding: 0 22px; cursor: pointer; align-self: center; height: 52px; border-radius: 26px; }
+.hint { font-size: 15px; color: #9fb6c0; margin-top: 10px; }
+.hint button { background: none; border: 0; color: #e9f1f4; text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
+#zipresult { margin-top: 26px; max-width: 760px; }
+.zcard { background: #fff; color: var(--ink); border-radius: 14px; padding: 22px 24px; margin-bottom: 14px; animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.zcard h3 { font-size: 26px; }
+.zfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 20px; margin: 14px 0; }
+.zfacts div { border-left: 3px solid var(--line); padding-left: 12px; font-size: 16px; }
+.zfacts b { display: block; font: 800 28px var(--display); }
+.zcard .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn { display: inline-block; font: 600 16px var(--display); padding: 10px 18px; border-radius: 22px; border: 2px solid var(--ink); color: var(--ink); background: #fff; text-decoration: none; cursor: pointer; }
+.btn.solid { background: var(--ink); color: #fff; }
+.zmiss { background: var(--night-2); border-radius: 14px; padding: 18px 22px; color: #dbe7ec; }
+
+/* tag: shape + word, never colour alone */
+.tag { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--display); padding: 3px 12px 3px 8px; border-radius: 16px; }
+.tag i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.tag.m { background: #0072b218; color: #005a8c; } .tag.m i { background: var(--measured); }
+.tag.b { background: #c26a0018; color: #8a4b00; } .tag.b i { border: 3px solid var(--baseline); }
+
+section { padding: 84px 0 12px; }
+.kicker { font: 600 17px var(--display); color: var(--muted); margin-bottom: 8px; }
+
+/* counties */
+.explore { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; margin-top: 26px; }
+#map { height: 520px; border-radius: 16px; border: 1px solid var(--line); background: #dfe8eb; z-index: 0; }
+#map .leaflet-tile-pane { filter: saturate(.35); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; font-size: 15px; color: var(--muted); }
+.clist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.clist button { font: 600 15px var(--display); border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 18px; padding: 6px 12px 6px 9px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+.clist button i { width: 10px; height: 10px; border-radius: 50%; }
+.clist button[data-m="1"] i { background: var(--measured); }
+.clist button[data-m="0"] i { border: 2.5px solid var(--baseline); }
+.clist button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.panel { background: var(--card); border-radius: 16px; padding: 24px; border: 1px solid var(--line); }
+.panel h3 { font-size: 30px; font-weight: 800; }
+.bars { margin: 16px 0 6px; }
+.brow { display: grid; grid-template-columns: 150px 1fr 54px; gap: 10px; align-items: center; font-size: 15px; margin: 7px 0; }
+.track { height: 14px; background: #e3eaed; border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; border-radius: 7px; background: var(--muted); transition: width .5s ease-out; }
+.fill.model { background: var(--ink); }
+.small { font-size: 15px; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); font-weight: 600; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tablewrap { overflow-x: auto; }
+
+/* forecast */
+.fc { margin-top: 22px; }
+.lvl { font: 600 15px var(--display); }
+
+/* results */
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+.result { border-top: 4px solid var(--ink); padding-top: 14px; }
+.result .big { font: 800 64px/1 var(--display); letter-spacing: -0.02em; }
+.result .vs { font: 600 18px var(--display); color: var(--muted); margin: 6px 0 10px; }
+.result p { font-size: 16px; }
+.limits { margin-top: 34px; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 22px 26px; }
+.limits ul { margin: 6px 0 0; padding-left: 20px; } .limits li { margin: 6px 0; }
+
+/* how */
+.steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: s; }
+.steps li { counter-increment: s; font-size: 16px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--night); color: var(--lamp); font: 800 18px var(--display); margin-bottom: 10px; }
+.steps b { display: block; font: 600 19px var(--display); margin-bottom: 4px; }
+
+footer { background: var(--night); color: #b8cbd3; margin-top: 90px; padding: 46px 0; font-size: 15px; }
+footer a { color: #fff; }
+footer .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
+footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .explore, .results, footer .cols { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  #map { height: 360px; }
+  .bar nav { display: none; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .steps { grid-template-columns: 1fr; }
+  .brow { grid-template-columns: 110px 1fr 44px; }
+  .zipline button { padding: 0 14px; }
+}
+@media print { .hero, #map, .legend, footer, nav { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#"><span class="bulb" aria-hidden="true"></span>Outage Ahead</a>
+      <nav aria-label="Sections">
+        <a href="#counties">Counties</a><a href="#forecast">Latest forecast</a><a href="#results">How well it works</a><a href="#how">How it works</a>
+      </nav>
+    </div>
+    <h1>Some machines can't wait for the lights to come back.</h1>
+    <p class="lede">Oxygen concentrators, home ventilators and other medical devices need power. Outage Ahead helps families in <span data-count></span> Northern California counties plan before a big outage day. It is a planning aid, not an emergency alert.</p>
+    <form class="lookup" id="zipform" role="search">
+      <label for="zip">Type your ZIP code to see your county's plan</label>
+      <div class="zipline">
+        <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="94566" aria-describedby="ziphint">
+        <button type="submit">Show my plan</button>
+      </div>
+      <p class="hint" id="ziphint">Try <button type="button" data-try="94587">94587</button> or <button type="button" data-try="95060">95060</button>. Your ZIP stays in your browser.</p>
+    </form>
+    <div id="zipresult" aria-live="polite"></div>
+  </div>
+</header>
+
+<main id="main">
+<section id="counties" class="wrap">
+  <h2>Sixteen counties, two kinds of answer</h2>
+  <div class="prose">
+    <p>We tested the model on 2024 and 2025 in each county before we wrote this page. In five counties it caught more big outage days than a simple "same as yesterday" rule. We call those <b>measured</b>. In the other eleven it did not do better, or there were too few big days to tell. For those we say so plainly: <b>baseline level</b>, rely on the official warnings.</p>
+  </div>
+  <div class="explore">
+    <div>
+      <div id="map" role="img" aria-label="Map of the 16 counties. The same information is in the county buttons and panel next to it."></div>
+      <div class="legend">
+        <span class="tag m"><i></i>measured: filled dot</span>
+        <span class="tag b"><i></i>baseline level: ring</span>
+        <span>Dot size shows how many medical devices are in the county.</span>
+      </div>
+    </div>
+    <div>
+      <div class="clist" id="clist" role="group" aria-label="Pick a county"></div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="forecast" class="wrap">
+  <h2>The latest saved forecast</h2>
+  <div class="prose" id="fcintro"></div>
+  <div class="tablewrap fc"><table id="fctable"></table></div>
+</section>
+
+<section id="results" class="wrap">
+  <h2>How well it works, honestly</h2>
+  <p class="prose">A "big outage day" means 10,000 or more customers out in one county. We tested on 2024 and 2025 and counted how many big days it caught. The ranges show how sure we can be with this few days.</p>
+  <div class="results" id="resultcards"></div>
+  <div class="limits">
+    <h3>What it can't do</h3>
+    <ul>
+      <li>It does not beat a much simpler model (logistic regression) on the same weather facts.</li>
+      <li>In 11 of the 16 counties it is no better than "same as yesterday". Use the official warnings there.</li>
+      <li>The public outage record ends on 31 December 2025. Today's forecasts use weather and season only.</li>
+      <li>The Low, Moderate and High words in the daily forecast have not been tested yet.</li>
+      <li>Nearest library and fire station come from OpenStreetMap. They are not official cooling or charging centers. Call first.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Past outages</b>Hourly customer outage counts for each county from the U.S. Department of Energy's EAGLE-I record, 2021 to 2025.</li>
+    <li><b>Weather</b>Wind gusts, rain, heat and dry days from Open-Meteo, using the forecast as it was issued the day before.</li>
+    <li><b>A score for tomorrow</b>A model learns which weather and recent outages came before big outage days, and gives every day a score.</li>
+    <li><b>Where help is needed</b>HHS emPOWER counts of power-dependent devices by ZIP show where to plan first.</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h3>Outage Ahead</h3>
+      <p>A planning aid, not an emergency alert. Always keep your official alerts on. In an emergency, call 911.</p>
+      <p>By Aditya Gaur, Foothill High School, Pleasanton, CA. Presidential SI Challenge 2026-27.</p>
+    </div>
+    <div>
+      <h3>Data</h3>
+      <p>EAGLE-I (U.S. DOE), HHS emPOWER, Open-Meteo, NWS warnings via Iowa Environmental Mesonet, OpenStreetMap (ODbL), U.S. Census ZCTA.</p>
+    </div>
+    <div>
+      <h3>Code and AI use</h3>
+      <p><a href="https://github.com/AdityaGaur77/SI-challenge-26">Source code on GitHub</a>. AI coding tools helped build this project; the full record is in the repository.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  const S = window.SITE, C = S.counties;
+  const byTag = Object.fromEntries(C.map(c => [c.tag, c]));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const pct = (a, b) => Math.round(100 * a / b) + "%";
+  const fmt = n => n.toLocaleString("en-US");
+  const tag = c => c.measured ? '<span class="tag m"><i></i>measured</span>' : '<span class="tag b"><i></i>baseline level: use official alerts</span>';
+  document.querySelectorAll("[data-count]").forEach(e => e.textContent = C.length);
+
+  // ---- ZIP lookup
+  const index = {};
+  C.forEach(c => c.zips.forEach(z => (index[z.zip] = index[z.zip] || []).push([c, z])));
+  const out = document.getElementById("zipresult");
+  function lookup(zip) {
+    zip = (zip || "").trim();
+    if (!/^\d{5}$/.test(zip)) { out.innerHTML = '<div class="zmiss">Type a 5-digit ZIP code, for example 94587.</div>'; return; }
+    const hits = index[zip];
+    if (!hits) {
+      out.innerHTML = `<div class="zmiss"><b>${esc(zip)} is not in our 16 counties.</b> We cover ${C.map(c => esc(c.name)).join(", ")}. Outside these, sign up for your utility's outage alerts and call 2-1-1.</div>`;
+      return;
+    }
+    out.innerHTML = hits.map(([c, z]) => `
+      <article class="zcard">
+        <p class="small" style="margin:0 0 4px">${esc(zip)} is in</p>
+        <h3>${esc(c.name)} County</h3>
+        ${tag(c)}
+        <div class="zfacts">
+          <div><b>${fmt(z.devices)}</b>power-dependent medical devices in this ZIP</div>
+          <div><b>${z.rank} of ${c.zips.length}</b>ZIPs in the county, ranked by devices</div>
+          ${z.library ? `<div><b>${esc(z.library_km)} km</b>to ${esc(z.library)} (library)</div><div><b>${esc(z.fire_km)} km</b>to ${esc(z.fire)}</div>` : ""}
+        </div>
+        <p>${c.measured ? "In this county the model caught more big outage days than simple rules in our test. Still keep your official alerts on." : "In this county the model was not better than simple rules. Use the official warnings and your utility's alerts first."}</p>
+        <div class="actions">
+          <a class="btn solid" href="checklists/${c.tag}.html" target="_blank" rel="noopener">Print the ${esc(c.name)} family checklist</a>
+          <button class="btn" type="button" data-show="${c.tag}">See the county results</button>
+        </div>
+      </article>`).join("");
+  }
+  document.getElementById("zipform").addEventListener("submit", e => { e.preventDefault(); lookup(document.getElementById("zip").value); });
+  document.querySelectorAll("[data-try]").forEach(b => b.addEventListener("click", () => { document.getElementById("zip").value = b.dataset.try; lookup(b.dataset.try); }));
+  out.addEventListener("click", e => { const t = e.target.closest("[data-show]"); if (t) { pick(t.dataset.show); document.getElementById("counties").scrollIntoView(); } });
+
+  // ---- county list + panel
+  const clist = document.getElementById("clist"), panel = document.getElementById("panel");
+  [...C].sort((a, b) => b.measured - a.measured || a.name.localeCompare(b.name)).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.tag = c.tag; b.dataset.m = c.measured ? "1" : "0";
+    b.innerHTML = `<i aria-hidden="true"></i>${esc(c.name)}<span class="sr" style="position:absolute;left:-9999px">, ${c.measured ? "measured" : "baseline level"}</span>`;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => pick(c.tag));
+    clist.appendChild(b);
+  });
+  function bar(label, n, of, cls) {
+    return `<div class="brow"><span>${label}</span><div class="track"><div class="fill ${cls || ""}" style="width:${of ? 100 * n / of : 0}%"></div></div><span class="n">${n} of ${of}</span></div>`;
+  }
+  let markers = {};
+  function pick(t) {
+    const c = byTag[t];
+    clist.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === t));
+    Object.entries(markers).forEach(([k, m]) => m.setStyle({ weight: k === t ? 4 : 2, color: k === t ? "#102a38" : (byTag[k].measured ? "#0072b2" : "#c26a00") }));
+    const top = c.zips.filter(z => z.library);
+    panel.innerHTML = `
+      <h3>${esc(c.name)} County</h3>
+      ${tag(c)}
+      <p style="margin-top:14px"><b>${fmt(c.devices)}</b> power-dependent devices across ${c.zip_count} ZIPs. The top ten ZIPs hold ${c.top10_share}% of them.</p>
+      <p class="small" style="margin:0">Big outage days caught in 2024 and 2025, with 30 alert days per year:</p>
+      <div class="bars">
+        ${bar("Outage Ahead", c.model30, c.events, "model")}
+        ${bar("Same as yesterday", c.persistence30, c.events)}
+        ${c.warning30 !== null ? bar("Weather warnings", c.warning30, c.events) : ""}
+      </div>
+      ${c.events < 8 ? `<p class="small">Only ${c.events} big days in two years: too few to judge.</p>` : ""}
+      <div class="tablewrap"><table>
+        <caption class="small" style="text-align:left;padding-bottom:6px">ZIPs with the most devices, and the nearest public buildings (OpenStreetMap, call first)</caption>
+        <thead><tr><th scope="col">ZIP</th><th scope="col">Devices</th><th scope="col">Nearest library and fire station</th></tr></thead>
+        <tbody>${top.map(z => `<tr><td class="n">${z.zip}</td><td class="n">${fmt(z.devices)}</td><td>${esc(z.library)}, ${esc(z.library_km)} km<br>${esc(z.fire)}, ${esc(z.fire_km)} km</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p style="margin-top:16px"><a class="btn solid" href="checklists/${c.tag}.html" target="_blank" rel="noopener">Print the family checklist</a></p>`;
+  }
+
+  // ---- map (the list above works without it)
+  if (window.L) {
+    const map = L.map("map", { scrollWheelZoom: false, attributionControl: true }).setView([37.6, -121.4], 6);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    const maxD = Math.max(...C.map(c => c.devices));
+    C.forEach(c => {
+      const col = c.measured ? "#0072b2" : "#c26a00";
+      const m = L.circleMarker([c.lat, c.lon], { radius: 7 + 20 * Math.sqrt(c.devices / maxD), color: col, weight: 2, fillColor: col, fillOpacity: c.measured ? 0.75 : 0.04 })
+        .addTo(map).bindTooltip(`${c.name}: ${c.measured ? "measured" : "baseline level"}`);
+      m.on("click", () => pick(c.tag));
+      markers[c.tag] = m;
+    });
+    map.fitBounds(C.map(c => [c.lat, c.lon]), { padding: [30, 30] });
+  } else {
+    document.getElementById("map").outerHTML = '<p class="small">The map could not load. Use the county buttons instead.</p>';
+  }
+  pick("santaclara");
+
+  // ---- latest forecast
+  const L0 = S.log, fi = document.getElementById("fcintro"), ft = document.getElementById("fctable");
+  if (L0) {
+    fi.innerHTML = `<p>Each morning the project saves a forecast for the next day and checks it later. This is the newest one on this page: issued ${esc(L0.issued.replace("T", " at ").slice(0, 19))}, for <b>${esc(L0.target)}</b>. It uses weather only, because the public outage record ends in 2025. In baseline-level counties we show no level at all.</p>`;
+    ft.innerHTML = `<caption class="small" style="text-align:left;padding-bottom:6px">Forecast by county for ${esc(L0.target)}</caption>
+      <thead><tr><th scope="col">County</th><th scope="col">Outlook</th><th scope="col">Top gust</th><th scope="col">Rain</th><th scope="col">Weather warning</th></tr></thead>
+      <tbody>${C.map(c => { const f = L0.counties[c.tag] || {}; return `<tr><td>${esc(c.name)}</td><td class="lvl">${c.measured ? esc(f.level || "No level saved") : "Use official alerts"}</td><td class="n">${f.gust ?? "—"} km/h</td><td class="n">${f.rain ?? "—"} mm</td><td>${f.warning ? "Yes" : "No"}</td></tr>`; }).join("")}</tbody>`;
+  } else { fi.innerHTML = "<p>No saved forecast yet.</p>"; }
+
+  // ---- results
+  const H = S.headline, P = S.prospective, ci = a => `${Math.round(100 * a[0])}% to ${Math.round(100 * a[1])}%`;
+  document.getElementById("resultcards").innerHTML = `
+    <div class="result"><h3>Four Bay Area counties</h3><div class="big">${H.model.caught} of ${H.model.events}</div>
+      <div class="vs">big days caught (${pct(H.model.caught, H.model.events)}). Weather warnings: ${H.warning.caught} of ${H.warning.events} (${pct(H.warning.caught, H.warning.events)}).</div>
+      <p>Each county got its 10 highest-scoring days per year, picked after the year ended: ${H.model.flagged} days in all, against ${H.warning.flagged} warning days. 2024 was used to build the model, so this is a check, not a clean test.</p></div>
+    <div class="result"><h3>Line set in advance</h3><div class="big">${P.four.caught} of ${P.four.events}</div>
+      <div class="vs">big days caught (${pct(P.four.caught, P.four.events)}, likely ${ci(P.four.ci)}). Weather warnings: ${P.four.warn_caught} of ${P.four.events}.</div>
+      <p>Here the alert line was fixed from earlier years, before the test year started, as a live alert would be. It raised ${P.four.flags} alerts; the warnings raised ${P.four.warn_flags}.</p></div>
+    <div class="result"><h3>All 16 counties</h3><div class="big">${P.sixteen.caught} of ${P.sixteen.events}</div>
+      <div class="vs">big days caught (${pct(P.sixteen.caught, P.sixteen.events)}, likely ${ci(P.sixteen.ci)}).</div>
+      <p>The same set-in-advance line, on all 16 counties, with ${P.sixteen.flags} alerts. Most of the new counties are baseline level, so this is lower.</p></div>`;
+})();
+</script>
+</body>
+</html>

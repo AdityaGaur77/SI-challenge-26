@@ -73,6 +73,11 @@ as history: it used perfect next-day weather and is an upper bound.
 - **Contest:** Presidential SI Challenge 2026-27, Standard Track, one student (a teacher from the same school is the Team Leader)
 - See `IDEAS.md` for the full research, rubric mapping, and the honest "what exists" list.
 
+
+## Website
+
+`docs/` is a static website for families and judges: type a ZIP to see your county's label, device count, nearest library and fire station, and a printable checklist; a 16-county map; the latest saved forecast; and the honest results. Every number comes from `report/` via `src/build_site.py` (tested in `tests/test_site.py`). Deploy steps: `HOSTED_DEMO.md`.
+
 ## AI tools used (disclosure)
 
 Claude Code with Anthropic Claude models. Claude Opus planned, directed and reviewed the work.

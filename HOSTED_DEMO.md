@@ -56,3 +56,19 @@ put it on Streamlit Community Cloud from the git repo alone.
 - The numbers are static hold-out results, not a live forecast.
 - The public outage archive ends 2025-12-31; live mode would be weather-only and the app says so.
 - It is an advisory planning aid, never an emergency alert.
+
+## The public website (GitHub Pages)
+
+`docs/index.html` is a static website: ZIP lookup, county map, the latest saved forecast,
+honest results and the printable checklists. It needs no server and no Python.
+
+1. Rebuild its data after any report or log change: `.venv\Scripts\python.exe src\build_site.py`
+   (writes `docs/data.js` and copies `report/checklists/` to `docs/checklists/`). Commit and push.
+2. Make the repository public (GitHub Pages on a free account needs a public repo).
+3. On GitHub: Settings → Pages → Source "Deploy from a branch" → branch `master`, folder `/docs` → Save.
+4. After about a minute the site is at `https://adityagaur77.github.io/SI-challenge-26/`.
+
+Preview it locally: `.venv\Scripts\python.exe -m http.server 8512 --directory docs`, then open
+http://localhost:8512. The map tiles and fonts load from the internet (OpenStreetMap, cdnjs,
+Google Fonts); the ZIP lookup works without them and never sends the ZIP anywhere.
+Not deployed yet.
