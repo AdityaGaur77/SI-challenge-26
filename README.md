@@ -90,8 +90,8 @@ printable checklist pages (`src/checklist.py`) and the app accessibility and hos
 GLM 5.3 Flash, MiniMax M3.1 Flash) were tried and produced no work that was used. The student
 chose the question, data, rules and metrics, directed the work, read the result files and decided
 what each claim could say. Every number is produced by a script in this repository and checked by
-`src/claims_check.py` and `tests/test_pdf_claims.py`. The PDF describes the repository as private
-and shareable read-only with the organizers if asked.
+`src/claims_check.py` and `tests/test_pdf_claims.py`. The repository is public (github.com/AdityaGaur77/SI-challenge-26)
+and the website is live at https://adityagaur77.github.io/SI-challenge-26/.
 
 ## Quickstart
 

@@ -1,4 +1,4 @@
-# Hosted demo — Outage Ahead (deploy steps; not deployed yet)
+# Hosted demo — Outage Ahead (website live on GitHub Pages; Streamlit app not deployed)
 
 This file is instructions, not an announcement: **nothing here is published**. No public URL
 exists for this app at the time of writing. The steps below are everything the owner needs to
@@ -64,11 +64,11 @@ honest results and the printable checklists. It needs no server and no Python.
 
 1. Rebuild its data after any report or log change: `.venv\Scripts\python.exe src\build_site.py`
    (writes `docs/data.js` and copies `report/checklists/` to `docs/checklists/`). Commit and push.
-2. Make the repository public (GitHub Pages on a free account needs a public repo).
-3. On GitHub: Settings → Pages → Source "Deploy from a branch" → branch `master`, folder `/docs` → Save.
+2. The repository is public (since 2026-12-02); GitHub Pages on a free account needs that.
+3. On GitHub: Settings → Pages → Source "Deploy from a branch" → branch `main`, folder `/docs` → Save.
 4. After about a minute the site is at `https://adityagaur77.github.io/SI-challenge-26/`.
 
 Preview it locally: `.venv\Scripts\python.exe -m http.server 8512 --directory docs`, then open
 http://localhost:8512. The map tiles and fonts load from the internet (OpenStreetMap, cdnjs,
 Google Fonts); the ZIP lookup works without them and never sends the ZIP anywhere.
-Not deployed yet.
+Live since 2026-12-02 at https://adityagaur77.github.io/SI-challenge-26/ (GitHub Pages, branch `main`, folder `/docs`).

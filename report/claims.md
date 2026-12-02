@@ -88,7 +88,7 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 | A51 | Learning | "one command re-runs everything ... the behavior tests, the adversarial stress battery" (count-free after Nov 11: repo now has 15 tests and the count would drift) | `pytest tests -q` → 15 passed; `src/stress.py` → ALL CLEAR | CHECKED |
 | A52 | Next steps | 5 concrete next steps (emPOWER refresh, PSPS signal, 9 counties, archived-real-forecast re-test, OES pilot) | plan items 2.x/3.x | OK-QUAL |
 | A53 | References | 10 references, all real; cited from research/raw | research/raw files | CHECKED except ↓ |
-| A54 | Ref #10 | Repository "github/Outage-Ahead" publicly cited | repo-publicity decision not yet made | **FLAG — user task (decide public repo; if private, reword ref)** |
+| A54 | Ref #10 | Repository "github/Outage-Ahead" publicly cited | repo made public 2026-12-02; PDF cites github.com/AdityaGaur77/SI-challenge-26 | CHECKED |
 | A55 | Solution, 16 counties | Coverage grew 4 -> 16 counties under the DECISIONS 2026-12-01 rule (16 of 47 PG&E counties, none added or dropped for its result); 5 measured, 11 baseline level | `claims_evidence.txt` §PDF 16-county table (`county_packs.json`, `b2_county_audit.json`); table rows read from the JSON at build time | CHECKED |
 | A56 | Solution, 16 counties | Alameda is baseline level: 3 of 11 at k=10 and k=30, ties persistence (3 of 11); the difference from the 4-county headline is the weather point (hand-built tripod vs county internal point) | §PDF 16-county table; `county_packs.md` cross-check note | CHECKED (explanation per county_packs.md) |
 | A57 | Solution, 16 counties | Four counties pooled under the uniform setup, k=10: 19/50 = 38% (persistence 17/50 = 34%, warning 9/50 = 18%); k=30 not quoted. Headline stays 42% vs 18% | §PDF 16-county table, "four-county pooled uniform" lines; §PDF headline for 42%/18% | CHECKED |
@@ -274,7 +274,7 @@ not quoted).
 |------|---------------|-------|
 | F1 | ~~Probability quotes (94.7%, 99.1%) must pass 2.8 calibration before staying in the final PDF/video~~ RESOLVED Nov 11: 2.8 ran and FAILED the gate (Brier model 0.022 vs climatology 0.016 vs persistence 0.015; days scored 90%+ were storms 2/8) → quotes REMOVED everywhere; ranks + measured catch rates only; app relabeled "alert score". ("18.2% detection" stays — it is a measured catch rate, not a probability) | agent (done) |
 | F2 | Neighbor hook: REMOVED from PDF Summary and video on 2026-12-01; nothing to confirm | n/a |
-| F3 | Ref #10 names a public GitHub repo; user decides repo-publicity (item 3.7). If private, reword to "reproducible package available on request" | **user** |
+| F3 | Ref #10 names a public GitHub repo; user decides repo-publicity (item 3.7). DONE 2026-12-02: repo public | done |
 | F4 | ~~A51 test-count "10 behavior tests" re-verifies at this session's pytest run~~ RESOLVED Nov 11: pytest 15 passed; PDF wording made count-free | agent (done) |
 
 Audit history: Nov 10 first pass caught and fixed — issue-day vs storm-day dates in PDF/outreach,

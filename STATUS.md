@@ -31,7 +31,7 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
 7. Approve the daily log run (a ~7:00 am task that writes only to `data/live_log/`).
 8. Optional: a real, consented personal story could replace the Feb 2024 hook (no name, no address on screen).
 9. Name the video recording, editing, caption and voice tools in the video credits (the PDF says the credits name them).
-10. The PDF cites the repository as "private; available to judges on request". Decide public repo or not (item 5); if public, reword reference 10.
+10. DONE 2026-12-02: repo public; the PDF cites the repo and website links.
 
 User testing is optional for the Standard Track; it is not in the scoring rubric
 (`.work/RULES_DIGEST.md` section 4). Blocked item 5 below is no longer a requirement.
@@ -365,8 +365,7 @@ User testing is optional for the Standard Track; it is not in the scoring rubric
 4. ~~Confirm the video-hook neighbor~~ RESOLVED 2026-12-01: the neighbor hook is removed everywhere
    (unconfirmed, no consent). The hook is the real Feb 4-5, 2024 storm. A real consented story is optional.
 5. **Usability test** with 3-5 people (4.2) — optional for the Standard Track (not in the rubric).
-6. Decide on public repository / hosted demo (3.7; ref #10 in the PDF says "github/Outage-Ahead"
-   — if the repo stays private, that reference gets reworded).
+6. DONE 2026-12-02: repository public, website live on GitHub Pages (`docs/`); the Streamlit app is not hosted.
 7. **Spanish checker for the 3.4 daily briefing** — the briefing ships in EN+ES; a native
    Spanish reader must approve the Spanish text before it ships.
 
