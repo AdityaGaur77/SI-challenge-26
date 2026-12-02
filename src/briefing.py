@@ -203,7 +203,7 @@ def render(d: dict) -> str:
 {notes_es}
 </div>
 <div class="foot">
-  Sources: DOE/ORNL EAGLE-I archive (outages, 2018-2025) · HHS emPOWER public dataset (Nov 2026) · NOAA weather via Open-Meteo (km/h).
+  Sources: DOE/ORNL EAGLE-I archive (outages, 2018-2025) · HHS emPOWER public dataset (Nov 2026) · Open-Meteo weather (gridded model data, km/h).
   Every number on this page comes from a script-written artifact (live log, zip_priority.csv, metrics.json, leadtime.json).
   No language model writes this page — only the fixed template above. English is the controlling text; the Spanish is a draft pending native review.
 </div>

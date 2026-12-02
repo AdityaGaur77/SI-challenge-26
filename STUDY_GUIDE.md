@@ -44,8 +44,8 @@ Nov 12). If Part C flips to Story 3, the one-breath sentence and §5–§7 flip 
 
 | Area | Aditya (the student) | Tools/agents built | Aditya checked |
 |---|---|---|---|
-| Problem framing | chose outages near home (the neighbor/his town), chose "when + where" split, chose Alameda | drafted research plans | the neighbor question (still open consent issue) |
-| Public data | chose sources/terms allowed for a school project; verified each | pulled EAGLE-I national files, emPOWER API, NOAA/Open-Meteo | row counts, spot-checked files, the era break in 2023 |
+| Problem framing | chose outages near home (Alameda County), chose "when + where" split | drafted research plans | removing the unconfirmed neighbor story; checking every number's meaning |
+| Public data | chose sources/terms allowed for a school project; verified each | pulled EAGLE-I national files, emPOWER API, Open-Meteo weather | row counts, spot-checked files, the era break in 2023 |
 | Model | chose target (≥10,000), era-anchored folds, threshold never re-tuned, kill rule | wrote `src/model.py`, features, folds, catch metrics, explanations | ablations: alert-leak found and fixed, PSPS head tested-failed, quantile size-ranges failed, probability quotes removed |
 | Evaluation | chose the evaluation bar: equal flag budgets, real forecasts, bootstrap CIs, one final pass | fair-test harness (`src/fairtest.py`) | ran it; read the numbers; Story 1 is false — recorded, not hidden |
 | Safety | decided plain-language limits, no resident-facing tool, no false alarms without cost | drafted Safety section; NIST RMF mapping | cut Safety to strongest points |
@@ -61,15 +61,15 @@ Nov 12). If Part C flips to Story 3, the one-breath sentence and §5–§7 flip 
 ### 1. Problem
 Why outages, why here, why now: storms take out the Bay Area regularly; PG&E gets a lot.
 The project never claims the tool replaces PG&E; it *triages* tonight's risk for a planner.
-Neighbor hook: true or reworded — the neighbor story must be verified real (it is an open item;
-use a real cited local storm instead if unconfirmed by Dec 1).
+Hook: the real Feb 4-5, 2024 storm (28,382 Alameda customers out at the peak). The earlier neighbor
+story was removed because it was unconfirmed and had no consent.
 
 ### 2. Data
 - **EAGLE-I** (US Dept. of Energy / ORNL): county-level customers out, 15-minute snapshots.
   Honest limits: county-only, per-utility coverage changed ~2023, `sum` column rename in 2023.
 - **HHS emPOWER**: de-identified Medicare lives by ZIP — devices (DME), home oxygen. The
   `WHERE` half of the project.
-- **NOAA/Open-Meteo**: tri-station tripod weather; forecast used for live mode; observed
+- **Open-Meteo** (gridded model data, not station readings; archive = reanalysis, forecast = its default model blend; no NOAA model is requested): three-point tripod weather; forecast used for live mode; observed
   used for training; **real previous-runs forecast used for the fair test**.
 - No private data. No PII. Everything public or permissioned.
 
@@ -85,7 +85,7 @@ use a real cited local storm instead if unconfirmed by Dec 1).
   budget.
 - **Real as-issued forecasts** for the test rows (the storm season question, not the history
   question).
-- **Failure is honest**: model loses to logistic regression on 2024. Said out loud.
+- **Failure is honest**: the model does not beat logistic regression (2024, k=30: 55% vs 58%; at ten days across both years 42% vs 40%). The pooled model missed its +10-point bar and is "tested and not adopted". Said out loud.
 - Where the model *is* honestly better: rank-order of warning days + tighter size estimates.
   Measured, with a bootstrap CI that excludes 0 (0.34 [0.10, 0.56] in 2024).
 - 2025 four-county figures are known-labeled. New — truly clean — test is the 12 added counties.
@@ -165,8 +165,7 @@ Logistic regression (−3pp, p = 1.0). A plain gust-50 rule at rare budgets in 2
 That's why Story 1 is dead — and why this project doesn't claim the model wins outright.
 
 **Q10. Why Alameda?**
-Home. The ZIP list is most useful for the town I live in; the neighbor I learned this from lives
-two houses down. Also, EAGLE-I coverage of PG&E is good there.
+Home. The ZIP list is most useful for the county I live in. Also, EAGLE-I coverage of PG&E is good there.
 
 **Q11. How many storm days are we talking about?**
 33 (2024), 17 (2025) — four counties. n is small; every number carries a range. That's why
@@ -210,8 +209,9 @@ Warnings say WHEN (every warning day flagged, ordered by model score); model fil
 flag budget with its best non-warning days. At k=30 it caught 19/33 in 2024; at k=10–15 it is
 worse than the model alone (warning-first starves the tight budget) — documented, not hidden.
 
-**Q21. What does your neighbor think?**
-(Real answer: unverified/consent pending OR the true one once confirmed — see §5.)
+**Q21. Is the opening story about a real neighbor?**
+No. The opening is the real 4-5 February 2024 storm (28,382 Alameda customers out at the peak). An earlier
+draft used a neighbor; it was unconfirmed and had no consent, so it was removed. Never say it happened.
 
 **Q22. Where did the ZIP list come from?**
 Measured HHS emPOWER counts of electricity-dependent devices, per ZIP — 48 public ZIPs, 9,194
@@ -224,7 +224,8 @@ truth. `[PART C]` If Story 3 wins, the app becomes the centerpiece (best availab
 to the emPOWER counts).
 
 **Q24. How do you know the weather data is honest?**
-Three stations, documented in one rule (same pattern every county; no hand-picked station).
+Three grid points per county. The four headline counties use hand-picked points; the 16-county test uses a
+fixed rule around the county's internal point. It is gridded model data, not station readings.
 Previous-runs archive for the test rows (`_previous_day1`), observed in training (stated limit).
 
 **Q25. What changes live prediction vs backtest?**
@@ -255,7 +256,7 @@ Alameda is home, and its data and emPOWER base are what let a real planner use i
 other PG&E counties join at the evidence layer through the fair test + LOCO (16 qualified).
 
 **Q32. How did you validate the weather features?**
-Per-day triplet max across the three stations; gaps reindexed; holes marked NaN, not zero;
+Per-day triplet max across the three points; gaps reindexed; holes marked NaN, not zero;
 interpolation capped to 3 days.
 
 **Q33. What is the dry streak and why does it matter?**
@@ -351,9 +352,9 @@ Display every number with n beside it forever.
 `report/bay_stats.json`, `report/metrics.json` — all script-written; rebuilt with pytest green
 (64 tests at last refresh).
 
-**Q55. How is the "neighbor" case currently handled?**
-`[PART C]` Open. If confirmed by Dec 1, keep; if not, opening becomes a cited real local outage
-(e.g., the Jan 2024 atmospheric river) — same story shape, no imagined quotes.
+**Q55. How is the "neighbor" case handled?**
+Resolved. The unconfirmed neighbor story is removed. The PDF and video open with the real Feb 4-5, 2024
+storm. A real, consented personal story is optional and only the student can add it.
 
 **Q56. What is your own opinion of the model?**
 Honest opinion goes in your Learning section. Tooling factually: it ranks seasonally and on
@@ -401,8 +402,8 @@ Many of the 11 simply have few events (for example Placer 4, Nevada 5). Check:
 Two different tests. The headline pools four counties (50 held-out big days) at a ten-day budget
 (42% vs 18% for the warning feed; `report/fairtest.json`). The county pack tests each county alone
 with one uniform setup. Alameda alone has 11 events, catches 3 (27.3%, CI 0.0-54.5), and persistence
-also gets 27.3%, so the rule labels it baseline level. The setups differ (weather tripod, pooled vs
-single county), so the numbers are not expected to match (`report/county_packs.md`, cross-check).
+also gets 27.3%, so the rule labels it baseline level. The setups differ (the headline used three hand-picked weather points per county, the packs use three
+rule-based points around the county centre; pooled vs single county), so the numbers are not expected to match (`report/county_packs.md`, cross-check).
 The PDF already says Alameda is the weakest county. Do not say the headline is "Alameda's number".
 
 **Q65. What does "persistence" mean?**
@@ -468,7 +469,7 @@ not a new claim. Check: `DECISIONS.md` (2026-12-01, "Model").
 - The kill rule, era anchoring, real-forecast labeling, honest misses, no-probability stance,
   n beside every number, the 9,447-vs-9,194 layer rule.
 - The claims-check pipeline and its green gate.
-- The neighbor honesty: no consent, no story — never "it happened anyway".
+- The neighbor honesty: no consent, no story — the neighbor hook is removed; never say "it happened anyway".
 
 ---
 

@@ -360,4 +360,19 @@ import bay_stats  # noqa: E402  (module-level NEAR_MISS constant only)
 P(f"near-miss threshold (bay_stats.NEAR_MISS): {bay_stats.NEAR_MISS:,} customers")
 P(f"Open-Meteo weather pull starts: {min(__import__('config').YEARS)} (config.YEARS, src/pull.py)")
 
+section("PDF headline uncertainty and where-half sums (finding 11, 21, 25)")
+from config import wilson95  # noqa: E402
+_ft = json.loads((REPORT / "fairtest.json").read_text())["curves"]
+for _m in ("model", "warning"):
+    _c = sum(_ft[y][_m]["10"]["caught"] for y in _ft)
+    _n = sum(_ft[y][_m]["10"]["events"] for y in _ft)
+    _lo, _hi = wilson95(_c, _n)
+    P(f"headline {_m} k=10 pooled: {_c}/{_n} = {_c / _n * 100:.0f}%; Wilson 95% range {_lo * 100:.0f}% to {_hi * 100:.0f}%")
+_zs = [pd.read_csv(f) for f in sorted((REPORT / "where").glob("*_zip_priority.csv"))]
+P(f"518-ZIP check: ZIP rows listed {sum(len(d) for d in _zs)}, devices in listed ZIP rows "
+  f"{int(sum(d['Power_Dependent_Devices_DME'].sum() for d in _zs)):,}")
+_zp = pd.read_csv(REPORT / "zip_priority.csv")["Power_Dependent_Devices_DME"]
+P(f"Alameda top five {int(_zp.head(5).sum()):,} = {_zp.head(5).sum() / 9447 * 100:.1f}% of the 9,447 county total; "
+  f"top ten {int(_zp.head(10).sum()):,} = {_zp.head(10).sum() / _zp.sum() * 100:.1f}% of the {int(_zp.sum()):,} in listed ZIPs")
+
 P("\n(claims_check done — transcribe with the CHECKED marks into report/claims.md)")

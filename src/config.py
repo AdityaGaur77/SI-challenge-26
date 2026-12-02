@@ -52,7 +52,7 @@ EMPOWER_BASE = ("https://services2.arcgis.com/ZQ4jTQn6k7VPXEwO/ArcGIS/rest/servi
                 "HHS_emPOWER_REST_Service_Public/FeatureServer")
 ZIP_FIELDS = "Zip_Code,Medicare_Benes,Power_Dependent_Devices_DME,O2_Services_Any_DME,Any_Healthcare_Srvc_Any_DME"
 
-# Open-Meteo (aggregates NOAA data; no API key needed)
+# Open-Meteo (gridded model data: archive = reanalysis, forecast = its default model blend; no API key needed)
 WX_URL = ("https://archive-api.open-meteo.com/v1/archive?latitude={lat}&longitude={lon}"
           "&start_date={a}&end_date={b}&daily=temperature_2m_max,temperature_2m_min,"
           "precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max"
@@ -91,3 +91,12 @@ def ti_points(tag):
     lat, lon = CENTROIDS16[tag]
     return ((lat, lon, "internal point"), (lat + 0.35, lon + 0.35, "NE +0.35"),
             (lat - 0.35, lon - 0.35, "SW -0.35"))
+
+
+def wilson95(k, n, z=1.96):
+    """95% Wilson score interval for k of n (the PDF's headline ranges; events cluster, so treat as rough)."""
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return c - h, c + h

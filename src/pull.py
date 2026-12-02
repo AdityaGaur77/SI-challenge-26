@@ -4,7 +4,7 @@
 
 - eaglei : download Eagle-I yearly CSVs (~1.3 GB each), keep only FIPS 06001 rows
 - empower: pull Alameda ZIP/county at-risk counts from the HHS emPOWER REST API
-- weather: pull 2024-2025 daily weather history (NOAA via Open-Meteo)
+- weather: pull 2024-2025 daily weather history (Open-Meteo archive, model data)
 Idempotent: outputs are reused if they already exist.
 """
 import csv, gzip, io, json, os, sys, time, urllib.request, urllib.error, zipfile
@@ -129,10 +129,10 @@ def empower(fips=FIPS, zip_name="empower_zip.csv", county_name="empower_county.j
 
 
 def weather():
-    """Daily NOAA-aggregated weather, per-day COUNTY MAX over WX_POINTS, 2014-2025.
+    """Daily Open-Meteo archive weather (gridded model data), per-day COUNTY MAX over WX_POINTS, 2014-2025.
 
-    One inland point genuinely under-reports ridge/coastal wind exposure, which the
-    Jan 2024 atmospheric river made obvious (gust 26 mph at Pleasanton, 15,741 out).
+    Three points per county. The Jan 12 2024 outage (15,741 out) still reads only 26 km/h at all
+    three points: a documented miss, not a station problem.
     """
     keys = ("temperature_2m_max", "temperature_2m_min", "precipitation_sum",
             "wind_speed_10m_max", "wind_gusts_10m_max")

@@ -9,7 +9,7 @@ Pipeline, all from public data:
      2023 Census Gazetteer (www2.census.gov, public domain; cached to
      data/raw/gaz_counties.zip) plus two satellites at (+0.35, +0.35)deg and
      (-0.35, -0.35)deg — a fixed NE/SW diagonal, applied identically to every county.
-     NOAA history per station via Open-Meteo (CC-BY 4.0), county MAX per day.
+     Open-Meteo archive history per point (CC-BY 4.0), county MAX per day.
   3. HHS emPOWER county + ZIP layers (scoped file names; Alameda's frozen files are
      never touched). ZIP pull uses resultRecordCount=1000; if 1,000 rows come back the
      output prints a truncation warning — never silent.

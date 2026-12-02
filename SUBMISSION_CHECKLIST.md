@@ -54,7 +54,7 @@ Submit **December 23, 2026, 5:00 pm ET** (2:00 pm Pacific). Set the alarm **24 h
 |---|---|---|
 | 1 | Final PDF rebuilt from `src/build_pdf.py` | runs clean on `.venv` — see current `final_check.py` pass |
 | 2 | Verify pages ≤ 11 total (title + 10 content) | rule V/IV.I; font ≥ 12 pt (we comply ≥ 12 pt) |
-| 3 | Verify file ≤ 30 MB (currently ~0.92 MB) | run `python src/final_check.py` |
+| 3 | Verify file ≤ 30 MB (currently well under 1 MB) | run `python src/final_check.py` |
 | 4 | Verify the exact headings and content match the rules list (Summary / Objective / Solution / Safety / Learning Achievements / Next Steps / References and Acknowledgements) | rules page IX → see final PDF |
 | 5 | Video link (no password) pasted on title page | after upload confirmed |
 | 6 | Upload the PDF in the portal | reference the link template |

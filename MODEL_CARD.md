@@ -5,8 +5,8 @@ Outage Ahead is a **triage layer / briefing budget**, not a forecaster. It ranks
 days to brief on) and ZIP codes (where to check first), at a fixed number of flags.
 - **Headline, four counties (Alameda, Contra Costa, Santa Clara, Sonoma):** 50 held-out big days
   (2024 + 2025, as-issued forecasts), ten-day budget per county-year: **42% (21 of 50) vs 18%
-  (9 of 50)** for the official warning feed; 80 flags vs 73 (`report/fairtest.json`). The 2025
-  part is labeled "already known". The model does not beat logistic regression (2024, k=30:
+  (9 of 50)** for the official warning feed; 80 flags vs 73 (`report/fairtest.json`). 2024 was the
+  development year and the 2025 part was already known, so this is a sanity check, not a clean test. The model does not beat logistic regression (2024, k=30:
   55% vs 58%).
 - **B7, 12 new counties:** 127 big days, k=30: pooled model 45.7%, per-county 46.5%, persistence
   38.6%, logistic 37.0%, warning 10.2% (that warning number covers 5 of 12 counties only, so it
@@ -19,7 +19,7 @@ days to brief on) and ZIP codes (where to check first), at a fixed number of fla
   persistence or held-out events < 8. Result: **5 measured** (Sacramento, San Mateo, Santa Clara,
   Santa Cruz, Sonoma), **11 baseline level**. Alameda (11 events, 27.3% at k=10 and k=30, equal
   to persistence) is baseline level under this uniform test. The headline differs: it pools four
-  counties and uses the earlier fair-test weather setup. The 31 other PG&E counties have too few
+  counties and uses the earlier fair-test weather setup (hand-picked three points per county; the packs use three rule-based points around each county's internal point). The 31 other PG&E counties have too few
   past outage days (0-4 in 2024-25) and are named, not hidden.
 - **Where half:** emPOWER ZIP device counts and nearest library / fire station for the top-5 ZIPs,
   for all 16 counties (`report/where/`, data date 2026-11-09). Measured, not predicted.
@@ -40,6 +40,9 @@ ranking that does not change with the forecast — it answers **where**.
 - For county emergency managers and public-health planners as a **planning aid**, alongside —
   never instead of — utility alerting, county emergency channels, and official warnings.
 - It does not decide shutoffs, does not send alerts, and contains **no personal data**.
+- It is **never the only warning** for anyone who depends on medical equipment: those households keep
+  their utility Medical Baseline / PSPS alerts and a backup power plan. A calm forecast is not an
+  all-clear, and the app shows no probabilities and no alarm colors for baseline-level counties.
 - Live mode is weather-only when the outage archive is stale, and says so in the UI.
 
 ## Data (all public, de-identified)
@@ -47,10 +50,10 @@ ranking that does not change with the forecast — it answers **where**.
 |---|---|---|
 | DOE/ORNL EAGLE-I | daily outage peaks (county sums) | coverage ~2023 reporting change handled by era-anchored training |
 | HHS emPOWER | ZIP counts of electricity-dependent Medicare beneficiaries | 1–10 masked as ≥11; ZIP 94588 absent (documented) |
-| NOAA via Open-Meteo | daily weather, 3-station county max (km/h); previous-runs forecasts for test rows | tripods per county; 16 counties |
+| Open-Meteo (archive = reanalysis; forecast and previous-runs = default model blend; gridded model data, not station readings) | daily weather, 3-point county max (km/h); previous-runs forecasts for test rows | tripods per county; 16 counties |
 | Census 2023 ZCTA Gazetteer, OpenStreetMap | ZIP centroids; named libraries / fire stations | distance table only; not an official list |
 
-## Method (frozen 2026-11)
+## Method (frozen 2026-11; the headline numbers above are as-issued forecasts, the perfect-weather numbers below are the older upper bound)
 Three heads on HistGradientBoosting: impact regressor (watchlist rank), full-features storm
 classifier + weather-only classifier (detection layer). Each hold-out year trains only on the
 3 prior reporting-comparable years. A row issued at end of day *t* uses outages through day *t*
@@ -88,11 +91,12 @@ persistence 7; dur8 30 — model 3/3; dur12 14 — model 2 vs 0. At N=10,000 not
 ## Known limits (stated, not hidden)
 - **Perfect-weather tests:** hold-out numbers hand the model the next day's *observed* weather,
   not the forecast that existed the evening before, so catch rates are an upper bound under a
-  perfect forecast; the same test on the as-issued forecast is done (item 2.1): 27% pooled
-  at 1-3 nights, 18% at 5 — quoted beside, never instead of, the upper bound.
+  perfect forecast; the same test on the as-issued forecast is done (item 2.1, Alameda only, 11 events): 27%
+  at 1-3 nights, 18% at 5 (= climatology) — quoted beside, never instead of, the upper bound.
 - **Impact-ranking misses some cold-start storms**; every missed day is listed with its cause.
-- **Grid-hardening regime change (2025):** same weather now produces ~2–4× less outage than
-  pre-2024, so 2025 metrics are structurally harder — honesty keeps them in.
+- **2025 regime change (Alameda):** the same weather produced roughly 2–4× fewer customers out
+  than before; the cause is not established (grid hardening is a guess), so 2025 metrics are
+  structurally harder and honesty keeps them in.
 - **Calm-weather giant events** (grid operations, heat-load, EPSS-style) exist in EAGLE-I and
   are largely not weather-predictable.
 - PSPS-style shutoffs sit inside both weather and non-weather signals; the live tab flags the
@@ -102,5 +106,5 @@ persistence 7; dur8 30 — model 3/3; dur12 14 — model 2 vs 0. At N=10,000 not
 
 ## Verify
 `run_all.bat` (pull → model → tests → stress → serve) or stepwise commands in README.
-111 tests in 16 files in `tests/` (model, baselines, leadtime, realforecast, calibration,
+112 tests in 17 files in `tests/` (model, baselines, leadtime, realforecast, calibration,
 duration, empower-audit, briefing, run-county, fairtest, daily-log, county packs, app counties, where tables, live row, net); adversarial battery in `src/stress.py`.

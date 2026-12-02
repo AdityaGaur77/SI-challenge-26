@@ -11,8 +11,9 @@ electricity-dependent Medicare residents). Advisory only.
 (Alameda, Contra Costa, Santa Clara, Sonoma), 50 held-out big days (2024 + 2025), with real
 as-issued forecasts and a ten-day budget per county-year, the model catches **42% (21 of 50)**
 against **18% (9 of 50)** for the official warning feed. The model flags 80 days, the warning
-feed 73 (`report/fairtest.json`, `report/fairtest.md`). The 2025 half of this sample was seen
-in earlier work and is labeled "already known". The model does **not** beat a logistic
+feed 73 (`report/fairtest.json`, `report/fairtest.md`). 2024 was the development year and the 2025
+half was seen in earlier work, so this four-county test is a sanity check and not a clean test
+(the clean tests are B7 and the 16-county packs). The model does **not** beat a logistic
 regression on the same features (2024, k=30: 55% vs 58%, p=1.0).
 
 **Transfer test on 12 new counties (B7, `report/b7.md`).** 127 big days, 2024 + 2025, as-issued
@@ -40,7 +41,7 @@ The 31 other PG&E counties are named in the app as "too few past outage days to 
 events. Under the uniform county-pack test it catches 3 of 11 (27.3%, CI 0.0-54.5) at both k=10
 and k=30, the same as persistence (27.3%), so the rule labels it baseline level. The headline is
 different: it pools four counties (50 events) at k=10 and uses the earlier fair-test setup
-(hand-built three-station weather tripod). The two setups are not expected to match
+(hand-picked three-point weather tripod; the packs use a rule-based three-point tripod around each county's internal point). The two setups are not expected to match
 (`report/county_packs.md`, cross-check table). Alameda is the weakest county in the headline too.
 
 **Where to check first, for all 16 counties.** `src/pull_where.py` writes, per county, an
@@ -57,26 +58,38 @@ internet. `src/briefing.py --county` renders a printable EN/ES briefing; `src/da
 logs tomorrow's prediction for 16 counties.
 
 **Honest limits.** Hold-out counts are small (many counties have 4-18 events), so the CIs are
-wide. Training weather is observed, live weather is a forecast. A 5-night lead time is no better
-than climatology. No probability is quoted (calibration failed). EAGLE-I ends 2025-12-31, so
+wide. Training weather is observed, live weather is a forecast. With the as-issued forecast, Alameda's 5-night lead time equals climatology (18%); the
+36% at 5 nights with observed weather is not a forecast result. No probability is quoted (calibration failed). EAGLE-I ends 2025-12-31, so
 live mode is weather-only. The old Alameda-only headline below ("36% of 11 storm days") is kept
 as history: it used perfect next-day weather and is an upper bound.
 
 - **Data:** [EAGLE-I](https://eagle-i.doe.gov) county outage archive (2018–2025 daily frame) ·
   [HHS emPOWER](https://empowerprogram.hhs.gov/empowermap) ZIP-level electricity-dependent
-  Medicare counts · NOAA daily weather for a 3-station county tripod (Pleasanton / Oakland /
-  Fremont, via Open-Meteo)
+  Medicare counts · Open-Meteo weather (gridded model data: archive = reanalysis, forecast and
+  previous-runs = its default model blend; not station readings) at a 3-point county tripod
+  (Alameda: Pleasanton / Oakland / Fremont)
 - **Who it's for:** county emergency managers / public-health planners (advisory only — it is
   **not** a life-safety tool and contains no personal data)
 - **Contest:** Presidential SI Challenge 2026-27, Standard Track, one student (a teacher from the same school is the Team Leader)
 - See `IDEAS.md` for the full research, rubric mapping, and the honest "what exists" list.
 
+## AI tools used (disclosure)
+
+Claude Code with Anthropic Claude models (Opus for planning and review, Sonnet, and Haiku as the
+coding fallback in the overnight loop in `.overnight/`), and free models through OpenCode
+(DeepSeek V4.1 Flash did some of the code; Inkling 2 Small, GLM 5.3 Flash and MiniMax M3.1 Flash
+were tried or queued and did no work that was used). They wrote or revised most of the code, ran
+experiments, and drafted the PDF text and the video script, under the student's direction. Every
+number is produced by a script in this repository and checked by `src/claims_check.py` and
+`tests/test_pdf_claims.py`. The PDF cites the repository as private and available to judges on
+request.
+
 ## Quickstart
 
 ```bat
-.venv\Scripts\python.exe src\pull.py all      :: EAGLE-I + emPOWER + 3-station weather, idempotent
+.venv\Scripts\python.exe src\pull.py all      :: EAGLE-I + emPOWER + 3-point weather, idempotent
 .venv\Scripts\python.exe src\model.py         :: era-anchored hold-out folds (2024, 2025) -> metrics + charts + model.pkl
-.venv\Scripts\python.exe -m pytest tests -q   :: 111 hermetic tests across 16 files
+.venv\Scripts\python.exe -m pytest tests -q   :: 112 hermetic tests across 17 files
 .venv\Scripts\python.exe src\stress.py        :: adversarial battery: dead feeds, empty years, extremes
 .venv\Scripts\python.exe -m streamlit run src\app.py   :: overview (16 counties) / replay / live demo / ZIP priorities / demo mode (no internet)
 ```
@@ -104,7 +117,7 @@ Everything caches into `data\`; delete `data\processed\` to force a re-pull.
 | `src/qa_pdf.py` | renders the built PDF to PNGs + prints the page count (needs `pip install pypdf pypdfium2`) |
 | `src/daily_log.py` | daily live log: tomorrow's prediction for 16 counties, timestamped before the day |
 | `src/net.py` | shared HTTP fetch with retry/backoff (used by app and daily log) |
-| `tests/` | 111 hermetic tests in 16 files (`test_core.py` is the frozen-pipeline core) |
+| `tests/` | 112 hermetic tests in 17 files (`test_core.py` is the frozen-pipeline core) |
 | `DATA_CARD.md` | sources, licenses, masking promises, known gaps (nothing hand-typed) |
 | `REPRODUCE.md` | "reproduce in 10 minutes" — the exact commands |
 | `HOSTED_DEMO.md` | the hosted-demo plan (prepare only; user decides) |
@@ -120,9 +133,9 @@ reporting-comparable EAGLE-I years before it** (2024 ← 2021–23, 2025 ← 202
 per-utility coverage changed ~2023. A row issued at end of day *t* uses outages through end of
 day *t* plus tomorrow's weather (never the future beyond that). In the hold-out tests that
 weather is the observed record of what actually happened — a perfect-weather assumption, so
-catch rates are an upper bound; with the as-issued forecast the same headline holds at 27%
-pooled (1-3 nights) and 18% at 5 nights (item 2.1, `report/realforecast.json`); live mode
-uses a real forecast too. The daily frame is a true calendar so an EAGLE-I data hole can never
+catch rates are an upper bound; with the as-issued forecast the old Alameda-only headline
+falls to 27% pooled (1-3 nights) and 18% at 5 nights (item 2.1, `report/realforecast.json`);
+live mode uses a real forecast too. The daily frame is a true calendar so an EAGLE-I data hole can never
 silently pair a target with the wrong day. The watchlist ranks days by **expected impact**
 (regression head); a full-features storm classifier and a weather-only classifier (cold-start
 safety) form the detection layer. **Scope limit, stated plainly:** EAGLE-I publishes outage
@@ -171,7 +184,7 @@ methods are stated wherever a number appears.)
 EVENTS convention: each fold flags its own top-k, headline = sum(caught)/sum(events) over the
 50 storm events of 4 counties × 2 folds): watchlist **44% top-10 (CI 30–58%) / 64% top-30
 (CI 50–76%)** vs persistence 34%/38%, climatology 4%/10%; paired sign test vs persistence at
-top-30: 17 model-only vs 4 persistence-only wins, **p = 0.0072**. False-alarm side: of 240
+top-30: 17 model-only vs 4 persistence-only wins, **p = 0.0072**. False-alarm side (observed weather): of 240
 top-30 flag-days, 64 were storms or ≥5,000 near-misses (27%). Cost view: **15 flagged days
 catch half** of all pooled storms; 90 catch 76%; 80% is not reached even at 90 flags — the
 misses are the cold-start and grid-ops days (Phase-2 targets). Alameda's own frozen headline
@@ -223,11 +236,11 @@ model does **not** beat persistence yet (MAE 6,735 vs 5,902) — stated.
 ## Live prediction log (started Nov 11)
 
 `src/daily_log.py` runs daily (scheduled task pending user approval), predicts **tomorrow**
-from the real NOAA forecast, and writes one immutable JSON per target date to
+from the real Open-Meteo forecast (NWS gridpoint fallback), and writes one immutable JSON per target date to
 `data/live_log/` (git-timestamped before the day it predicts). Live mode is weather-only while
 the public archive ends 2025-12-31 — the log says so in writing. `--score` fills in actuals
 once a verified same-day county-outage source exists (VERIFY queue). First entry: forecast
-for 2026-11-12 issued 2026-11-11 00:14 (peak 1,215 · alert score 0.00% · Moderate).
+for 2026-11-12 issued 2026-11-11 00:14 (peak 1,215 · Moderate).
 
 ## Run it in a new county (Nov 11)
 

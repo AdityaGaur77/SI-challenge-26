@@ -1,4 +1,4 @@
-r"""Live prediction log (WIN_PLAN item A1): issue tomorrow's forecast from the real NOAA
+r"""Live prediction log (WIN_PLAN item A1): issue tomorrow's forecast from the real Open-Meteo
 forecast and save it, timestamped, BEFORE the day it predicts — for the four original counties plus (additively) the 12 added B2 counties,
 with three flags side by side per county:
 
@@ -24,7 +24,7 @@ Rules this script keeps:
   faked. The fair-test (src/fairtest.py) uses the IEM VTEC archive; the two are
   cross-checked in the fair test, not in the live log.
 - The archive ends 2025-12-31, so live mode is weather-only by design: outage lags are
-  known only through yesterday; weather comes from NOAA. Risk levels that depend on the
+  known only through yesterday; weather comes from Open-Meteo. Risk levels that depend on the
   frozen Alameda pack are printed for Alameda; other counties report raw predicted_peak.
 - One immutable file per target date: data/live_log/<target>.json. If it exists, the run
   exits without changing it (the first issuance is the prediction; revisions never happen).
@@ -481,7 +481,7 @@ def issue(phase: str) -> int:
         "phase": phase,
         "run_date": today.isoformat(),
         "target_date": target.isoformat(),
-        "knowledge": f"NOAA forecast pulled at issue time (source per county in weather_sources); "
+        "knowledge": f"Open-Meteo forecast (NWS gridpoint fallback) pulled at issue time (source per county in weather_sources); "
                      f"public outage archive ends {archive_last}",
         "archive_last_date": archive_last,
         "archivally_blind": archive_blind,

@@ -49,9 +49,11 @@ st.markdown(
 )
 
 st.title("Outage Ahead")
-st.caption("A next-day outage forecast for 16 California counties (Alameda is the home county), built on public data only: "
-           "DOE/ORNL EAGLE-I, HHS emPOWER, NOAA weather. This is an advisory planning aid, "
-           "not an emergency alert — real life-safety decisions run through county channels.")
+st.caption("A briefing-budget triage layer for 16 California counties (Alameda is the home county), not a forecaster, "
+           "built on public data only: DOE/ORNL EAGLE-I, HHS emPOWER, and Open-Meteo weather (gridded model data, "
+           "not station readings). This is an advisory planning aid, "
+           "not an emergency alert — real life-safety decisions run through county channels. "
+           "A calm forecast is not an all-clear.")
 
 
 FOUR = ("alameda", "contracosta", "santaclara", "sonoma")   # frozen four-county replay packs
@@ -153,7 +155,7 @@ def _point_max(urls):
 
 @st.cache_data(show_spinner=False, ttl=900)
 def archive(start, end, pts=WX_POINTS):
-    """Recent-window daily weather (NOAA aggregates via Open-Meteo, no key)."""
+    """Recent-window daily weather (Open-Meteo archive = reanalysis model data, no key)."""
     return _point_max([WX_URL.format(lat=lat, lon=lon, a=start, b=end) for lat, lon, _ in pts])
 
 
@@ -299,11 +301,15 @@ with tab_replay:
             "persistence — always with 'vs what?' on screen.\n"
             "- Numbers come from **hold-out years the model never saw** (era-anchored folds); "
             "every forecast is issued the evening before.\n"
-            "- **Alert score ranks days, not a calibrated chance** — days scored 90+ were actual "
-            "storms 2 of 8 hold-out times, so this app never prints raw probabilities.\n"
-            "- Headline numbers use the **perfect-weather** test — the model was handed the weather "
-            "that actually arrived. With the as-issued next-day forecast the same headline is "
-            "27%/18% (1 vs 5 nights); other framings are always labeled.")
+            "- **The model's score ranks days, not a calibrated chance** — days scored 90+ were actual "
+            "storms 2 of 8 hold-out times, so this app shows ranks and measured catch rates, never "
+            "a probability.\n"
+            "- The frozen four-county packs on this tab were scored with the weather that actually "
+            "arrived (a perfect-weather upper bound). The report's headline uses the forecast as it "
+            "was issued the day before: a ten-day list for four counties catches 42% of big days, "
+            "the warning feed 18% (`report/fairtest.json`). In Alameda the as-issued forecast gives "
+            "27% at 1-3 nights and 18% at 5 nights, which equals climatology, so there is no "
+            "claimed edge beyond about three nights.")
     with st.expander("🚫 What this cannot do", expanded=False):
         st.markdown(
             "- It never says **why** a day faults — weather, grid error or wildfire mitigation — "
@@ -311,8 +317,9 @@ with tab_replay:
             "- Non-weather events (planned PSPS, equipment faults) are out of scope — the model "
             "looks at weather, season and yesterday's outages. Two hold-out storms had no usable "
             "weather signature and are listed as misses.\n"
-            "- 2025's grid hardening means the same weather knocks out roughly **2–4× fewer "
-            "customers**; treat 2025 numbers as the honest expectation.\n"
+            "- In Alameda, 2025's same weather knocked out roughly **2–4× fewer customers** "
+            "(cause not established; grid hardening is a guess); treat 2025 numbers as the honest "
+            "expectation.\n"
             "- It is **advisory for planners**, never an instruction to residents — life-safety "
             "decisions run through county emergency channels.\n"
             "- Charging-site distances are **not included yet** (pending a verified public source).")
@@ -348,16 +355,14 @@ with tab_replay:
         df_pack = pd.DataFrame({"actual": pack["actual"], "predicted": pack["predicted"]},
                                index=pd.DatetimeIndex(pack["dates"]))
         st.line_chart(df_pack, height=300)
-        top = df_pack.assign(probability=pack["probability"]).nlargest(10, "predicted")[
-            ["predicted", "actual", "probability"]]
-        top.columns = ["predicted next-day peak", "actual next-day peak", "alert score"]
-        top["alert score"] = (top["alert score"] * 100).round(1)
+        top = df_pack.nlargest(10, "predicted")[["predicted", "actual"]]
+        top.columns = ["predicted next-day peak", "actual next-day peak"]
         top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "–")
         st.dataframe(top, width="stretch")
-        st.caption("Alert score ranks days; a calibration test (report/reliability.png) showed it is "
-                   "NOT a calibrated chance of an outage — days scored 90+ were actual storms 2 of "
-                   "8 hold-out times — so this app quotes ranks and measured catch rates, never "
-                   "raw probabilities.")
+        st.caption("These are the ten top-ranked days. A calibration test (report/reliability.png) showed the "
+                   "model's score is NOT a calibrated chance of an outage — days scored 90+ were actual "
+                   "storms 2 of 8 hold-out times — so this app quotes ranks and measured catch rates, "
+                   "never probabilities.")
         p24, p25 = metrics["per_year"]
         if tag == "alameda":
             r24, r25 = p24["mae"] / p24["peak_median"], p25["mae"] / p25["peak_median"]
@@ -432,16 +437,16 @@ with tab_live:
         except (RuntimeError, FileNotFoundError) as err:
             st.error(f"Cannot build today's forecast row ({err}) — the replay tab still works offline.")
             st.stop()
-        p = float(max(LP["clf"].predict_proba(_cols(LP["clf"], row))[0, 1],
-                      LP["clfw"].predict_proba(_cols(LP["clfw"], row))[0, 1]))
         mag = float(np.expm1(LP["reg"].predict(_cols(LP["reg"], row)))[0])
         lo, hi = LP["risk_scale"]                     # hold-out magnitude quantiles
-        level = "🟢 Low" if mag < lo else ("🟡 Moderate" if mag < hi else "🔴 High")
+        level = "Low" if mag < lo else ("Moderate" if mag < hi else "High")
+        if R["label"] == "measured":   # colour only where the county's label is "measured"; baseline counties stay plain text
+            level = ("🟢 " if level == "Low" else "🟡 " if level == "Moderate" else "🔴 ") + level
         c1, c2 = st.columns([1, 2])
         c1.metric("Tomorrow's storm risk", level)
         c1.metric("Expected peak out", f"{mag:,.0f} customers")
-        c2.markdown(f"Alert score for tomorrow: **{p:.2%}** — a ranking number, **not** a "
-                    f"calibrated chance (reliability-tested; see the replay tab note)")
+        c2.markdown("A ranked level and an expected size, **not** a probability: this app shows none "
+                    "(the model's score failed its calibration test; see the replay tab note).")
         i = min(1, len(tm) - 1)          # tomorrow in the daily forecast window
         c2.markdown(
             f"**{tm.index[i].date()}** — gusts **{tm['gust'].iloc[i]:.0f} km/h**, "
@@ -461,13 +466,15 @@ with tab_live:
                                 for r in top5.itertuples()))
         try:
             f7 = forecast7(lpts)
-            st.caption("**7-day storm watch** — a plain NOAA outlook for context, not a model "
+            st.caption("**7-day storm watch** — a plain Open-Meteo outlook for context, not a model "
                        "prediction (the model stays next-day): week's max gusts "
                        f"{f7['gust'].max():.0f} km/h · total rain {f7['precip'].sum():.1f} mm")
             st.bar_chart(f7["gust"], height=140)
         except Exception:
             pass                        # watch strip is optional chrome; live numbers stay
-        st.caption("Backup power, utility Medical Baseline alerts, and county shelter info: "
+        st.caption("A calm forecast is not an all-clear, and this tool is never the only warning for anyone who "
+                   "depends on medical equipment: keep your utility's Medical Baseline and shutoff alerts and a "
+                   "backup power plan. Backup power, utility Medical Baseline alerts, and county shelter info: "
                    "PG&E outage center · empowerprogram.hhs.gov"
                    + (" · acgov.org/ready" if tag == "alameda" else " · your county's emergency-services site"))
 
@@ -477,8 +484,8 @@ with tab_zip:
     if alameda:
         tv = z[z["home_zip"] == "Tri-Valley"]
         c1, c2, c3 = st.columns(3)
-        c1.metric("County electricity-dependent devices", f"{int(z['Power_Dependent_Devices_DME'].sum()):,}",
-                  "HHS emPOWER, public table")
+        c1.metric("Devices in listed ZIPs", f"{int(z['Power_Dependent_Devices_DME'].sum()):,}",
+                  "HHS emPOWER ZIP table (county total 9,447)")
         c2.metric("Tri-Valley devices", f"{int(tv['Power_Dependent_Devices_DME'].sum()):,}",
                   f"{tv['Power_Dependent_Devices_DME'].sum() / z['Power_Dependent_Devices_DME'].sum():.1%} of county")
         c3.metric("Best Tri-Valley rank", f"#{int(tv.index.min()) + 1}", "of all county ZIPs")
@@ -489,8 +496,8 @@ with tab_zip:
     else:
         ws = where_summary()[tag]
         c1, c2 = st.columns(2)
-        c1.metric("County electricity-dependent devices", f"{ws['empower_total_devices']:,}",
-                  "HHS emPOWER, public table")
+        c1.metric("County electricity-dependent devices (county total)", f"{ws['empower_total_devices']:,}",
+                  "HHS emPOWER county layer")
         c2.metric("Top-10 ZIPs' share of devices", f"{ws['top10_share_pct']}%", f"{ws['zip_count']} ZIPs in the table")
         st.markdown("How many electricity-dependent Medicare beneficiaries live in each ZIP, ranked "
                     "(HHS emPOWER public table, refreshed monthly; counts of 1-10 print as 11+). "

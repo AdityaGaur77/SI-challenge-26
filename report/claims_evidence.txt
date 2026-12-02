@@ -1671,4 +1671,12 @@ five largest Alameda ZIPs, device sum: 2,160
 near-miss threshold (bay_stats.NEAR_MISS): 5,000 customers
 Open-Meteo weather pull starts: 2014 (config.YEARS, src/pull.py)
 
+==============================================================================
+PDF headline uncertainty and where-half sums (finding 11, 21, 25)
+==============================================================================
+headline model k=10 pooled: 21/50 = 42%; Wilson 95% range 29% to 56%
+headline warning k=10 pooled: 9/50 = 18%; Wilson 95% range 10% to 31%
+518-ZIP check: ZIP rows listed 518, devices in listed ZIP rows 79,305
+Alameda top five 2,160 = 22.9% of the 9,447 county total; top ten 3,843 = 41.8% of the 9,194 in listed ZIPs
+
 (claims_check done — transcribe with the CHECKED marks into report/claims.md)

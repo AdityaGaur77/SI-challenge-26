@@ -15,8 +15,9 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
 - [x] Briefing schema-2 fix (it crashed with `KeyError` on the 11-13 and 11-14 logs); tests now use
   the real logs. Four dead one-off scripts removed (`peek.py`, `peek2.py`, `probe.py`, `diag.py`).
 - [x] Docs brought to the current numbers (README, MODEL_CARD, DATA_CARD, STUDY_GUIDE, checklist).
-- [ ] PDF update in progress (another worker; not finished).
-- Tests: `pytest tests --co -q` collects **111 tests in 16 files** (the older "64 passed" and
+- [x] PDF, video script and docs corrected after the strict audit (`.work/AUDIT.md`); the neighbor hook is
+  removed and replaced with the real Feb 4-5, 2024 storm (28,382 customers out).
+- Tests: `pytest tests --co -q` collects **112 tests in 17 files** (the older "64 passed" and
   "76" lines below are history).
 
 **Only the student can do**
@@ -28,6 +29,9 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
 5. Decide: public repo and hosted demo, or not (`HOSTED_DEMO.md`; the PDF's reference #10).
 6. Have a native Spanish speaker check the Spanish half of the briefing.
 7. Approve the daily log run (a ~7:00 am task that writes only to `data/live_log/`).
+8. Optional: a real, consented personal story could replace the Feb 2024 hook (no name, no address on screen).
+9. Name the video recording, editing, caption and voice tools in the video credits (the PDF says the credits name them).
+10. The PDF cites the repository as "private; available to judges on request". Decide public repo or not (item 5); if public, reword reference 10.
 
 User testing is optional for the Standard Track; it is not in the scoring rubric
 (`.work/RULES_DIGEST.md` section 4). Blocked item 5 below is no longer a requirement.
@@ -358,8 +362,8 @@ User testing is optional for the Standard Track; it is not in the scoring rubric
    day it doesn't run is a lost storm-season proof point.
 3. **Send the outreach emails** (drafts in `outreach/outreach_list.md` are fully updated to
    the honest two-layer wording + correct dates; re-skim before sending) and reviewer requests.
-4. **Confirm the video-hook neighbor is real and agrees** (P3/5.3): the hook is a planned
-   shutoff; item 2.6 decides whether a real PSPS model is possible — the hook may change.
+4. ~~Confirm the video-hook neighbor~~ RESOLVED 2026-12-01: the neighbor hook is removed everywhere
+   (unconfirmed, no consent). The hook is the real Feb 4-5, 2024 storm. A real consented story is optional.
 5. **Usability test** with 3-5 people (4.2) — optional for the Standard Track (not in the rubric).
 6. Decide on public repository / hosted demo (3.7; ref #10 in the PDF says "github/Outage-Ahead"
    — if the repo stays private, that reference gets reworded).

@@ -5,7 +5,7 @@ From a clean clone of this folder on Windows (tested Python 3.14.7):
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest tests -q        :: 111 hermetic tests in 16 files, no network
+.venv\Scripts\python.exe -m pytest tests -q        :: 112 hermetic tests in 17 files, no network
 .venv\Scripts\python.exe src\stress.py             :: adversarial battery, prints ALL CLEAR
 ```
 
@@ -61,7 +61,7 @@ Every one was produced by its named script; none is hand-authored.
 
 ## Guardrails so you can't fool yourself
 
-- 111 hermetic tests + the stress battery must pass before any number moves.
+- 112 hermetic tests + the stress battery must pass before any number moves.
 - The frozen artifacts are never re-run to make a number better; experiments
   get their own artifacts and their own honest labels (see DECISIONS.md).
 - pytest count is stated by running, not by memory: `pytest tests -q`.
