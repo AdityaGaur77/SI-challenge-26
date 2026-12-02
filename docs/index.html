@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outage Ahead</title>
 <meta name="description" content="Plan ahead for power outages if someone at home uses a medical device. 16 Northern California counties.">
+<meta property="og:title" content="Outage Ahead">
+<meta property="og:description" content="Type your ZIP to see your county's outage plan for home medical devices. A student project, Presidential SI Challenge 2026-27.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityagaur77.github.io/SI-challenge-26/">
+<meta name="theme-color" content="#13232d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313232d'/%3E%3Crect x='7' y='16' width='4' height='10' fill='%23f2f4f3'/%3E%3Crect x='14' y='8' width='4' height='18' fill='%23f2f4f3'/%3E%3Crect x='21' y='13' width='4' height='13' fill='none' stroke='%23f2f4f3' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -106,6 +112,7 @@ summary { cursor: pointer; font: 600 15px var(--display); }
 .tag.b { background: #c26a0018; color: #8a4b00; } .tag.b i { border: 3px solid var(--baseline); }
 
 section { padding: 84px 0 12px; }
+section.wrap { padding-top: 72px; padding-bottom: 12px; }
 .kicker { font: 600 17px var(--display); color: var(--muted); margin-bottom: 8px; }
 
 /* counties */
@@ -136,6 +143,12 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* forecast */
 .fc { margin-top: 22px; }
 .lvl { font: 600 15px var(--display); }
+.days { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.days li { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 4px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+.days li b { display: block; font: 700 17px var(--display); }
+.days li.done { border-top-color: var(--ink); }
+.days li.hit { border-top-color: var(--measured); }
+.days li.miss { border-top-color: var(--baseline); }
 
 /* results */
 .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
@@ -290,6 +303,9 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   <h2>The latest saved forecast</h2>
   <div class="prose" id="fcintro"></div>
   <div class="tablewrap fc"><table id="fctable"></table></div>
+  <h3 style="margin-top:40px">Live record</h3>
+  <p class="prose small" id="recsum"></p>
+  <ol class="days" id="days"></ol>
 </section>
 
 <section id="results" class="wrap">
@@ -420,7 +436,8 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
         <thead><tr><th scope="col">ZIP</th><th scope="col">Devices</th><th scope="col">Nearest library and fire station</th></tr></thead>
         <tbody>${top.map(z => `<tr><td class="n">${z.zip}</td><td class="n">${fmt(z.devices)}</td><td>${esc(z.library)}, ${esc(z.library_km)} km<br>${esc(z.fire)}, ${esc(z.fire_km)} km</td></tr>`).join("")}</tbody>
       </table></div>
-      <p style="margin-top:16px"><a class="btn solid" href="checklists/${c.tag}.html" target="_blank" rel="noopener">Print the family checklist</a></p>`;
+      <div class="actions" style="margin-top:16px"><a class="btn solid" href="checklists/${c.tag}.html" target="_blank" rel="noopener">Print the family checklist</a>
+      <a class="btn" href="zips/${c.tag}_zip_priority.csv" download>Download all ${c.zip_count} ZIPs (CSV, for planners)</a></div>`;
   }
 
   // ---- map (the list above works without it)
@@ -451,6 +468,21 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
       <thead><tr><th scope="col">County</th><th scope="col">Outlook</th><th scope="col">Top gust</th><th scope="col">Rain</th><th scope="col">Weather warning</th></tr></thead>
       <tbody>${C.map(c => { const f = L0.counties[c.tag] || {}; return `<tr><td>${esc(c.name)}</td><td class="lvl">${c.measured ? esc(f.level || "No level saved") : "Use official alerts"}</td><td class="n">${f.gust ?? "—"} km/h</td><td class="n">${f.rain ?? "—"} mm</td><td>${f.warning ? "Yes" : "No"}</td></tr>`; }).join("")}</tbody>`;
   } else { fi.innerHTML = "<p>No saved forecast yet.</p>"; }
+
+  // ---- live record: every saved forecast, scored against Cal OES outage reports
+  const recDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const R = S.record || [], scored = R.filter(d => d.scored);
+  const bigSeen = scored.reduce((a, d) => a + d.big.length, 0), hits = scored.reduce((a, d) => a + d.hits, 0);
+  const flags = R.reduce((a, d) => a + d.flagged.length, 0);
+  document.getElementById("recsum").textContent = R.length ? `${R.length} forecasts saved since ${recDate(R[0].date)}, ${scored.length} checked against same-day Cal OES outage reports. ` +
+    `Big outage days seen: ${bigSeen}. Flags raised: ${flags}. Flags that matched a big day: ${hits}. Days with no saved forecast are not shown.` : "No saved forecasts yet.";
+  document.getElementById("days").innerHTML = R.slice().reverse().map(d => {
+    let cls = "", res;
+    if (!d.scored) res = d.past ? "Not checked: no outage reports were saved that day." : "Waiting for the day's outage reports.";
+    else if (d.big.length) { cls = d.hits ? "hit" : "miss"; res = `Big outage in ${d.big.map(esc).join(", ")}. ${d.hits ? `Flagged: ${d.hits}.` : "Not flagged."}`; }
+    else { cls = "done"; res = d.flagged.length ? `No big outage. Flagged ${d.flagged.length}: a false alarm.` : "No big outage, no flag."; }
+    return `<li class="${cls}"><b>${recDate(d.date)}</b>${d.counties} ${d.counties === 1 ? "county" : "counties"}${d.flagged.length ? `, flagged: ${d.flagged.map(esc).join(", ")}` : ", no flags"}.<br>${res}</li>`;
+  }).join("");
 
   // ---- results
   const H = S.headline, P = S.prospective, ci = a => `${Math.round(100 * a[0])}% to ${Math.round(100 * a[1])}%`;
