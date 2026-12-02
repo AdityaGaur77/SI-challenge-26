@@ -9,3 +9,4 @@ src/model.pkl
 report/_qa_p*.png
 report/_crop_*
 .gitmsg
+data/live_log/task.log

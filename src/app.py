@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
-from config import (REPORT, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD, WX_POINTS,
-                    FILES, TEST_YEARS, HOME_ZIPS, COUNTIES16, CENTROIDS16, ti_points)
+from config import (REPORT, PROC, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD,
+                    WX_POINTS, FILES, TEST_YEARS, HOME_ZIPS, COUNTIES16, CENTROIDS16, ti_points)
 from model import FEATS, WXCOLS, add_features, daily_totals, issue_day_row, weather_df
 import net
 
@@ -177,7 +177,10 @@ def forecast7(pts=WX_POINTS):
 
 @st.cache_resource
 def model_pack():
-    with open(HERE / "model.pkl", "rb") as fh:
+    path = HERE / "model.pkl"
+    if not path.exists():
+        return None            # hosted demo without the pickled model: replay tabs still work
+    with open(path, "rb") as fh:
         return pickle.load(fh)
 
 
@@ -185,10 +188,19 @@ pk = model_pack()
 CP = county_packs()["counties"]
 metrics = json.loads((REPORT / "metrics.json").read_text())
 
+# `data/` is gitignored, so the hosted demo (Streamlit Community Cloud) ships the repo without the
+# processed outage CSVs. Detect that once per run and fall back to demo mode instead of crashing.
+DATA_NOTE = ("Note: full data not included in the hosted demo. Every number shown comes from the "
+             "saved results committed to the repo; the live scoring path also needs the processed "
+             "outage history, which is not in the git repo.")
+data_ready = Path(PROC).is_dir() and any(Path(PROC).glob("eaglei_alameda_*.csv"))
+
 demo_mode = st.sidebar.checkbox(
     "Demo mode (no internet)",
-    value=False,
+    value=not data_ready,
     help="Everything comes from saved files already committed to the repo; no network calls at all.")
+if not data_ready:
+    st.sidebar.info(DATA_NOTE)
 st.sidebar.caption("Outage Ahead · advisory planning aid · not an emergency alert")
 
 
@@ -250,6 +262,7 @@ tab_over, tab_replay, tab_live, tab_zip = st.tabs(
     ["Overview", "Replay the hold-out years", "Live 48-hour demo", "Who needs help first"])
 
 with tab_over:
+    st.header("Overview — all 16 counties")
     rows = []
     for t, c in COUNTIES16.items():
         r = CP[t]
@@ -272,10 +285,13 @@ with tab_over:
                        "color": ["#0072B2" if CP[t]["label"] == "measured" else "#E69F00" for t in COUNTIES16],
                        "size": 12000})
     st.map(mp, latitude="lat", longitude="lon", color="color", size="size", height=360)
-    st.caption("Blue dot = measured · orange dot = baseline level (use official alerts). "
-               "The table below carries the same label in words.")
+    st.caption("Text legend for the map above — blue dot: measured (at least 8 held-out big days and the "
+               "top-30 list beat persistence); orange dot: baseline level — use official alerts. "
+               "The table below carries the same label in words for every county.")
     st.dataframe(tbl, width="stretch", hide_index=True)
-    st.markdown(f"### {county_label} County")
+    st.caption("Table: every county's held-out big days, top-10 and top-30 catch with their 95% ranges, "
+               "the persistence and warning-feed comparisons, and the label in words.")
+    st.subheader(f"{county_label} County")
     if R["label"] == "measured":
         st.success(f"**Label: measured.** {R['events']} big days in 2024-25. Flagging the 10 top-ranked days a year "
                    f"caught {R['model10']['caught']} of them ({R['model10']['catch']:.0%}); the top 30, "
@@ -298,6 +314,7 @@ with tab_over:
     st.caption(FROZEN_NOTE)
 
 with tab_replay:
+    st.header("Replay the hold-out years")
     with st.expander("ℹ️ How to read this", expanded=True):
         st.markdown(
             "- This is a score for **tomorrow** — not today, not five days.\n"
@@ -360,10 +377,15 @@ with tab_replay:
         df_pack = pd.DataFrame({"actual": pack["actual"], "predicted": pack["predicted"]},
                                index=pd.DatetimeIndex(pack["dates"]))
         st.line_chart(df_pack, height=300)
+        st.caption("Figure: one line per day of the hold-out window — the model's predicted next-day peak "
+                   "customers out against the actual next-day peak. Storm days are the spikes on the "
+                   "actual line.")
         top = df_pack.nlargest(10, "predicted")[["predicted", "actual"]]
         top.columns = ["predicted next-day peak", "actual next-day peak"]
-        top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "–")
+        top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "– not a storm day")
         st.dataframe(top, width="stretch")
+        st.caption("Table: the ten top-ranked days; the verdict column says in words whether the actual "
+                   "next day was a storm (10,000+ customers out) or not.")
         st.caption("These are the ten top-ranked days. A calibration test (report/reliability.png) showed the "
                    "model's score is NOT a calibrated chance of an outage — days scored 90+ were actual "
                    "storms 2 of 8 hold-out times — so this app quotes ranks and measured catch rates, "
@@ -389,9 +411,10 @@ with tab_replay:
                                 "climatology": [lt[str(k)]["pooled"]["climatology30"] for k in (1, 2, 3, 5)],
                                 "persistence": [lt[str(k)]["pooled"]["persist30"] for k in (1, 2, 3, 5)]}).set_index("nights ahead")
             st.line_chart(ltz, height=220)
-            st.caption("With the perfect-weather test. With the real as-issued forecast the numbers are "
-                       "27% at 1-3 nights and 18% at 5 nights (= climatology — no edge that far out). "
-                       "11 storm days pooled; one event = 9 points.")
+            st.caption("Figure: catch rate of the top-30 watchlist by nights ahead (1, 2, 3, 5) for the "
+                       "model, month-of-year climatology and persistence, on the perfect-weather test. With the "
+                       "real as-issued forecast the numbers are 27% at 1-3 nights and 18% at 5 nights "
+                       "(= climatology — no edge that far out). 11 storm days pooled; one event = 9 points.")
         with st.expander("🏷 Why these days were flagged", expanded=False):
             rows = explanations()
             expl = pd.DataFrame(
@@ -399,12 +422,13 @@ with tab_replay:
                    "why, in plain words": " · ".join(t["words"] for t in r["top_reasons"])}
                  for r in rows])
             st.dataframe(expl, width="stretch", hide_index=True)
-            st.caption("Top-3 drivers by z-score vs the fold's training-era distribution, with fixed "
-                       "plain-word templates (no language model). The two storm days with no usable "
-                       "weather signal are shown too, with no fake story.")
+            st.caption("Table: each flagged landing day, its actual outages, and the top-3 drivers by z-score "
+                       "vs the fold's training-era distribution, with fixed plain-word templates (no language "
+                       "model). The two storm days with no usable weather signal are shown too, with no fake story.")
 
 
 with tab_live:
+    st.header("Live 48-hour demo")
     if demo_mode:
         st.info("**Demo mode is on** — everything shown comes from saved files committed to the "
                 "repo, with no network calls. The replay tab is fully populated; the live pulls "
@@ -416,6 +440,8 @@ with tab_live:
         st.warning("The public outage archive ends 2025-12-31, so live mode runs **weather-only**: the "
                    "model takes the missing outage history as a NaN and leans on weather and season, and "
                    "it says so instead of pretending. The replay tab is where the fully honest evaluation lives.")
+    if not data_ready:
+        st.info(DATA_NOTE)
     LP = live_pack(tag)
     lpts = WX_POINTS if tag == "alameda" else ti_points(tag)   # the weather points the county's packs trained on
     if LP is None:
@@ -425,7 +451,7 @@ with tab_live:
     elif R["label"] != "measured" and tag != "alameda":
         st.warning(f"**{label_text(R)}.** The live number below is context only.")
     try:
-        tm = forecast(lpts) if (not demo_mode and LP is not None) else None
+        tm = forecast(lpts) if (not demo_mode and LP is not None and data_ready) else None
     except Exception as msg:
         tm = None
         st.error(f"Live weather feed unavailable ({type(msg).__name__}) — the replay tab still works offline.")
@@ -457,6 +483,9 @@ with tab_live:
             f"**{tm.index[i].date()}** — gusts **{tm['gust'].iloc[i]:.0f} km/h**, "
             f"precip **{tm['precip'].iloc[i]:.1f} mm**, max {tm['tmax'].iloc[i]:.0f} °C · "
             f"min {tm['tmin'].iloc[i]:.0f} °C")
+        st.caption("Risk level is written in words as well as colour: Low, Moderate or High. The word "
+                   "carries the meaning; the coloured circle only repeats it. Baseline-level counties "
+                   "show the same words with no circle.")
         wxg = wx.groupby(level=0).max()
         dry = (wxg["precip"].fillna(0) < 1.0).astype(int)
         streak = int(dry.groupby((1 - dry).cumsum()).cumsum().iloc[-1])
@@ -475,6 +504,8 @@ with tab_live:
                        "prediction (the model stays next-day): week's max gusts "
                        f"{f7['gust'].max():.0f} km/h · total rain {f7['precip'].sum():.1f} mm")
             st.bar_chart(f7["gust"], height=140)
+            st.caption("Figure: daily maximum wind gust (km/h) for the next 7 days from the plain "
+                       "Open-Meteo outlook — context for planning only; the model itself stays next-day.")
         except Exception:
             pass                        # watch strip is optional chrome; live numbers stay
         st.caption("A calm forecast is not an all-clear, and this tool is never the only warning for anyone who "
@@ -484,6 +515,7 @@ with tab_live:
                    + (" · acgov.org/ready" if tag == "alameda" else " · your county's emergency-services site"))
 
 with tab_zip:
+    st.header("Who needs help first")
     z = zips_for(tag)
     alameda = tag == "alameda"
     if alameda:
@@ -521,6 +553,10 @@ with tab_zip:
             + "- **PG&E PSPS page:** pge.com — shutoff timing + community-center notices\n\n"
             "This panel is deliberately a pointer, not a fabricated map: nothing here invents sites, hours, or "
             "capacities. What we *can* measure, honestly, is distance to the nearest always-named civic buildings.")
+    ck = REPORT / "checklists" / f"{tag}.html"
+    if ck.exists():
+        st.download_button(f"Download the printable family checklist for {county_label} County (HTML, one page)",
+                           ck.read_bytes(), file_name=f"outage_checklist_{tag}.html", mime="text/html")
     with st.expander("🧰 Nearest library & fire station — top device ZIPs (not a gap map)", expanded=False):
         st.markdown("**Libraries** are day-time charge spots; **fire stations** run 24/7 but are **not** "
                     "official cooling sites. Distances are haversine from each ZIP's internal point to "
@@ -542,8 +578,11 @@ with tab_zip:
                     "ZCTA centroids (Census 2023 Gazetteer), so a ZIP without a centroid is absent. ")
                    + "A real gap map needs a published cooling-center dataset, which does not exist today.")
     st.bar_chart(z.head(15).set_index(z["Zip_Code"].astype(str).head(15))["Power_Dependent_Devices_DME"])
+    st.caption("Figure: the 15 ZIPs with the most electricity-dependent devices in ranked order — bar height "
+               "is the HHS emPOWER count for that ZIP; the table below gives the same numbers in words.")
     st.dataframe(z[["Zip_Code", "Power_Dependent_Devices_DME", "share_pct", "cum_pct"]
                    + (["action", "home_zip"] if alameda else [])].fillna(""),
                  width="stretch", hide_index=True, height=320)
-    st.caption("Colors and shapes: this dashboard uses the Okabe-Ito colorblind-safe palette and every "
+    st.caption("Table: every listed ZIP with its device count, share and cumulative share of the county "
+               "total. Colors and shapes: this dashboard uses the Okabe-Ito colorblind-safe palette and every "
                "chart/badge carries a text label — nothing in meaning depends on color alone.")
