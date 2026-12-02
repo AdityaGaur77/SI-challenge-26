@@ -5,6 +5,12 @@ Written for Aditya, not for the judges. Everything here is true at the time it w
 spot is marked `[PART C]`. If a number here ever disagrees with the current DECISIONS.md,
 DECISIONS wins, and study guide needs a sweep.
 
+**Update 2026-12-01.** The project is now framed as a triage layer / briefing budget (Part C,
+2026-11-19). Current headline: four counties, ten-day budget, **42% vs 18%** for the warning feed
+(`report/fairtest.json`); coverage is 16 counties, **5 measured / 11 baseline level**
+(`report/county_packs.md`). The 36% / 55% figures below are the earlier Alameda-first record. Q61-Q70
+in §3 cover the 16-county expansion.
+
 ---
 
 ## §0 The whole project in one breath (the one sentence to memorize)
@@ -370,6 +376,68 @@ listed in outreach files with sent-status.
 **Q60. If this loses, what did you learn?**
 That a rigorous, honest test of an unglamorous question (can the model beat a warning?) is
 worth more than a flashy win — and the answer here is: not outright, but useful.
+
+### 16-county expansion (added 2026-12-01; each answer names the file to check)
+
+**Q61. Was the rule for the 16 counties fixed before you saw any result?**
+Yes. The rule is written in `DECISIONS.md` (entry 2026-12-01, "PRE-REGISTERED"): same frozen design,
+no re-tuning, which counties, what each card shows, and the label rule. It was committed (`56e6a4c`)
+before the per-county numbers commit (`fbfacfc`). Check: `git log --oneline`. Do not claim more than
+that: it is a written-in-advance rule, not an outside audit.
+
+**Q62. Which 16 counties, and why those?**
+The 16 that passed the B2 rule of 2026-11-12: at least 5 big days (>= 10,000 customers out) in
+2024 + 2025 and usable EAGLE-I data in every year 2021-2025. List: `DECISIONS.md` (2026-12-01).
+Counts: `report/b2_county_audit.json`. No county was added or dropped because of its score.
+
+**Q63. Why are 11 of the 16 counties labeled "baseline level"?**
+The label rule, fixed in advance: a county is "baseline level — rely on the official warning feed"
+if its held-out k=30 catch is not above persistence, or it has fewer than 8 held-out events.
+Result: 5 measured (Sacramento, San Mateo, Santa Clara, Santa Cruz, Sonoma) and 11 baseline level.
+Many of the 11 simply have few events (for example Placer 4, Nevada 5). Check:
+`report/county_packs.md`, label column.
+
+**Q64. Alameda is baseline level. Why is it still in your headline?**
+Two different tests. The headline pools four counties (50 held-out big days) at a ten-day budget
+(42% vs 18% for the warning feed; `report/fairtest.json`). The county pack tests each county alone
+with one uniform setup. Alameda alone has 11 events, catches 3 (27.3%, CI 0.0-54.5), and persistence
+also gets 27.3%, so the rule labels it baseline level. The setups differ (weather tripod, pooled vs
+single county), so the numbers are not expected to match (`report/county_packs.md`, cross-check).
+The PDF already says Alameda is the weakest county. Do not say the headline is "Alameda's number".
+
+**Q65. What does "persistence" mean?**
+A baseline that flags the days that follow a bad day ("yesterday was bad"). It uses only yesterday's
+outage count and no weather. If the model cannot beat it, the weather features add nothing at that
+budget. Check: `README.md` honesty-rule table; `report/county_packs.md` persist columns.
+
+**Q66. Why are the other 31 PG&E counties left out?**
+By the B2 rule they had too few past outage days to measure (0-4 in 2024-25). They are named in the
+app, not hidden. The rule did not bend for any score. Check: `DECISIONS.md` (2026-11-12 and
+2026-12-01 entries); `report/b2_county_audit.json`.
+
+**Q67. What does the confidence interval (CI) on a county's catch rate mean?**
+It is a 95% bootstrap interval: resample that county's big days many times and see how much the
+catch rate moves. With 4-18 events it is wide (Alameda 0.0-54.5%; Santa Clara 44.4-88.9%). It says
+how unsure the number is. It does not say the model is 95% likely to be right. Check:
+`report/county_packs.md` (CI columns and the note on method).
+
+**Q68. Does "measured" mean the model works in those 5 counties?**
+No. It means only that its k=30 catch was above persistence and it had at least 8 held-out events.
+The CIs are still wide: for Sacramento the lower bound is 15.4% against persistence 19.2%, and for
+Sonoma 20.0% against 40.0%. Say "above persistence in these held-out years", not "proven".
+Check: `report/county_packs.md`. Also Sacramento's data mixes SMUD and PG&E customers (caveat column).
+
+**Q69. Why does the warning baseline say n/a for 7 counties?**
+Only the Bay Area (MTR) warning files from the Iowa Environmental Mesonet are cached. The other
+offices were unreachable from this network, and the numbers are never faked. So the warning
+baseline exists for 9 of 16 counties. Check: `DATA_CARD.md` (IEM row), `report/b7.md`
+(warning-availability note), `report/county_packs.md` (n/a cells).
+
+**Q70. Did the 16-county work change your headline or the B7 verdict?**
+No. The pooled model is still "tested and not adopted" (+8.66 and +9.45 points over logistic, below
+the pre-registered +10 bar; `report/b7.md`). The 16-county step is coverage with the frozen design,
+not a new claim. Check: `DECISIONS.md` (2026-12-01, "Model").
+
 
 ---
 

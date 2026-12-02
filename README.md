@@ -1,8 +1,66 @@
-# Outage Ahead ⚡ — Alameda County outage prediction & priority planning
+# Outage Ahead ⚡ — a briefing budget for power-outage planning (16 California counties)
 
-Predicting which day Alameda County loses power, and pairing that forecast with the county's
-measured list of ZIP codes that need generators, charging stations, and outreach first —
-before the storm hits.
+Outage Ahead is a **triage layer**, not a forecaster. It takes the warning a county already
+gets and turns it into a ranked, budgeted watchlist: *which days* to brief on (a fixed number of
+flagged days) and *where* to check first (a measured list of ZIP codes with the most
+electricity-dependent Medicare residents). Advisory only.
+
+## Where the project stands (2026-12-01)
+
+**Headline (decided in Part C, 2026-11-19; `DECISIONS.md`).** On four Bay-Area counties
+(Alameda, Contra Costa, Santa Clara, Sonoma), 50 held-out big days (2024 + 2025), with real
+as-issued forecasts and a ten-day budget per county-year, the model catches **42% (21 of 50)**
+against **18% (9 of 50)** for the official warning feed. The model flags 80 days, the warning
+feed 73 (`report/fairtest.json`, `report/fairtest.md`). The 2025 half of this sample was seen
+in earlier work and is labeled "already known". The model does **not** beat a logistic
+regression on the same features (2024, k=30: 55% vs 58%, p=1.0).
+
+**Transfer test on 12 new counties (B7, `report/b7.md`).** 127 big days, 2024 + 2025, as-issued
+forecasts, 30-day budget: pooled model (leave-one-county-out) 45.7%, per-county model 46.5%,
+persistence 38.6%, logistic 37.0%, gust rule 32.3%, climatology 7.1%. The pre-registered bar
+for adopting the pooled model was +10 points over logistic with a paired CI that excludes 0.
+It got +8.66 (pooled) and +9.45 (per-county). **Result: tested and not adopted.** The frozen
+four-county pack ships unchanged. The warning baseline exists for only 5 of those 12 counties
+(10.2%), so it is not compared like for like and the old "4.5x warnings" figure is not used.
+
+**16-county coverage (pre-registered 2026-12-01; `DECISIONS.md`, `report/county_packs.md`).**
+The rule was written before any per-county number was computed. The 16 counties that passed
+the B2 rule are: Alameda, Contra Costa, Kern, Marin, Monterey, Nevada, Placer, Plumas,
+Sacramento, San Francisco, San Joaquin, San Mateo, Santa Clara, Santa Cruz, Solano, Sonoma.
+Each county gets the same frozen design, trained on its own earlier years. The label rule was
+also fixed in advance: a county whose held-out k=30 catch is not above persistence, or that has
+fewer than 8 held-out events, is labeled **"baseline level — rely on the official warning
+feed"**. Result: **5 measured** (Sacramento, San Mateo, Santa Clara, Santa Cruz, Sonoma) and
+**11 baseline level**. Nothing is hidden: every county has a card with its events, k=10 and
+k=30 catch, a 95% bootstrap CI, and persistence and warning baselines beside it.
+The 31 other PG&E counties are named in the app as "too few past outage days to measure
+(0-4 in 2024-25)".
+
+**Why Alameda is "baseline level" here but part of the headline.** Alameda has 11 held-out
+events. Under the uniform county-pack test it catches 3 of 11 (27.3%, CI 0.0-54.5) at both k=10
+and k=30, the same as persistence (27.3%), so the rule labels it baseline level. The headline is
+different: it pools four counties (50 events) at k=10 and uses the earlier fair-test setup
+(hand-built three-station weather tripod). The two setups are not expected to match
+(`report/county_packs.md`, cross-check table). Alameda is the weakest county in the headline too.
+
+**Where to check first, for all 16 counties.** `src/pull_where.py` writes, per county, an
+emPOWER ZIP priority table and a table of the nearest named library and fire station for the
+top-5 device ZIPs (`report/where/`, summary in `report/where/summary.json`; emPOWER data date
+2026-11-09). These are measured device counts and distances. They are **not** a predicted
+risk and **not** an official cooling-center list.
+
+**What the app does now (`src/app.py`, four tabs):** *Overview* (a county picker, a map and a
+table with every county's label in words), *Replay the hold-out years* (any county with a pack,
+2024 or 2025, no retraining on load), *Live 48-hour demo* (real forecast, weather-only, says
+so), *Who needs help first* (the ZIP list and the nearest-site table). Demo mode needs no
+internet. `src/briefing.py --county` renders a printable EN/ES briefing; `src/daily_log.py`
+logs tomorrow's prediction for 16 counties.
+
+**Honest limits.** Hold-out counts are small (many counties have 4-18 events), so the CIs are
+wide. Training weather is observed, live weather is a forecast. A 5-night lead time is no better
+than climatology. No probability is quoted (calibration failed). EAGLE-I ends 2025-12-31, so
+live mode is weather-only. The old Alameda-only headline below ("36% of 11 storm days") is kept
+as history: it used perfect next-day weather and is an upper bound.
 
 - **Data:** [EAGLE-I](https://eagle-i.doe.gov) county outage archive (2018–2025 daily frame) ·
   [HHS emPOWER](https://empowerprogram.hhs.gov/empowermap) ZIP-level electricity-dependent
@@ -10,7 +68,7 @@ before the storm hits.
   Fremont, via Open-Meteo)
 - **Who it's for:** county emergency managers / public-health planners (advisory only — it is
   **not** a life-safety tool and contains no personal data)
-- **Contest:** Presidential SI Challenge 2026-27, Standard Track, solo
+- **Contest:** Presidential SI Challenge 2026-27, Standard Track, one student (a teacher from the same school is the Team Leader)
 - See `IDEAS.md` for the full research, rubric mapping, and the honest "what exists" list.
 
 ## Quickstart
@@ -18,9 +76,9 @@ before the storm hits.
 ```bat
 .venv\Scripts\python.exe src\pull.py all      :: EAGLE-I + emPOWER + 3-station weather, idempotent
 .venv\Scripts\python.exe src\model.py         :: era-anchored hold-out folds (2024, 2025) -> metrics + charts + model.pkl
-.venv\Scripts\python.exe -m pytest tests -q   :: 76 hermetic tests across 13 files (~2 min)
+.venv\Scripts\python.exe -m pytest tests -q   :: 111 hermetic tests across 16 files
 .venv\Scripts\python.exe src\stress.py        :: adversarial battery: dead feeds, empty years, extremes
-.venv\Scripts\python.exe -m streamlit run src\app.py   :: replay (4 counties × 2 hold-out years) / live demo / ZIP priorities / demo mode (no internet)
+.venv\Scripts\python.exe -m streamlit run src\app.py   :: overview (16 counties) / replay / live demo / ZIP priorities / demo mode (no internet)
 ```
 
 Everything caches into `data\`; delete `data\processed\` to force a re-pull.
@@ -32,7 +90,10 @@ Everything caches into `data\`; delete `data\processed\` to force a re-pull.
 | `src/config.py` | one place for paths, FIPS, URLs, WX_POINTS, the 10,000-customer storm threshold |
 | `src/pull.py`   | stdlib-only downloader + filter (safe to run before numpy exists) |
 | `src/model.py`  | features → 3-head ensemble (impact reg + 2 storm classifiers) → folds → metrics |
-| `src/app.py`    | Streamlit dashboard: replay (4 counties × 2 hold-out years, frozen-fold packs, no retraining on load), live demo, ZIP priorities, demo mode (no internet) |
+| `src/app.py`    | Streamlit dashboard: overview (16 counties), replay (frozen-fold packs, no retraining on load), live demo, ZIP priorities, demo mode (no internet) |
+| `src/county_packs.py` | per-county packs for the 16 B2 counties on as-issued forecasts; writes `report/county_packs.{json,md}` and `src/packs/` |
+| `src/packs/` | per-county replay and live packs (`<county>_2024.pkl`, `_2025.pkl`, `_live.pkl`) |
+| `src/pull_where.py` | emPOWER ZIP priority + nearest library / fire station tables for 16 counties → `report/where/` |
 | `src/replay_{county}_{year}.pkl` | Replay packs: per-county frozen-fold scoring frames (8 files, ~18 KB each) |
 | `src/events.py` | per-event rank diagnostic (the "what did we miss and why" table) |
 | `src/rankopts.py` | ranker bake-off artifact (impact-ranking vs probability blends) |
@@ -41,14 +102,14 @@ Everything caches into `data\`; delete `data\processed\` to force a re-pull.
 | `src/shots.py` | headless app screenshots for the PDF (playwright, works with no visible browser) |
 | `src/build_pdf.py` | assembles `report/Outage_Ahead_submission.pdf` (needs `pip install reportlab`) |
 | `src/qa_pdf.py` | renders the built PDF to PNGs + prints the page count (needs `pip install pypdf pypdfium2`) |
-| `src/daily_log.py` | daily live log: tomorrow's prediction for four counties, timestamped before the day |
+| `src/daily_log.py` | daily live log: tomorrow's prediction for 16 counties, timestamped before the day |
 | `src/net.py` | shared HTTP fetch with retry/backoff (used by app and daily log) |
-| `tests/` | 76 hermetic tests in 13 files (`test_core.py` is the frozen-pipeline core) |
+| `tests/` | 111 hermetic tests in 16 files (`test_core.py` is the frozen-pipeline core) |
 | `DATA_CARD.md` | sources, licenses, masking promises, known gaps (nothing hand-typed) |
 | `REPRODUCE.md` | "reproduce in 10 minutes" — the exact commands |
 | `HOSTED_DEMO.md` | the hosted-demo plan (prepare only; user decides) |
 | `LICENSE` | MIT for code; third-party data keeps its own terms (see DATA_CARD.md) |
-| `report/`       | metrics.json, pred_vs_actual.png, zip_priority.csv, stress.json |
+| `report/`       | metrics.json, fairtest.*, b7.*, county_packs.*, where/ (16 counties), pred_vs_actual.png, zip_priority.csv, stress.json |
 | `data/raw`      | untouched EAGLE-I year files (~1.3 GB each) |
 | `outreach/`     | `outreach_list.md`: 28 verified contacts, one custom email each + send plan; `interview-kit.md`: one-page brief, feedback form, usability protocol, reviewer request, no-reply wording; `replies.md`: reply log |
 
@@ -73,7 +134,9 @@ The same limit applies to the charging-site gap map (3.3): no machine-readable p
 charging sites exists for Alameda County, so the app ships a pointer to the official live lists
 and does not fabricate one.
 
-## The honesty rule
+## History: the original Alameda headline (perfect weather, upper bound)
+
+Kept for the record. The current headline is at the top of this file.
 
 Most county-days have small background outages, so "accuracy" is meaningless padding.
 Headline = **storm-day catch**: of the ≥10,000-customer-out days in a held-out year, what share

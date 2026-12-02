@@ -1,4 +1,33 @@
-# Model card — "Outage Ahead" next-day county outage watch
+# Model card — "Outage Ahead" briefing budget for county outage planning
+
+## Current framing (Part C, 2026-11-19; coverage expanded 2026-12-01)
+Outage Ahead is a **triage layer / briefing budget**, not a forecaster. It ranks days (which
+days to brief on) and ZIP codes (where to check first), at a fixed number of flags.
+- **Headline, four counties (Alameda, Contra Costa, Santa Clara, Sonoma):** 50 held-out big days
+  (2024 + 2025, as-issued forecasts), ten-day budget per county-year: **42% (21 of 50) vs 18%
+  (9 of 50)** for the official warning feed; 80 flags vs 73 (`report/fairtest.json`). The 2025
+  part is labeled "already known". The model does not beat logistic regression (2024, k=30:
+  55% vs 58%).
+- **B7, 12 new counties:** 127 big days, k=30: pooled model 45.7%, per-county 46.5%, persistence
+  38.6%, logistic 37.0%, warning 10.2% (that warning number covers 5 of 12 counties only, so it
+  is not like for like). The pooled model missed the pre-registered +10-point bar over logistic
+  (+8.66 pooled, +9.45 per-county): **tested and not adopted**; the frozen four-county pack ships
+  (`report/b7.md`).
+- **16-county coverage (pre-registered 2026-12-01):** the frozen design is fitted per county
+  with no re-tuning (`report/county_packs.md`, `src/packs/`). Label rule fixed in advance:
+  "baseline level — rely on the official warning feed" if held-out k=30 catch is not above
+  persistence or held-out events < 8. Result: **5 measured** (Sacramento, San Mateo, Santa Clara,
+  Santa Cruz, Sonoma), **11 baseline level**. Alameda (11 events, 27.3% at k=10 and k=30, equal
+  to persistence) is baseline level under this uniform test. The headline differs: it pools four
+  counties and uses the earlier fair-test weather setup. The 31 other PG&E counties have too few
+  past outage days (0-4 in 2024-25) and are named, not hidden.
+- **Where half:** emPOWER ZIP device counts and nearest library / fire station for the top-5 ZIPs,
+  for all 16 counties (`report/where/`, data date 2026-11-09). Measured, not predicted.
+- Everything below the line is the earlier Alameda-first record, kept for history.
+
+---
+
+# Earlier record: "Outage Ahead" next-day county outage watch
 
 ## What it is
 A next-day advisory forecast for **how many customers will be out at peak tomorrow** and
@@ -18,7 +47,8 @@ ranking that does not change with the forecast — it answers **where**.
 |---|---|---|
 | DOE/ORNL EAGLE-I | daily outage peaks (county sums) | coverage ~2023 reporting change handled by era-anchored training |
 | HHS emPOWER | ZIP counts of electricity-dependent Medicare beneficiaries | 1–10 masked as ≥11; ZIP 94588 absent (documented) |
-| NOAA via Open-Meteo | daily weather, 3-station county max (km/h) | tripods per county |
+| NOAA via Open-Meteo | daily weather, 3-station county max (km/h); previous-runs forecasts for test rows | tripods per county; 16 counties |
+| Census 2023 ZCTA Gazetteer, OpenStreetMap | ZIP centroids; named libraries / fire stations | distance table only; not an official list |
 
 ## Method (frozen 2026-11)
 Three heads on HistGradientBoosting: impact regressor (watchlist rank), full-features storm
@@ -28,7 +58,7 @@ plus tomorrow's weather — in the hold-out tests, the observed record of what a
 (a perfect-weather assumption); live mode uses a real forecast. True daily calendar; holes stay
 NaN; rolling windows use min_periods=1. Storm day = ≥10,000 customers out (~1% of county).
 
-## Headline (rolling hold-out, 2024+2025, 728 days) — perfect weather, UPPER BOUND
+## Alameda-first headline (history; rolling hold-out, 2024+2025, 728 days) — perfect weather, UPPER BOUND
 Top-10 catch **27%** / top-30 **36%** vs month-climatology 0/9% and persistence 18/27%;
 detection-layer 18/18%; MAE 1,644 customers (median day ≈ 795). Per-county generalization on
 3 more CA counties: catch30 50–70%, always above climatology (see `report/multi_county.json`).
@@ -72,5 +102,5 @@ persistence 7; dur8 30 — model 3/3; dur12 14 — model 2 vs 0. At N=10,000 not
 
 ## Verify
 `run_all.bat` (pull → model → tests → stress → serve) or stepwise commands in README.
-64 behavioural tests in `tests/` (model, baselines, leadtime, realforecast, calibration,
-duration, empower-audit, briefing, run-county, fairtest, daily-log); adversarial battery in `src/stress.py`.
+111 tests in 16 files in `tests/` (model, baselines, leadtime, realforecast, calibration,
+duration, empower-audit, briefing, run-county, fairtest, daily-log, county packs, app counties, where tables, live row, net); adversarial battery in `src/stress.py`.

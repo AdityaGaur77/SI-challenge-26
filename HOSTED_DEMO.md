@@ -8,14 +8,14 @@ user's). Nothing below is live; this is a plan on paper.
 - **Where:** a public Streamlit Cloud app; the app is dependency-light and the
   frozen pipeline (metrics.json, replay packs, briefing template) ships in the
   repo, so the demo needs zero retraining on load.
-- **What visitors see:** the replay tab (Alameda default; 4 counties × 2
+- **What visitors see:** the overview tab (16 counties, each with its label), the replay tab (counties with a pack × 2
   hold-out years), the ZIP priorities tab, and the demo-mode toggle ticked by
   default so no network calls happen from the demo instance (the live weather
   pull would also fail gracefully with a banner).
 - **What must be true first:**
   1. Repo decision: public (recommended for a contest submission that says
      "github/Outage-Ahead") or private with the README's repo reference reworded.
-  2. The replay packs and model.pkl are already committed (they are — `src/`),
+  2. The replay packs, `src/packs/` and model.pkl are already committed (they are — `src/`),
      so the demo has no data-download step.
   3. The hosted instance must call Open-Meteo at most a few times (weather-only
      live tab). Free tier terms allow this; keep demo mode ticked by default.
@@ -36,7 +36,7 @@ user's). Nothing below is live; this is a plan on paper.
 
 ## What the demo proves
 
-- The county picker works end-to-end (4 counties × 2 hold-out years, zero
+- The county picker works end-to-end (16 counties, replay for each county with a pack, zero
   retraining on load), the honesty panels name every limit on one screen, and
   demo mode makes it playable with no internet at all.
 

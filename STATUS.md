@@ -5,6 +5,35 @@ Part C Dec 1 · FEATURE FREEZE Dec 5 · PDF final Dec 12 · video Dec 16 · subm
 Official hard gates, re-verified against the Guidebook (Oct 2026): **registration Dec 18,
 5:00 pm ET**; **submission Dec 23, 5:00 pm ET**.
 
+## Now (2026-12-01)
+
+**Done today**
+- [x] Overnight branch merged. 16-county expansion pre-registered (DECISIONS 2026-12-01) and built:
+  per-county packs (5 measured, 11 baseline level; `report/county_packs.md`), where-to-check-first
+  tables for all 16 (`report/where/`), app overview / picker / replay / live / where for all 16,
+  `briefing --county`, daily log for 16.
+- [x] Briefing schema-2 fix (it crashed with `KeyError` on the 11-13 and 11-14 logs); tests now use
+  the real logs. Four dead one-off scripts removed (`peek.py`, `peek2.py`, `probe.py`, `diag.py`).
+- [x] Docs brought to the current numbers (README, MODEL_CARD, DATA_CARD, STUDY_GUIDE, checklist).
+- [ ] PDF update in progress (another worker; not finished).
+- Tests: `pytest tests --co -q` collects **111 tests in 16 files** (the older "64 passed" and
+  "76" lines below are history).
+
+**Only the student can do**
+1. **Register by Dec 18, 2026, 5:00 pm ET.** The Team Leader (a teacher from the same school)
+   does the registration and the submission (`.work/RULES_DIGEST.md` section 2).
+2. Parent/guardian signs the youth consent form; the Team Leader signs the adult form.
+3. Write the Team Leader's name and the role sentences into the PDF (the build fails until filled).
+4. Record the 4-minute video and add its no-password link to the title page.
+5. Decide: public repo and hosted demo, or not (`HOSTED_DEMO.md`; the PDF's reference #10).
+6. Have a native Spanish speaker check the Spanish half of the briefing.
+7. Approve the daily log run (a ~7:00 am task that writes only to `data/live_log/`).
+
+User testing is optional for the Standard Track; it is not in the scoring rubric
+(`.work/RULES_DIGEST.md` section 4). Blocked item 5 below is no longer a requirement.
+
+---
+
 ## Done (Nov 19 — Part C decided, PDF rebuilt around it)
 
 - [x] **Guidebook read end to end** (27 pages, `guidebook.pdf`). New hard facts now in
@@ -21,7 +50,7 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
 - [x] **New sections:** per-county table (including the fact that Alameda is the weakest), a
   "where every number comes from" trace table, the honest null result, and the 13 November log
   anecdote (gust rule fired, model did not, truth agreed).
-- [x] Tests green: `pytest` 64 passed.
+- [x] Tests green at the time: `pytest` 64 passed (now 111 collected, 2026-12-01).
 
 ## Done (Nov 13 — SI Challenge submission prep verified)
 
@@ -117,20 +146,20 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
    **User must still approve the ~7:00am log run + hourly truth snapshots.**
 2. **B2 / B4 / B6 / B7 — ALL DONE and recorded:**
    - B2: 16 of 47 counties qualify (178/224 event days; 12 NEW are clean);
-     LOCO 2025: 25%/36% clean; pooled both years 36%/47%; `report/one_model_16.json`.
+     LOCO 2025: 25%/36% clean; LOCO (pooled model) both years, k=10/k=30, 36%/47%; `report/one_model_16.json`.
    - B4: no variant ships (V1 ties logistic, V3 ties model, V2 unavailable; McNemar p = 1.0).
    - B6: battery source VERIFIED (Inogen/Zen-O/P2/NEXT); keep 4/8/12-hour labels.
    - **B7: RUN.** `report/b7.json` (+ `report/b7.md`, `fig_b7.png`). Real as-issued forecasts,
-     both clean years, 127 events. Loco 46% / per-county 46% / logistic 37% / gust 32% /
+     both clean years, 127 events. Loco 45.7% (pooled model) / per-county 46.5% / logistic 37% / gust 32% /
      persistence 39% / warning 10% / climatology 7%. Loco−logistic +8.66pp (CI excl. 0, p=0.052,
      BELOW pre-registered 10pp bar); per-county−logistic +9.45pp (same story).
      Per the pre-registered rule, **the frozen four-county pack ships unchanged; the pooled
      model is reported "tested and not adopted".** No re-tuning, no new cuts.
-3. **Part C (waiting on user):** story choice — Story 1 is FALSE everywhere, Story 2 survives
+3. ~~**Part C (waiting on user):** story choice — Story 1 is FALSE everywhere, Story 2 survives
    on the B5 warning-conditional evidence; Story 3 (honest non-win) is now a live rival.
-   Table ready in `report/b7.md` + `report/part_c_agenda.md`.
-4. **Part D + Part E (blocked by C):** app + PDF rebuild + claim audit + judge reviews +
-   video script + STUDY_GUIDE final pass — frozen until the story is picked.
+   Table ready in `report/b7.md` + `report/part_c_agenda.md`.~~ **SUPERSEDED: Part C was decided on 2026-11-19** (triage layer / briefing budget; see DECISIONS).
+4. ~~**Part D + Part E (blocked by C):** app + PDF rebuild + claim audit + judge reviews +
+   video script + STUDY_GUIDE final pass — frozen until the story is picked.~~ **SUPERSEDED:** Part C is decided; the PDF was rebuilt on 11-19 and is being updated again now.
 
 ## Done (Nov 11 — Phase 2 started)
 
@@ -331,7 +360,7 @@ Official hard gates, re-verified against the Guidebook (Oct 2026): **registratio
    the honest two-layer wording + correct dates; re-skim before sending) and reviewer requests.
 4. **Confirm the video-hook neighbor is real and agrees** (P3/5.3): the hook is a planned
    shutoff; item 2.6 decides whether a real PSPS model is possible — the hook may change.
-5. **Usability test** with 3-5 people (4.2) — plan needed by Dec 7.
+5. **Usability test** with 3-5 people (4.2) — optional for the Standard Track (not in the rubric).
 6. Decide on public repository / hosted demo (3.7; ref #10 in the PDF says "github/Outage-Ahead"
    — if the repo stays private, that reference gets reworded).
 7. **Spanish checker for the 3.4 daily briefing** — the briefing ships in EN+ES; a native

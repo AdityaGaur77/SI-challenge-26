@@ -2,13 +2,21 @@
 
 Every URL below was fetched and returned content. Save this page where you will see it the week of Dec 14–19.
 
+## Three rules that decide whether the entry counts (re-checked 2026-12-01 against `.work/RULES_DIGEST.md`)
+
+| Rule | What to do | Source (named in RULES_DIGEST) |
+|---|---|---|
+| One-student team | A team with one student must have a **teacher from the same school** as Team Leader. A parent or club leader is not enough. The Team Leader registers, collects the signed forms, uploads the project and submits. | RULES_DIGEST section 2; RAW:complete_the_challenge_rules IV (High School); RAW:resources_faq ("Can I do the challenge individually?") |
+| Disclose all AI tools | Name every SI/AI tool used (code assistants, writing aids, models) in Learning Achievements and References, say how its output was checked, and keep a tool log. Not disclosing is a stated disqualifier ("academic dishonesty"). | RULES_DIGEST sections 5 and 9; RAW:resources_faq; RAW:complete_the_challenge_requirements; GB p.17-18 |
+| No edits after the deadline | Do not change the PDF, the video or anything linked from them after **Dec 23, 2026, 5:00 pm ET**. Editing components after the deadline is a stated disqualifier. Freeze the video link and a repo tag before submitting. Registration closes **Dec 18, 5:00 pm ET** and a late team cannot submit. | RULES_DIGEST sections 1 and 8; RAW:resources_faq; RAW:about_timeline; GB p.16 |
+
 ## Before you register
 
 | Step | Item | Where | Status |
 |---|---|---|---|
 | 1 | Confirm student eligibility: grade 9–12, US citizen / US national / LPR | https://orise.orau.gov/si-challenge/complete-the-challenge/rules.html (High School Student Category) | |
-| 2 | Team of 1–4 students + Team Leader (21+ AND full-time teacher *or* 4-H / FFA / Scouts / Key Club / B&G Club leader / eligible NSF PI) | same page | |
-| 3 | Decide Team Leader: teacher OR community-group leader from an approved kind (must have two team members who do not live in the same household) | same page | |
+| 2 | Team of 1–4 students + Team Leader (21+ AND full-time teacher *or* approved club leader / eligible NSF PI). For a one-student team the Team Leader must be a teacher from the same school (see the table above) | same page | |
+| 3 | Decide Team Leader: a teacher from the student's school (one-student team). Community-group teams need at least two students from different households, which does not apply here | same page; RAW:resources_faq | |
 | 4 | Get signed forms: `Parental and Legal Guardian Consent and Media Release for Youth Participants` for every student (one each) | downloaded 2026-11-13, 216 KB PDF | |
 | 5 | Get signed form: `Adult Consent and Media Release for Educators, Team Leaders, and Volunteers` for you/Team Leader | downloaded 2026-11-13, 147 KB PDF | |
 | 6 | Prepare Team Leader school email (full-time teacher) or affiliation proof | rules page VII (Registration) | |
