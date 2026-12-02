@@ -178,10 +178,10 @@ story.append(P("<i>Official guiding question: &quot;Electricity demand is foreca
                "the coming years. How can SI technologies be used to help strengthen the "
                "nation's electric grid?&quot;</i>", CTR))
 story.append(Spacer(1, 0.85 * inch))
-story.append(P("Student team member: Aditya Gaur &middot; Grade 12 &middot; Foothill High School "
-               "&middot; Pleasanton, CA", CTR))
+story.append(P("Student team member: Aditya Gaur, Grade 12, Foothill High School, "
+               "Pleasanton, CA", CTR))
 story.append(P("Team Leader: " + TEAM_LEADER, CTR))
-story.append(P("Standard Track &middot; Presidential SI Challenge 2026-27", CTR))
+story.append(P("Standard Track, Presidential SI Challenge 2026-27", CTR))
 story.append(Spacer(1, 0.3 * inch))
 story.append(P("Video: " + VIDEO_URL, CTR))
 story.append(PageBreak())
@@ -192,10 +192,10 @@ story.append(P(
     "On 4 and 5 February 2024 an atmospheric river (gusts to 106 km/h, 37.6 mm of rain) took out power to 28,382 Alameda County "
     "customers at its peak. HHS counts 9,447 electricity-dependent devices in that county. When "
     "the power goes out those machines stop, and somebody has to decide who gets checked first. "
-    "The people who make that call are not short of data. There are outage maps, weather feeds and "
+    "The people who make that call already have outage maps, weather feeds and "
     "a public count of Medicare beneficiaries on powered medical equipment (Ref. 3), which "
-    "public-health agencies already use for emergency planning (Ref. 9). What they are "
-    "short of is attention. Four Bay Area counties averaged 19.5 days a county with a wind, "
+    "public-health agencies already use for emergency planning (Ref. 9). They run out of "
+    "attention first. Four Bay Area counties averaged 19.5 days a county with a wind, "
     "fire-weather or storm warning in 2024 and 8.25 in 2025, and nobody can brief all of them."))
 story.append(P(
     "So I stopped trying to build a better outage map. <b>Outage Ahead</b> is a short list. It "
@@ -228,14 +228,14 @@ story.append(P(
     "regression by 8.7 points against a bar of 10 that I wrote down before the run, so I report it as "
     "tested and not adopted. The model that ships is the per-county design, and a plain logistic "
     "regression on the same features comes within 2 points of it at ten days (40% against 42%). AI tools "
-    "helped me write the code and the text, I say so in Reference 15, and a script checks every number."))
+    "helped me write the code and the text (Reference 15), and a script checks every number."))
 
 # ---------------------------------------------------------------- The Objective
 story.append(P("The Objective", H1))
 story.append(P(
     "Alameda County's public emPOWER table counts <b>9,447 electricity-dependent devices</b> "
-    "among 281,922 Medicare beneficiaries. <b>1,808 of them are oxygen services.</b> Counts are not "
-    "people, but they show the scale: thousands of devices that stop when the power does."))
+    "among 281,922 Medicare beneficiaries. <b>1,808 of them are oxygen services.</b> These count "
+    "devices, not people, and every one of them stops when the power does."))
 story.append(P(
     "The user I had in mind is a planner at Alameda County OES or public health, at the start of a "
     "shift. That person has one decision this tool serves: <i>which neighborhoods do we check "
@@ -257,8 +257,8 @@ story.append(P(
 story.append(P("The Solution", H1))
 story.append(P(
     "Every evening the tool scores tomorrow for each county and hands back a budgeted list: ten "
-    "days a year, each with an expected size, plus the measured ZIP list for where to look. Nothing goes to residents. Nothing happens "
-    "automatically. A person reads a short list and decides."))
+    "days a year, each with an expected size, plus the measured ZIP list for where to look. Nothing goes to residents and nothing "
+    "happens automatically: a person reads a short list and decides."))
 
 card = Table([
     [Paragraph(pct(_m21 / _m50), BIG), Paragraph("2.3x", BIG), Paragraph(str(_m50), BIG)],
@@ -339,12 +339,12 @@ story.append(P(
     "tomorrow's expected impact and is the watchlist. Two storm classifiers cross-check it, one on "
     "everything and one on weather only, because a weather-only view can still see a cold-start "
     "storm that the history features pull back toward normal.  Folds are era-anchored: 2024 trains on 2021 "
-    "to 2023, 2025 on 2022 to 2024. The knowledge rule is built into the pipeline instead of "
-    "written in a paragraph: a forecast issued at the end of day t sees outages through day t and "
+    "to 2023, 2025 on 2022 to 2024. The pipeline enforces a "
+    "knowledge rule: a forecast issued at the end of day t sees outages through day t and "
     "tomorrow's weather, and nothing after that. Permutation importance on the held-out folds "
     "ranks forecast gust and the 48-hour gust envelope first, then today's outage hours, "
     "tomorrow's overnight low and 30-day rain, so the "
-    "model learned weather and not a calendar."))
+    "model leans on weather more than on the date."))
 # ---------------------------------------------------------------- what a planner opens
 story.append(P("What a planner actually opens", H2))
 story.append(P(
@@ -359,8 +359,8 @@ story.append(P(
     "It also runs forward. The pipeline wrote dated logs for 12, 13 and 14 November, and the "
     "first two are scored against the same-day Cal OES outage layer (Ref. 6). On the 13th the "
     "gust rule fired in all four counties and the model did not. The day peaked at 241 customers "
-    "in Santa Clara and 30 in Alameda, so two days is an anecdote and not a test, but it shows the log works: the gust rule over-fired "
-    "on a quiet day. The "
+    "in Santa Clara and 30 in Alameda, Two days are too few to test anything, but the log caught the gust rule "
+    "over-firing on a quiet day. The "
     "logs and the scores are in the repository, including the quiet days."))
 
 story.append(figcap("fig_architecture.png", 6.9 * inch,
@@ -443,7 +443,7 @@ work = grid(Table([
      cell("A snapshot, not a decision made the night before")],
 ], colWidths=[1.9 * inch, 2.5 * inch, 2.5 * inch], repeatRows=1))
 story.append(KeepTogether([P("Research and why the alternatives fail", H2), work, P(
-    "Every one of those is real and useful. None of the ones I found turns a warning into a "
+    "Each of these is useful, but none I found turns a warning into a "
     "ranked list somebody can read out at 5 a.m.", CAP)]))
 
 story.append(P(
@@ -476,7 +476,7 @@ story.append(figcap("fig_county_map.png", 6.9 * inch,
 # ---------------------------------------------------------------- Safety
 story.append(P("Safety", H1))
 story.append(P(
-    "<b>Data security.</b> Aggregate ZIP counts only. HHS's masking of small counts is preserved "
+    "<b>Data security.</b> The tool uses aggregate ZIP counts only. HHS's masking of small counts is preserved "
     "rather than undone, and no personal data enters or leaves the pipeline. The app stores "
     "nothing about a person: no accounts, no logins, no user logs, and the repository holds no "
     "credentials. <b>Output.</b> This is an advisory for a "
@@ -505,7 +505,7 @@ story.append(P(
     "equity signal. ZCTA 94604 has no published estimate, so it is excluded and never imputed. "
     "A planner should read the list as a floor and check it against local registries."))
 story.append(P(
-    "<b>Alert fatigue, published instead of tuned away.</b> At the ten-day budget the watchlist "
+    "<b>Alert fatigue.</b> At the ten-day budget the watchlist "
     f"flags {_mfl} days and {_m21} of them were big days, so most flags are not. In the earlier "
     "run with observed weather and a 30-day budget, 240 days were flagged: 32 were big days, 32 "
     "were near-misses above 5,000 customers, and 176 were quiet. That is why the product "
@@ -545,8 +545,8 @@ story.append(P(
 story.append(P(
     "<b>What I learned, in the order it hurt.</b> First, that &quot;accuracy&quot; was the wrong "
     "target. My first metric was a number I could brag about. Rebuilding it as coverage against "
-    "climatology and persistence taught me that a metric is an argument, and it has to survive "
-    "the question <i>compared to what?</i> Second, that evaluation design is a physics problem. "
+    "climatology and persistence taught me that a number means little until it is "
+    "compared with a simple baseline. Second, that the test setup matters as much as the model. "
     "EAGLE-I's reporting changed around 2023, so I trained only on a short window of years "
     "before each test year instead of everything I had, and the tests assert what each fold may "
     "see. Third, that the ground truth can move under you. In Alameda, 2025's storms knocked out "
@@ -583,9 +583,9 @@ story.append(P(
     "never read this report; and hosting for the planner app, which still runs on a laptop. Only "
     "the family website is hosted."))
 story.append(P(
-    "<b>To prove it works</b> the missing evidence is a season of field use with the county, not "
-    "more model work. The claim is about attention, so the test that matters is whether a planner "
-    "actually changes what they brief."))
+    "<b>To prove it works</b> I need a season of field use with the county more than more model "
+    "work. The claim is about attention, so the test is whether a planner "
+    "changes what they brief."))
 story.append(P(
     "<b>Where the numbers come from</b> (files in the project repository). The headline and the "
     "prospective line are in report/fairtest.json and report/prospective.json; the 12-county test and the "
