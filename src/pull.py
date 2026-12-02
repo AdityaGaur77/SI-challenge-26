@@ -94,15 +94,30 @@ def eaglei():
         _write_filtered("alameda", y, rows)
 
 
-def empower():
-    """At-risk Medicare counts by ZIP and county, straight from HHS."""
-    fields = {1: f"Zip_Code,{ZIP_FIELDS}", 2: f"NAME,{ZIP_FIELDS[ZIP_FIELDS.index('Medicare_Benes'):]}"} # layer 2 has NAME, no ZIP
-    for layer, name in ((1, "empower_zip.csv"), (2, "empower_county.json")):
-        url = (f"{EMPOWER_BASE}/{layer}/query?where=FIPS_Code%3D%27{FIPS}%27&outFields={fields[layer]}"
-               "&returnGeometry=false&resultRecordCount=200&f=json")
+def empower_query(layer, fips, fields):
+    """All rows of one emPOWER layer for a county FIPS (pages until the server stops truncating)."""
+    feats, off = [], 0
+    while True:
+        url = (f"{EMPOWER_BASE}/{layer}/query?where=FIPS_Code%3D%27{fips}%27&outFields={fields}"
+               f"&returnGeometry=false&resultRecordCount=200&resultOffset={off}&f=json")
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
             data = json.load(r)
-        feats = [f["attributes"] for f in data["features"]]
+        if "error" in data:
+            raise RuntimeError(f"emPOWER layer {layer}: {data['error']}")
+        got = [f["attributes"] for f in data["features"]]
+        feats += got
+        if not got or not data.get("exceededTransferLimit"):
+            return feats
+        off += len(got)
+
+
+def empower(fips=FIPS, zip_name="empower_zip.csv", county_name="empower_county.json"):
+    """At-risk Medicare counts by ZIP and county, straight from HHS (default: Alameda)."""
+    fields = {1: f"Zip_Code,{ZIP_FIELDS}", 2: f"NAME,{ZIP_FIELDS[ZIP_FIELDS.index('Medicare_Benes'):]}"} # layer 2 has NAME, no ZIP
+    for layer, name in ((1, zip_name), (2, county_name)):
+        feats = empower_query(layer, fips, fields[layer])
+        if not feats:
+            raise ValueError(f"emPOWER layer {layer} returned no rows for FIPS {fips}")
         out = PROC / name
         if name.endswith("json"):
             out.write_text(json.dumps(feats, indent=1))

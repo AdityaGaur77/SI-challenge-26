@@ -24,6 +24,17 @@ COUNTIES = {
     "sonoma":      dict(fips="06097", pts=((38.52, -123.00, "Guerneville"), (38.44, -122.71, "Santa Rosa"),
                                            (38.29, -122.46, "Sonoma"))),
 }
+# The 16 counties that passed B2 (DECISIONS 2026-12-01). FIPS = b7_compare.FIPS, cross-checked in
+# tests against data/processed/county_customers_<tag>.json. nws: NWS forecast office not recorded in repo.
+_C16 = (("alameda", "Alameda", "06001"), ("contracosta", "Contra Costa", "06013"),
+        ("kern", "Kern", "06029"), ("marin", "Marin", "06041"), ("monterey", "Monterey", "06053"),
+        ("nevada", "Nevada", "06057"), ("placer", "Placer", "06061"), ("plumas", "Plumas", "06063"),
+        ("sacramento", "Sacramento", "06067"), ("sanfrancisco", "San Francisco", "06075"),
+        ("sanjoaquin", "San Joaquin", "06077"), ("sanmateo", "San Mateo", "06081"),
+        ("santaclara", "Santa Clara", "06085"), ("santacruz", "Santa Cruz", "06087"),
+        ("solano", "Solano", "06095"), ("sonoma", "Sonoma", "06097"))
+COUNTIES16 = {t: dict(name=n, fips=f, nws=None) for t, n, f in _C16}
+assert len(COUNTIES16) == 16
 UA = "PresidentialAIChallenge-StudentProject/1.0 (contact: student team)"
 
 # Tri-Valley highlight ZIPs (for narrative); full county list comes from emPOWER.

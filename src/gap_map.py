@@ -19,6 +19,8 @@ centroid and is excluded as everywhere else.
 import json
 import math
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -30,13 +32,16 @@ from config import PROC, RAW, REPORT, UA
 
 BBOX = "37.4,-122.38,38.05,-121.45"          # Alameda County approximate extent
 TOP5 = ["94587", "94544", "94541", "94501", "94577"]
-QUERY = f"""
+
+
+def build_query(bbox=BBOX, limit=500):
+    return f"""
 [out:json][timeout:60];
 (
-  node["amenity"~"library|fire_station"]({BBOX});
-  way["amenity"~"library|fire_station"]({BBOX});
+  node["amenity"~"library|fire_station"]({bbox});
+  way["amenity"~"library|fire_station"]({bbox});
 );
-out center tags 500;
+out center tags {limit};
 """
 
 
@@ -49,15 +54,8 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return 2 * r * math.asin(math.sqrt(a))
 
 
-def pull_sites() -> pd.DataFrame:
-    cache = RAW / "osm_sites.csv"
-    if cache.exists():
-        return pd.read_csv(cache, dtype={"osm_id": str})
-    url = ("https://overpass-api.de/api/interpreter?"
-           + urllib.parse.urlencode({"data": QUERY}))
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        d = json.load(r)
+def parse_sites(d) -> pd.DataFrame:
+    """Overpass JSON -> named libraries / fire stations."""
     rows = []
     for e in d.get("elements", []):
         t = e.get("tags", {})
@@ -74,10 +72,52 @@ def pull_sites() -> pd.DataFrame:
         rows.append(dict(amenity=t.get("amenity"), name=name,
                          lat=lat, lon=lon, osm_id=str(e.get("id")),
                          etype=e.get("type")))
-    df = pd.DataFrame(rows)
-    df = df[df["amenity"].isin(["library", "fire_station"])].reset_index(drop=True)
-    df.to_csv(cache, index=False)
+    df = pd.DataFrame(rows, columns=["amenity", "name", "lat", "lon", "osm_id", "etype"])
+    return df[df["amenity"].isin(["library", "fire_station"])].reset_index(drop=True)
+
+
+def pull_sites(bbox=BBOX, cache=RAW / "osm_sites.csv", limit=500) -> pd.DataFrame:
+    if cache is not None and cache.exists():
+        return pd.read_csv(cache, dtype={"osm_id": str})
+    url = ("https://overpass-api.de/api/interpreter?"
+           + urllib.parse.urlencode({"data": build_query(bbox, limit)}))
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for attempt in range(4):             # Overpass sheds load with 429/502/503/504: back off, retry
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                d = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504) or attempt == 3:
+                raise
+            time.sleep(20 * (attempt + 1))
+    df = parse_sites(d)
+    if cache is not None:
+        df.to_csv(cache, index=False)
     return df
+
+
+def gap_rows(top5, devices, cent, sites):
+    """Nearest named library and fire station (haversine from the ZCTA internal point) per ZIP."""
+    rows = []
+    for zc in top5:
+        if zc not in cent.index:
+            rows.append(dict(zip=zc, lat=None, lon=None, library=None, fire_station=None))
+            continue
+        lat, lon = cent.loc[zc, ["INTPTLAT", "INTPTLONG"]]
+        best = {}
+        for amenity in ("library", "fire_station"):
+            sub = sites[sites["amenity"] == amenity]
+            if sub.empty:
+                best[amenity] = None
+                continue
+            dists = sub.apply(lambda s: haversine_km(lat, lon, s["lat"], s["lon"]), axis=1)
+            i = dists.idxmin()
+            best[amenity] = dict(name=sub.loc[i, "name"], km=round(float(dists.loc[i]), 1))
+        rows.append(dict(zip=zc, devices=int(devices[zc]),
+                         lat=round(float(lat), 4), lon=round(float(lon), 4),
+                         library=best["library"], fire_station=best["fire_station"]))
+    return rows
 
 
 def main():
@@ -89,22 +129,9 @@ def main():
     print(f"sites: {len(sites)} ({(sites.amenity == 'library').sum()} libraries, "
           f"{(sites.amenity == 'fire_station').sum()} fire stations)")
 
-    rows = []
-    for zc in TOP5:
-        if zc not in cent.index:
-            rows.append(dict(zip=zc, lat=None, lon=None, library=None, fire_station=None))
-            continue
-        lat, lon = cent.loc[zc, ["INTPTLAT", "INTPTLONG"]]
-        best = {}
-        for amenity in ("library", "fire_station"):
-            sub = sites[sites["amenity"] == amenity]
-            dists = sub.apply(lambda s: haversine_km(lat, lon, s["lat"], s["lon"]), axis=1)
-            i = dists.idxmin()
-            best[amenity] = dict(name=sub.loc[i, "name"], km=round(float(dists.loc[i]), 1))
-        rows.append(dict(zip=zc, devices=int(z.loc[z["Zip_Code"] == zc,
-                                                    "Power_Dependent_Devices_DME"].iloc[0]),
-                         lat=round(float(lat), 4), lon=round(float(lon), 4),
-                         library=best["library"], fire_station=best["fire_station"]))
+    z1 = z.drop_duplicates("Zip_Code")
+    devices = dict(zip(z1["Zip_Code"], z1["Power_Dependent_Devices_DME"]))
+    rows = gap_rows(TOP5, devices, cent, sites)
     res = dict(experiment="3.3 resource gap map",
                label="issue-day ZIP ranking; OSM (ODbL) amenities inside Alameda County's "
                      "approximate extent; Census 2023 ZCTA internal points; haversine distance — "
