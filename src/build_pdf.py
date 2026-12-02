@@ -88,7 +88,7 @@ story.append(P("<i>Official guiding question: &quot;Electricity demand is foreca
                "the coming years. How can SI technologies be used to help strengthen the "
                "nation's electric grid?&quot;</i>", CTR))
 story.append(Spacer(1, 0.85 * inch))
-story.append(P("Aditya &middot; Grade 12 &middot; Foothill High School &middot; Pleasanton, CA", CTR))
+story.append(P("Aditya Gaur &middot; Grade 12 &middot; Foothill High School &middot; Pleasanton, CA", CTR))
 story.append(P("Team Leader: " + TEAM_LEADER, CTR))
 story.append(P("Standard Track &middot; Presidential SI Challenge 2026-27", CTR))
 story.append(Spacer(1, 0.3 * inch))
@@ -492,7 +492,7 @@ story.append(P(
 doc = SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.75 * inch,
                         rightMargin=0.75 * inch, topMargin=0.7 * inch, bottomMargin=0.7 * inch,
                         title="Outage Ahead - Presidential SI Challenge submission",
-                        author="Aditya, Foothill High School, Pleasanton CA")
+                        author="Aditya Gaur, Foothill High School, Pleasanton CA")
 
 
 def footer(canvas, doc_):
