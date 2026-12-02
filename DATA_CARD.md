@@ -27,8 +27,9 @@ everything the first time they need it.
 - **2018–2022**: `customers_out` is the outage column; Alameda first appears in 2018.
 - **2023**: column renamed to `sum`; rows added. Counts are NOT directly
   comparable to the reporting-comparable era (2018–2022 vs 2024–2025 are
-  consistent; 2023 is a transition file and is excluded from the frozen
-  headline).
+  consistent). 2023 is a transition file: it is excluded from the test side of the frozen
+  headline, but it is still inside the 2024 and 2025 training windows (2021-23 and 2022-24).
+  I did not test dropping it.
 
 ## Classification / masking promises
 
@@ -44,7 +45,7 @@ everything the first time they need it.
 |---|---|
 | Missing EAGLE-I county-days (155 in 2018) | `daily_totals()` reindexes to the full calendar; a hole = honest NaN (never bridged) |
 | emPOWER ZIP 94588 never appears | Documented as open-data quirk in PDF/claims |
-| 2023 transition file | Excluded from the frozen headline; reported as excluded in the extra-years experiment (2022 joined as supplementary evidence instead) |
+| 2023 transition file | Not a test year; still inside the 2024 and 2025 training windows; reported as excluded in the extra-years experiment (2022 joined as supplementary evidence instead) |
 | ZCTA 94604 (Oakland) no ACS estimate | Excluded from the census audit join; emPOWER row preserved |
 | emPOWER county vs ZIP-table totals differ (9,447/9,194) | Two-layer convention: county-file figure for county claims, ZIP-file figure for ZIP-table claims — never mixed |
 | Warning baseline missing for 7 of the 16 counties (no IEM file cached) | Printed as `n/a` in `report/county_packs.md`; never filled in |

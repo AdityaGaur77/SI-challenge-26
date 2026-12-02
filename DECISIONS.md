@@ -19,6 +19,14 @@ that a family or county could actually run. It does not replace the headline.
   (which is already prospective). Also the after-the-fact top-k number beside it.
 - **Wording rule:** the PDF must say plainly that the headline budget is ranked after the year,
   and give this prospective number next to it, whatever it is.
+- **Implementation detail, fixed before the first run (not tuned on any result):** the score of a
+  training year's days must be out of sample, because a gradient-boosted model scores the days it
+  was trained on far above fresh days. So each training year is scored by the same regression head
+  trained on the OTHER training years of that fold (leave-one-training-year-out, inside the fold;
+  no test-year row is touched), using the observed-weather training rows. The line for k is the mean
+  over the training years of that year's k-th highest score. Warning feed, prospective version: every
+  day with an active relevant warning is a flag (no ranking, no cap). `src/prospective.py`.
+- **Display wording (audit S4), rule unchanged:** the app now shows the baseline label as "baseline level — use official alerts", because the warning feed was measurable in only some baseline counties. The stored pre-registered label string is unchanged.
 
 ## 2026-12-01 — PRE-REGISTERED: product coverage expands from 4 to the 16 B2 counties
 

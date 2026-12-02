@@ -89,6 +89,8 @@ persistence 7; dur8 30 — model 3/3; dur12 14 — model 2 vs 0. At N=10,000 not
 (spike profile). Customer-hours: model does not beat persistence yet (MAE 6,735 vs 5,902).
 
 ## Known limits (stated, not hidden)
+- **The ten-day budget is ranked after the year ends.** The headline top-k picks each county-year's highest scores with every day of the year in hand (same rule for every baseline). The fixed-in-advance line (`report/prospective.md`) at k=10: 22 of 50 (44%, Wilson 31%-58%) on 87 flags, against 21 of 50 (42%) ranked after the fact; warning feed 13 of 50 on 111 flags. 16 counties: 65 of 177 (37%) on 380 flags vs 60 of 177 after the fact. The app's Low/Moderate/High cut-offs have not been scored.
+- **Baseline label wording:** the app shows "baseline level — use official alerts"; the warning feed (NWS wind, fire-weather and storm warnings) was measurable in only some counties.
 - **Perfect-weather tests:** hold-out numbers hand the model the next day's *observed* weather,
   not the forecast that existed the evening before, so catch rates are an upper bound under a
   perfect forecast; the same test on the as-issued forecast is done (item 2.1, Alameda only, 11 events): 27%

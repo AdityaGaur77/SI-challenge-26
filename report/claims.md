@@ -37,7 +37,7 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 |---|----------|---------------------|-----------------|--------|
 | A1 | Title | Guiding question quote, verbatim | `research/raw/orise_orau_gov_si_challenge_resources_guiding_questions_html.txt` line 20 | **CHECKED** |
 | A2 | Title | Aditya · Foothill High School · Pleasanton, CA · solo, Standard Track | user identity | CHECKED |
-| A3 | Summary | Neighbor two houses down breathes with an oxygen concentrator | user's own account | **FLAG — user confirms neighbor agrees to the story (video hook task)** |
+| A3 | Summary | SUPERSEDED 2026-12-01: the neighbor story was removed from the PDF, video and README; no neighbor claim is made | n/a | REMOVED |
 | A4 | Summary | Every evening forecasts tomorrow's county peak + watchlist; only public data (EAGLE-I, emPOWER, NOAA/Open-Meteo) | design; `src/model.py`, `src/config.py` | CHECKED |
 | A5 | Summary | Second list built from public emPOWER counts; model answers when, counts answer where | P2 verdict `src/model.py:202-210` | CHECKED |
 | A6 | Summary | 9,447 devices among 281,922 Medicare beneficiaries; 1,808 home oxygen | `claims_evidence.txt` §emPOWER county | CHECKED |
@@ -51,7 +51,7 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 | A14 | Solution 1 | Trains on 2021-2025, 162,154 rows; per-utility coverage changed ~2023 | row count + cadence table; DECISIONS era note | CHECKED |
 | A15 | Solution 1 | Pre-2023 winters under-record mid-level events | DECISIONS.md era analysis + cadence | CHECKED |
 | A16 | Solution 1 | emPOWER: 48 ZIP codes, 9,194 ZIP-visible devices; counts of 1-10 print as 11 | `claims_evidence.txt` §ZIP; masking honored in app | CHECKED |
-| A17 | Solution 1 | NOAA 3-station tripod (Pleasanton / Oakland hills / Fremont), county max per day | `config.py` WX_POINTS; weather.csv | CHECKED |
+| A17 | Solution 1 | Open-Meteo gridded model data at a 3-point tripod (Pleasanton / Oakland / Fremont), not NOAA stations, county max per day | `config.py` WX_POINTS; weather.csv | CHECKED |
 | A18 | Solution 1 | Jan 2024 AR: 26 km/h gusts recorded, 15,741 customers out | weather 2024-01-12 gust 26; storm day 2024-01-12 peak 15,741 | CHECKED |
 | A19 | Solution 1 | WHEN/WHERE separation; no personal data enters or leaves | P2 verdict; app reads aggregate CSV only | CHECKED |
 | A20 | Solution 1 fig | Knowledge rule: end-of-day t sees outages through t + tomorrow's weather (observed in tests, real live), nothing later | P6 verdict `src/model.py:50` | CHECKED |
@@ -68,7 +68,7 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 | A31 | Solution 3 | ZIP table = measured list, 48 ZIPs by device counts, does not change daily | P2 verdict; app code | CHECKED |
 | A32 | Solution 3 | Top five: Union City 94587 473 (5.1%), Hayward 94544 456, Hayward 94541 424, Alameda 94501 404, San Leandro 94577 403 | `claims_evidence.txt` §ZIP top-5 | CHECKED |
 | A33 | Solution 3 | Tri-Valley ZIPs present in the table (Livermore 94550 330, Livermore 94551 202, Pleasanton 94566 247, ZCTA 94568 230, Sunol 94586 11) hold 1,020 devices = 11.1%; best Tri-Valley rank #7 (94550); 94541 (Hayward) is #3 county-wide | `claims_evidence.txt` §ZIP Tri-Valley row | CHECKED |
-| A34 | Solution 3 | App: replay ANY hold-out storm day for **all 4 counties × both years** (frozen-fold packs, no retraining on load); live pulls tomorrow's 48-h NOAA forecast; weather-only banner when archive stale; 7-day watch strip as outlook; demo mode (no internet); first-screen "How to read" / "What this cannot do" panels; lead-time outlook; flagged-day reasons panel; drift warning; Okabe-Ito colorblind-safe palette with text labels on every chart | `src/app.py` | CHECKED |
+| A34 | Solution 3 | App: replay ANY hold-out storm day for **all 4 counties × both years** (frozen-fold packs, no retraining on load); live pulls tomorrow's 48-h Open-Meteo forecast; weather-only banner when archive stale; 7-day watch strip as outlook; demo mode (no internet); first-screen "How to read" / "What this cannot do" panels; lead-time outlook; flagged-day reasons panel; drift warning; Okabe-Ito colorblind-safe palette with text labels on every chart | `src/app.py` | CHECKED |
 | A35 | Solution 3 fig | Ten ZIPs hold about 42% of devices | §ZIP top-10 share 41.8% | CHECKED |
 | A36 | Related work | PG&E PSPS notifies enrolled customers when utility decides; emPOWER = mid-event lookup; research = papers; live maps = during-event snapshot | research/raw notes (pge, empower, TAMU, mass.gov) | OK-QUAL |
 | A37 | Related work | None of them connects tomorrow's forecast to a pre-event priority list — the step added | novelty claim (narrow, by design) | OK-QUAL |
@@ -95,7 +95,7 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 | A58 | Solution, 16 counties | The 12 counties outside the headline: 59 of 127 = 46%, reproduces B7 | `county_packs.json` crosscheck; §PDF B7 (`b7.json` both_years_k30 per_county_model 46.5%) | CHECKED |
 | A59 | Solution, 16 counties | 31 PG&E counties not covered, each with 4 or fewer big days in 2024-25 | §PDF 16-county table, last line (`b2_county_audit.json`) | CHECKED |
 | A60 | Solution, 16 counties | Where half covers 16 counties: 79,852 devices, 518 ZIP rows | §PDF where half (`report/where/summary.json`) | CHECKED |
-| A61 | Learning, References | AI disclosure: Claude (Anthropic) and free models via OpenCode (DeepSeek V4.1 Flash) used heavily to write code, run experiments and draft text under the student's direction; numbers checked by `claims_check.py` and `tests/test_pdf_claims.py` | process fact; `tests/test_pdf_claims.py` | OK-QUAL |
+| A61 | Learning, References | AI disclosure (corrected 2026-12-01): Claude Code with Anthropic Claude models: Opus planned, directed and reviewed; Sonnet sub-agents wrote most of the 2026-12-01 code, analysis and text; Haiku wrote the overnight-loop iterations (`.overnight/run-log.txt`: every worker attempt by DeepSeek timed out or errored, Haiku was the quota fallback); DeepSeek V4.1 Flash via OpenCode wrote one bug fix (commit d69ef9e; run log and prompt in `report/ai_logs/`); other free models tried, nothing used. The student directed the work. Numbers checked by `claims_check.py` and `tests/test_pdf_claims.py` | process fact; `.overnight/run-log.txt`; `git log` | OK-QUAL |
 | A62 | Solution headline | 42% (21/50) and 18% (9/50) at 10 days, flags 80 vs 73; all table-p4 rows | §PDF headline (fairtest.json curves pooled 2024+2025) | CHECKED |
 | A63 | Automatic | Every percentage and every integer >= 10 in the built PDF traces to `claims_evidence.txt` or a sourced allow-list | `tests/test_pdf_claims.py` | CHECKED (automatic) |
 
@@ -103,11 +103,11 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 
 | # | Beat | Claim | Evidence source | Status |
 |---|------|-------|-----------------|--------|
-| B1 | 0:00 hook | Neighbor on oxygen; PSPS = deliberate shutoff | same as A3 | **FLAG — neighbor consent (user task)** |
+| B1 | 0:00 hook | SUPERSEDED 2026-12-01: hook is the Feb 2024 storm (28,382 customers, 9,447 devices); no neighbor; PSPS = deliberate shutoff | report/video-script.md | CHECKED |
 | B2 | 0:30 | PG&E medical registry is opt-in; emPOWER is a during-event lookup; prediction lives in papers | research notes (pge/empower) | OK-QUAL |
 | B3 | 1:00 | Three public datasets; EAGLE-I comparable years 2021-2025 | config FILES/design | CHECKED |
 | B4 | 1:00 | emPOWER per-ZIP counts — **9,447 devices** county-wide, 1,808 home oxygen (was "people"; fixed Nov 11) | §emPOWER county | CHECKED |
-| B5 | 1:00 | Open-Meteo: NOAA history + 48-h forecast, km/h | app live path | CHECKED |
+| B5 | 1:00 | Open-Meteo: gridded reanalysis history + 48-h forecast (not NOAA stations), km/h | app live path | CHECKED |
 | B6 | 1:15 | Knowledge rule: end-of-day + tomorrow's weather, never later; 3 prior comparable years only | P6 + fold | CHECKED |
 | B7 | 1:15 | Three heads: regression ranks impact, two classifiers cross-check | model design | CHECKED |
 | B8 | 1:35 | Why not accuracy; of ≥10,000-out days, top-30 caught 36% vs 9.1% climatology, 27% persistence; MAE 1,644 | `metrics.json` | CHECKED |
@@ -115,7 +115,7 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 | B10 | 1:35 on-screen | "detection crosscheck: 18.2%" · "MAE 1,644 · RMSE 2,800 — pooled, both hold-out years" | `metrics.json` det10 0.182, rmse 2800 | CHECKED |
 | B11 | 2:15 demo | Replay of Feb 4-5, 2024 AR; issued Feb 4: rank 2 of the year's outlooks; 28,382 at peak (probability quote removed by 2.8) | event table 2024-02-04 | CHECKED |
 | B12 | 2:15 demo | 94587 tops the measured device list with 473 | §ZIP top-5 | CHECKED |
-| B13 | 2:15 demo | Live side pulls tomorrow's 48-h NOAA forecast; names top five neighborhoods on a storm day | app | CHECKED |
+| B13 | 2:15 demo | Live side pulls tomorrow's 48-h Open-Meteo forecast; names top five neighborhoods on a storm day | app | CHECKED |
 | B14 | 3:00 | No personal data; aggregates; HHS mask kept; advisory only; registries undercount → over-warn | app + research | OK-QUAL |
 | B15 | 3:00 | Every missed storm day listed with reason; 2025 the harder year after grid-hardening change | `metrics.json` missed_days + per_year | CHECKED |
 | B16 | 3:00 | ZIP 94588 missing from public table — written up, not patched | §ZIP | CHECKED |
@@ -273,7 +273,7 @@ not quoted).
 | Glag | What it needs | Owner |
 |------|---------------|-------|
 | F1 | ~~Probability quotes (94.7%, 99.1%) must pass 2.8 calibration before staying in the final PDF/video~~ RESOLVED Nov 11: 2.8 ran and FAILED the gate (Brier model 0.022 vs climatology 0.016 vs persistence 0.015; days scored 90%+ were storms 2/8) → quotes REMOVED everywhere; ranks + measured catch rates only; app relabeled "alert score". ("18.2% detection" stays — it is a measured catch rate, not a probability) | agent (done) |
-| F2 | Neighbor hook (PDF Summary + video 0:00) needs the real neighbor's consent; may be reworded if item 2.6's PSPS outcome changes the story | **user** |
+| F2 | Neighbor hook: REMOVED from PDF Summary and video on 2026-12-01; nothing to confirm | n/a |
 | F3 | Ref #10 names a public GitHub repo; user decides repo-publicity (item 3.7). If private, reword to "reproducible package available on request" | **user** |
 | F4 | ~~A51 test-count "10 behavior tests" re-verifies at this session's pytest run~~ RESOLVED Nov 11: pytest 15 passed; PDF wording made count-free | agent (done) |
 

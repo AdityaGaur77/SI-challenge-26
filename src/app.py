@@ -92,6 +92,11 @@ def ci_txt(m):
     return "—" if not m or not m.get("ci") else f"{m['catch']:.0%} ({m['ci'][0]:.0%}–{m['ci'][1]:.0%})"
 
 
+def label_text(r):
+    """Display wording of the county label (the stored label string is the pre-registered one)."""
+    return r["label"] if r["label"] == "measured" else "baseline level — use official alerts"
+
+
 def label_note(r):
     """Why a county is labelled baseline-level, from the same integer rule county_packs.py applies."""
     if r["events"] is None:
@@ -256,18 +261,18 @@ with tab_over:
                      "persistence top-10": pct((r.get("persistence10") or {}).get("catch")),
                      "persistence top-30": pct((r.get("persistence30") or {}).get("catch")),
                      "warning feed": pct(w["catch"]) if w else "not available",
-                     "label": r["label"],
+                     "label": label_text(r),
                      "caveat": r.get("caveat") or ("" if r["events"] is not None else r.get("reason", ""))})
     tbl = pd.DataFrame(rows)
     st.markdown("**All 16 counties, measured the same way.** Each county's own held-out 2024 and 2025 big days "
                 "(10,000+ customers out), trained on earlier years only. A county is labelled "
                 "*measured* only if it has at least 8 held-out events and its top-30 list beat persistence; "
-                "otherwise it is **baseline level — rely on the official warning feed**.")
+                "otherwise it is **baseline level — use official alerts**.")
     mp = pd.DataFrame({"lat": [CENTROIDS16[t][0] for t in COUNTIES16], "lon": [CENTROIDS16[t][1] for t in COUNTIES16],
                        "color": ["#0072B2" if CP[t]["label"] == "measured" else "#E69F00" for t in COUNTIES16],
                        "size": 12000})
     st.map(mp, latitude="lat", longitude="lon", color="color", size="size", height=360)
-    st.caption("Blue dot = measured · orange dot = baseline level (rely on the official warning feed). "
+    st.caption("Blue dot = measured · orange dot = baseline level (use official alerts). "
                "The table below carries the same label in words.")
     st.dataframe(tbl, width="stretch", hide_index=True)
     st.markdown(f"### {county_label} County")
@@ -280,14 +285,14 @@ with tab_over:
                    + (f"The official warning feed caught {R['warning30']['caught']} using fewer flags."
                       if R.get("warning30") else "A warning-feed comparison is not available for this county."))
     elif R["events"] is None:
-        st.warning(f"**Label: {R['label']}.** No result is shown: {label_note(R)}. For this county, "
-                   "use the official warning feed (NWS / PG&E) — this app does not claim a measured forecast here.")
+        st.warning(f"**Label: {label_text(R)}.** No result is shown: {label_note(R)}. For this county, "
+                   "use official alerts (NWS / your utility) — this app does not claim a measured forecast here.")
     else:
-        st.warning(f"**Label: {R['label']}.** {R['events']} big days in 2024-25; top-10 caught "
+        st.warning(f"**Label: {label_text(R)}.** {R['events']} big days in 2024-25; top-10 caught "
                    f"{R['model10']['caught']}, top-30 caught {R['model30']['caught']} "
                    f"(persistence {R['persistence30']['caught']} at 30 days) — {label_note(R)}. "
                    "The numbers are shown for transparency; do not read them as a dependable forecast. "
-                   "Rely on the official warning feed.")
+                   "Use official alerts (NWS and your utility); where this county has warning data the table above shows how the warning feed did.")
     if R.get("caveat"):
         st.caption(f"Caveat: {R['caveat']}.")
     st.caption(FROZEN_NOTE)
@@ -295,11 +300,11 @@ with tab_over:
 with tab_replay:
     with st.expander("ℹ️ How to read this", expanded=True):
         st.markdown(
-            "- This is a forecast for **tomorrow** — not today, not five days.\n"
+            "- This is a score for **tomorrow** — not today, not five days.\n"
             "- The whole product is the **rank**: the top few days get checked first. Catch rates "
             "compare the watchlist against month-of-year climatology and 'yesterday was bad' "
             "persistence — always with 'vs what?' on screen.\n"
-            "- Numbers come from **hold-out years the model never saw** (era-anchored folds); "
+            "- Numbers come from the **2024 and 2025 hold-out years** (2024 was the development year; each fold trains only on the three years before it); "
             "every forecast is issued the evening before.\n"
             "- **The model's score ranks days, not a calibrated chance** — days scored 90+ were actual "
             "storms 2 of 8 hold-out times, so this app shows ranks and measured catch rates, never "
@@ -336,7 +341,7 @@ with tab_replay:
         st.caption("Per-county pack from src/county_packs.py (not the frozen four-county pack). "
                    "Catch rates are 2024 + 2025 pooled.")
         if R["label"] != "measured":
-            st.warning(f"**{R['label']}.** These numbers are shown for transparency only.")
+            st.warning(f"**{label_text(R)}.** These numbers are shown for transparency only.")
     if pack is None:
         st.info(f"No replay pack for {county_label} yet ({label_note(R)}). The Overview tab explains "
                 "what this county's label means.")
@@ -415,10 +420,10 @@ with tab_live:
     lpts = WX_POINTS if tag == "alameda" else ti_points(tag)   # the weather points the county's packs trained on
     if LP is None:
         st.info("Live forecast not available for this county yet. " + (
-            "Use the official warning feed." if R["label"] != "measured" else "Use the Replay tab."))
+            "Use official alerts." if R["label"] != "measured" else "Use the Replay tab."))
         tm = None
     elif R["label"] != "measured" and tag != "alameda":
-        st.warning(f"**{R['label']}.** The live number below is context only.")
+        st.warning(f"**{label_text(R)}.** The live number below is context only.")
     try:
         tm = forecast(lpts) if (not demo_mode and LP is not None) else None
     except Exception as msg:

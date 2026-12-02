@@ -152,9 +152,55 @@ def f4_importance():
     return imp
 
 
+def f6_county_map():
+    """16-county dot map (replaces the unreadable app screenshot): blue = measured, orange = baseline level."""
+    import json
+    from config import CENTROIDS16
+    pk = json.loads((REPORT / "county_packs.json").read_text())["counties"]
+    names = {"alameda": "Alameda", "contracosta": "Contra Costa", "kern": "Kern", "marin": "Marin",
+             "monterey": "Monterey", "nevada": "Nevada", "placer": "Placer", "plumas": "Plumas",
+             "sacramento": "Sacramento", "sanfrancisco": "San Francisco", "sanjoaquin": "San Joaquin",
+             "sanmateo": "San Mateo", "santaclara": "Santa Clara", "santacruz": "Santa Cruz",
+             "solano": "Solano", "sonoma": "Sonoma"}
+    # label offsets in points (dx, dy) and alignment; chosen for legibility only
+    bay = {"alameda": (8, -2, "left"), "contracosta": (6, 13, "left"), "santaclara": (8, -6, "left"),
+           "sanmateo": (-8, -8, "right"), "sanfrancisco": (-8, 4, "right"), "marin": (-8, 4, "right"),
+           "sonoma": (-8, 0, "right"), "solano": (8, 3, "left"), "santacruz": (-8, -8, "right"),
+           "sanjoaquin": (8, -4, "left"), "sacramento": (8, 3, "left"), "monterey": (8, 0, "left")}
+    far = {"kern": (8, 0, "left"), "plumas": (-8, 0, "right"), "nevada": (8, 6, "left"),
+           "placer": (8, -8, "left"), "monterey": (8, 0, "left")}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.9, 3.9), gridspec_kw=dict(width_ratios=[1, 1.35]))
+    for ax, lab, lim in ((a1, far, (-123.5, -117.0, 35.0, 40.5)), (a2, bay, (-124.5, -119.0, 36.0, 39.0))):
+        for t, (lat, lon) in CENTROIDS16.items():
+            if not (lim[0] < lon < lim[1] and lim[2] < lat < lim[3]):
+                continue
+            c = BLUE if pk[t]["label"] == "measured" else ORANGE
+            ax.scatter(lon, lat, s=90, color=c, edgecolor="white", lw=0.8, zorder=3)
+            if t in lab:
+                dx, dy, ha = lab[t]
+                ax.annotate(names[t], (lon, lat), xytext=(dx, dy), textcoords="offset points",
+                            ha=ha, va="center", fontsize=12, zorder=4)
+        ax.set_xlim(lim[0], lim[1])
+        ax.set_ylim(lim[2], lim[3])
+        ax.set_aspect(1 / np.cos(np.radians(37.8)))
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.grid(alpha=0.25, lw=0.5)
+    a1.set_title("Statewide", fontsize=12)
+    a2.set_title("Bay Area and Central Coast", fontsize=12)
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=BLUE, ms=9, label="measured"),
+                        Line2D([], [], marker="o", ls="", color=ORANGE, ms=9, label="baseline level")],
+               loc="lower center", ncol=2, fontsize=12, frameon=False)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.savefig(REPORT / "fig_county_map.png", dpi=200)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     f1_architecture()
     f3_zip()
+    f6_county_map()
     f5_fairtest()
     top = f4_importance()
     print("figures written:", [p.name for p in REPORT.glob("fig_*.png")])

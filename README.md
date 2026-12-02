@@ -25,13 +25,13 @@ four-county pack ships unchanged. The warning baseline exists for only 5 of thos
 (10.2%), so it is not compared like for like and the old "4.5x warnings" figure is not used.
 
 **16-county coverage (pre-registered 2026-12-01; `DECISIONS.md`, `report/county_packs.md`).**
-The rule was written before any per-county number was computed. The 16 counties that passed
+The rule was written after the pooled 12-county B7 result was known and before the 16 county packs were built. The 16-county table reuses the four headline counties (re-scored on the uniform weather setup), so only the 12 others are a clean transfer test. The 16 counties that passed
 the B2 rule are: Alameda, Contra Costa, Kern, Marin, Monterey, Nevada, Placer, Plumas,
 Sacramento, San Francisco, San Joaquin, San Mateo, Santa Clara, Santa Cruz, Solano, Sonoma.
 Each county gets the same frozen design, trained on its own earlier years. The label rule was
 also fixed in advance: a county whose held-out k=30 catch is not above persistence, or that has
 fewer than 8 held-out events, is labeled **"baseline level — rely on the official warning
-feed"**. Result: **5 measured** (Sacramento, San Mateo, Santa Clara, Santa Cruz, Sonoma) and
+feed"** (the app now shows it as "baseline level — use official alerts", because the warning feed was measured in only some of these counties). Result: **5 measured** (Sacramento, San Mateo, Santa Clara, Santa Cruz, Sonoma) and
 **11 baseline level**. Nothing is hidden: every county has a card with its events, k=10 and
 k=30 catch, a 95% bootstrap CI, and persistence and warning baselines beside it.
 The 31 other PG&E counties are named in the app as "too few past outage days to measure
@@ -57,7 +57,7 @@ so), *Who needs help first* (the ZIP list and the nearest-site table). Demo mode
 internet. `src/briefing.py --county` renders a printable EN/ES briefing; `src/daily_log.py`
 logs tomorrow's prediction for 16 counties.
 
-**Honest limits.** Hold-out counts are small (many counties have 4-18 events), so the CIs are
+**Honest limits.** The headline "ten days" are the year's ten highest scores, ranked after the year ends (the same rule for every baseline), so 42% measures how well the score orders days, not live alerts. The pre-registered fixed-in-advance line (`src/prospective.py`, `report/prospective.md`) gives, at k=10: 22 of 50 (44%, Wilson 31%-58%) on 87 flags, against 21 of 50 (42%) ranked after the fact; warning feed 13 of 50 on 111 flags. 16 counties: 65 of 177 (37%) on 380 flags vs 60 of 177 after the fact. The live app's Low/Moderate/High cut-offs have not been scored. Hold-out counts are small (many counties have 4-18 events), so the CIs are
 wide. Training weather is observed, live weather is a forecast. With the as-issued forecast, Alameda's 5-night lead time equals climatology (18%); the
 36% at 5 nights with observed weather is not a forecast result. No probability is quoted (calibration failed). EAGLE-I ends 2025-12-31, so
 live mode is weather-only. The old Alameda-only headline below ("36% of 11 storm days") is kept
@@ -75,14 +75,17 @@ as history: it used perfect next-day weather and is an upper bound.
 
 ## AI tools used (disclosure)
 
-Claude Code with Anthropic Claude models (Opus for planning and review, Sonnet, and Haiku as the
-coding fallback in the overnight loop in `.overnight/`), and free models through OpenCode
-(DeepSeek V4.1 Flash did some of the code; Inkling 2 Small, GLM 5.3 Flash and MiniMax M3.1 Flash
-were tried or queued and did no work that was used). They wrote or revised most of the code, ran
-experiments, and drafted the PDF text and the video script, under the student's direction. Every
-number is produced by a script in this repository and checked by `src/claims_check.py` and
-`tests/test_pdf_claims.py`. The PDF cites the repository as private and available to judges on
-request.
+Claude Code with Anthropic Claude models. Claude Opus planned, directed and reviewed the work.
+Claude Sonnet sub-agents wrote most of the 2026-12-01 code, analysis and text. Claude Haiku wrote
+the iterations of the overnight loop (22-23 November 2026; `.overnight/run-log.txt` shows every
+free-model attempt in that loop timed out or errored, and Haiku was the quota fallback). DeepSeek
+V4.1 Flash, run through OpenCode, wrote one bug fix (commit `d69ef9e`, the briefing schema-2
+fix; run log in `report/ai_logs/`). Other free OpenCode models (Inkling 2 Small,
+GLM 5.3 Flash, MiniMax M3.1 Flash) were tried and produced no work that was used. The student
+chose the question, data, rules and metrics, directed the work, read the result files and decided
+what each claim could say. Every number is produced by a script in this repository and checked by
+`src/claims_check.py` and `tests/test_pdf_claims.py`. The PDF describes the repository as private
+and shareable read-only with the organizers if asked.
 
 ## Quickstart
 

@@ -480,3 +480,7 @@ Say §0 out loud every morning for a week. Then the §3 list without reading. Th
 counties … wait: using `report/bay_stats.json`, 2024 events by county: alameda 8, contracosta 5,
 santaclara 10, sonoma 10 = 33; 2025: 3/1/8/5 = 17), and what `report/fairtest.json` says.
 If you can do that without notes, you know this project better than the judges will.
+
+**Q71. Is "42% with ten flags" something a planner could have used live?**
+No. The ten days are the year's ten highest scores, ranked after the year ends, with the same rule for every baseline. The fixed-in-advance check (`report/prospective.md`, pre-registered in DECISIONS) takes the alert line from the training years only: four headline counties 22 of 50 (44%, Wilson 31%-58%) on 87 flags vs 21 of 50 after the fact; 16 counties 65 of 177 (37%) on 380 flags vs 60 after the fact. The app's Low/Moderate/High cut-offs are a different line and are not scored.
+

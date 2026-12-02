@@ -1679,4 +1679,16 @@ headline warning k=10 pooled: 9/50 = 18%; Wilson 95% range 10% to 31%
 518-ZIP check: ZIP rows listed 518, devices in listed ZIP rows 79,305
 Alameda top five 2,160 = 22.9% of the 9,447 county total; top ten 3,843 = 41.8% of the 9,194 in listed ZIPs
 
+==============================================================================
+Prospective fixed-in-advance line (report/prospective.json) and warning-day size test (fairtest b5)
+==============================================================================
+headline4 k=10: flags 87, caught 22 of 50 = 44% (Wilson 31% to 58%); after the fact 21 of 50 = 42% on 80 flags
+headline4 k=30: flags 215, caught 29 of 50 = 58% (Wilson 44% to 71%); after the fact 29 of 50 = 58% on 240 flags
+headline4 warning feed (every warning day a flag): 13 of 50 = 26% on 111 flags
+sixteen k=10: flags 380, caught 65 of 177 = 37% (Wilson 30% to 44%); after the fact 60 of 177 = 34% on 320 flags
+sixteen k=30: flags 1040, caught 88 of 177 = 50% (Wilson 42% to 57%); after the fact 85 of 177 = 48% on 960 flags
+sixteen warning feed (every warning day a flag): 26 of 115 = 23% on 234 flags
+b5 2024: warning days 78, warning-day events 11, spearman 0.3403 CI [0.0996, 0.5565], size MAE model 5514 vs warning-day mean 8411
+b5 2025: warning days 33, warning-day events 2, spearman 0.3015 CI [-0.0682, 0.6138], size MAE model 3876 vs warning-day mean 6957
+
 (claims_check done — transcribe with the CHECKED marks into report/claims.md)

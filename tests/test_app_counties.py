@@ -21,13 +21,14 @@ def test_all_16_counties_render_in_demo_mode():
         at.run()
         assert not at.exception, (tag, [e.value for e in at.exception])
         label = CP[tag]["label"]
+        shown = label if label == "measured" else "baseline level — use official alerts"   # display wording
         # county card = the success/warning box that opens with "Label: <label>"
         cards = [e.value for e in list(at.success) + list(at.warning) if e.value.startswith("**Label:")]
         assert len(cards) == 1, (tag, cards)
-        assert cards[0].startswith(f"**Label: {label}"), (tag, cards[0][:80])
+        assert cards[0].startswith(f"**Label: {shown}"), (tag, cards[0][:80])
         if label != "measured":
-            assert "dependable forecast" in cards[0] or "official warning feed" in cards[0]
+            assert "dependable forecast" in cards[0] or "use official alerts" in cards[0]
         df = at.dataframe[0].value                   # overview table: all 16, same labels
         assert len(df) == 16
-        assert df.loc[df["county"] == cfg["name"], "label"].iloc[0] == label
+        assert df.loc[df["county"] == cfg["name"], "label"].iloc[0] == shown
     assert "31 PG&E counties not covered" in [e.label for e in at.expander]

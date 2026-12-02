@@ -375,4 +375,21 @@ _zp = pd.read_csv(REPORT / "zip_priority.csv")["Power_Dependent_Devices_DME"]
 P(f"Alameda top five {int(_zp.head(5).sum()):,} = {_zp.head(5).sum() / 9447 * 100:.1f}% of the 9,447 county total; "
   f"top ten {int(_zp.head(10).sum()):,} = {_zp.head(10).sum() / _zp.sum() * 100:.1f}% of the {int(_zp.sum()):,} in listed ZIPs")
 
+section("Prospective fixed-in-advance line (report/prospective.json) and warning-day size test (fairtest b5)")
+_pj = json.loads((REPORT / "prospective.json").read_text())
+for _sc in ("headline4", "sixteen"):
+    _pp = _pj[_sc]["pooled"]
+    for _k in (10, 30):
+        _x = _pp[f"k{_k}"]
+        P(f"{_sc} k={_k}: flags {_x['flags']}, caught {_x['caught']} of {_pp['events']} = {_x['rate'] * 100:.0f}% "
+          f"(Wilson {_x['wilson'][0] * 100:.0f}% to {_x['wilson'][1] * 100:.0f}%); after the fact {_x['topk_caught']} of "
+          f"{_pp['events']} = {_x['topk_rate'] * 100:.0f}% on {_x['topk_flags']} flags")
+    _w = _pp["warning"]
+    P(f"{_sc} warning feed (every warning day a flag): {_w['caught']} of {_w['events']} = {_w['rate'] * 100:.0f}% on {_w['flags']} flags")
+_b5 = json.loads((REPORT / "fairtest.json").read_text())["b5"]
+for _y in ("2024", "2025"):
+    P(f"b5 {_y}: warning days {_b5[_y]['warning_days']}, warning-day events {_b5[_y]['warning_events']}, spearman "
+      f"{_b5[_y]['spearman']} CI {_b5[_y]['spearman_ci']}, size MAE model {_b5[_y]['size_mae_model']:.0f} vs "
+      f"warning-day mean {_b5[_y]['size_mae_warning_mean']:.0f}")
+
 P("\n(claims_check done — transcribe with the CHECKED marks into report/claims.md)")

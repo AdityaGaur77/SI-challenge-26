@@ -1,0 +1,245 @@
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the briefing file.
+[0m→ [0mRead .work/oc_briefing.md 
+> build · deepseek-v4.1-flash-free
+I'll investigate the repo structure, the briefing code, the log writer, and the data files.
+[0m→ [0mRead src/briefing.py 
+[0m→ [0mRead tests/test_briefing.py 
+[0m→ [0mRead src/daily_log.py 
+[0m✱ [0mGlob "data/live_log/*" [90m3 matches[0m
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead data/live_log/2026-11-12.json 
+[0m→ [0mRead data/live_log/2026-11-14.json 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead data/live_log/2026-11-13.json [90m[limit=60][0m
+[0m$ [0m.venv\Scripts\python.exe -c "import json;d=json.load(open('data/live_log/2026-11-13.json'));print(d['schema']);print(list(d));print(list(d.get('counties',{})));print(d.get('counties',{}).get('alameda',{}))"
+File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+> build · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "tests/*" [90m13 matches[0m
+[0m$ [0m.venv\Scripts\python.exe -c "import json;d=json.load(open('data/live_log/2026-11-13.json'));a=d['counties']['alameda'];print(d['schema'], d['target_date'], a['forecast_gust_kmh'], a['forecast_precip_mm'], a['tmax_c'], a['tmin_c'], a['dry_streak_days'], a['predicted_peak'], a['alert_score'], a['risk_level'], a['risk_scale_holdout'], a['model_pack']['sha256'][:12])"
+File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+> build · deepseek-v4.1-flash-free
+[0m$ [0m.venv\Scripts\python.exe -c "print(1)"
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0m.venv\Scripts\python.exe --version
+Python 3.14.7
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead src/config.py 
+[0m$ [0mdir report
+Volume in drive C is OS
+ Volume Serial Number is 12E3-2930
+
+ Directory of C:\Users\adity\Downloads\Presidential-AI-Challenge\report
+
+11/22/2026  06:35 PM    <DIR>          .
+12/01/2026  05:36 PM    <DIR>          ..
+11/12/2026  11:52 PM            15,549 b2_county_audit.json
+11/13/2026  12:50 AM             8,148 b4_variants.json
+11/13/2026  03:04 AM            11,728 b7.json
+11/13/2026  03:05 AM             5,606 b7.md
+11/11/2026  05:19 PM             1,956 baselines.json
+11/11/2026  12:26 AM             2,745 bay_events.csv
+11/11/2026  12:26 AM             3,529 bay_stats.json
+11/11/2026  10:48 PM            10,857 briefing_2026-11-12.html
+11/11/2026  01:07 AM             8,697 calibration.json
+11/13/2026  03:05 AM            50,568 claims.md
+11/19/2026  06:25 PM            50,758 claims_evidence.txt
+11/11/2026  04:35 PM               728 county_harris_metrics.json
+11/11/2026  12:37 AM             1,411 duration.json
+11/11/2026  02:22 PM             9,212 empower_audit.csv
+11/11/2026  02:22 PM             1,168 empower_audit.json
+11/11/2026  08:36 PM             6,470 explanations.json
+11/12/2026  10:26 PM            63,804 fairtest.json
+11/12/2026  10:27 PM            10,078 fairtest.md
+11/11/2026  10:40 PM           122,777 fig_architecture.png
+11/13/2026  03:06 AM           107,468 fig_b7.png
+11/12/2026  10:26 PM           132,872 fig_fairtest.png
+11/11/2026  10:40 PM            69,313 fig_importance.png
+11/11/2026  01:48 PM            59,432 fig_leadtime.png
+11/11/2026  05:56 PM            55,665 fig_leadtime_real.png
+11/11/2026  10:40 PM            53,979 fig_zip.png
+11/11/2026  01:48 PM             3,428 leadtime.json
+11/10/2026  12:38 AM             1,536 metrics.json
+11/11/2026  06:33 PM             1,141 more_test_years.json
+11/10/2026  08:52 AM             1,395 multi_county.json
+11/11/2026  06:28 PM             3,397 one_model.json
+11/13/2026  12:36 AM             5,765 one_model_16.json
+12/01/2026  05:27 PM           632,928 Outage_Ahead_submission.pdf
+11/13/2026  02:42 AM             3,221 part_c_agenda.md
+11/11/2026  10:31 PM            11,071 pdf-skeleton.md
+11/10/2026  12:38 AM           320,927 pred_vs_actual.png
+11/11/2026  08:27 PM             3,996 psps_head.json
+11/11/2026  05:56 PM             3,440 realforecast.json
+11/11/2026  06:11 PM             1,451 recency.json
+11/11/2026  01:07 AM            57,305 reliability.png
+11/11/2026  10:26 PM             1,765 resource_gap.json
+11/10/2026  05:42 PM           115,377 shot_live.png
+11/10/2026  05:42 PM           147,927 shot_replay.png
+11/10/2026  05:42 PM            92,097 shot_zip.png
+11/11/2026  07:13 PM             1,401 signals.json
+11/22/2026  06:35 PM               969 stress.json
+11/11/2026  10:30 PM             8,518 video-script.md
+11/11/2026  06:06 PM             2,976 weathersplit.json
+11/11/2026  10:24 PM             1,871 zip_priority.csv
+12/01/2026  05:27 PM           100,308 _crop_shot_live.png
+11/11/2026  11:16 PM            75,076 _qa_p1.png
+11/11/2026  11:16 PM           254,708 _qa_p10.png
+11/11/2026  11:16 PM           300,063 _qa_p11.png
+11/11/2026  11:14 PM            30,163 _qa_p12.png
+11/11/2026  11:16 PM           274,602 _qa_p2.png
+11/11/2026  11:16 PM           261,117 _qa_p3.png
+11/11/2026  11:16 PM           227,518 _qa_p4.png
+11/11/2026  11:16 PM           248,414 _qa_p5.png
+11/11/2026  11:16 PM           182,844 _qa_p6.png
+11/11/2026  11:16 PM           181,598 _qa_p7.png
+11/11/2026  11:16 PM           229,549 _qa_p8.png
+11/11/2026  11:16 PM           302,985 _qa_p9.png
+              61 File(s)      4,957,365 bytes
+               2 Dir(s)  407,055,978,496 bytes free
+> build · deepseek-v4.1-flash-free
+Now I understand the mapping. Schema 2 nests per-county entries; the briefing is Alameda's page, so it must read `counties["alameda"]`, where `alert_score` replaces schema 1's `storm_probability` and the forecast fields are flat (`forecast_gust_kmh`, etc.).
+[0m← [0mEdit src/briefing.py
+Index: src/briefing.py
+===================================================================
+--- src/briefing.py
++++ src/briefing.py
+@@ -215,14 +215,21 @@
+     log_file = Path(log_path) if log_path else (logs[-1] if logs else None)
+     if not log_file:
+         raise RuntimeError("no live log found in data/live_log — run daily_log.py first")
+     log = json.loads(log_file.read_text())
++    if "counties" in log:               # schema 2: one entry per county; this page is Alameda's
++        al = log["counties"]["alameda"]
++        wx = dict(gust_kmh=al["forecast_gust_kmh"], precip_mm=al["forecast_precip_mm"],
++                  tmax_c=al["tmax_c"], tmin_c=al["tmin_c"])
++        log = {**log, **al, "storm_probability": al["alert_score"]}
++    else:                               # schema 1: flat fields + forecast_for_target
++        wx = log["forecast_for_target"]
+ 
+     lead = json.loads((REPORT / "leadtime.json").read_text())["leads"]
+     zipy = pd.read_csv(REPORT / "zip_priority.csv")
+     g = add_features(daily_totals(FILES).join(weather_df(), how="inner"))
+     g = g.rename(columns={"target": "actual"})
+-    sim = similar_days(g, log["forecast_for_target"]["gust_kmh"], float(log["dry_streak_days"]), n=3)
++    sim = similar_days(g, wx["gust_kmh"], float(log["dry_streak_days"]), n=3)
+     top5 = [dict(zip=str(z), devices=int(d)) for z, d in
+             zip(zipy["Zip_Code"].astype(str).head(5), zipy["Power_Dependent_Devices_DME"].head(5))]
+ 
+     nearest = []
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit src/briefing.py
+Index: src/briefing.py
+===================================================================
+--- src/briefing.py
++++ src/briefing.py
+@@ -243,12 +243,12 @@
+                 phase=log["phase"], weather_only=bool(log["weather_only"]),
+                 risk_level=log["risk_level"], predicted_peak=float(log["predicted_peak"]),
+                 alert_score=float(log["storm_probability"]),
+                 risk_scale_holdout=[float(v) for v in log["risk_scale_holdout"]],
+-                gust_kmh=float(log["forecast_for_target"]["gust_kmh"]),
+-                precip_mm=float(log["forecast_for_target"]["precip_mm"]),
+-                tmax_c=float(log["forecast_for_target"]["tmax_c"]),
+-                tmin_c=float(log["forecast_for_target"]["tmin_c"]),
++                gust_kmh=float(wx["gust_kmh"]),
++                precip_mm=float(wx["precip_mm"]),
++                tmax_c=float(wx["tmax_c"]),
++                tmin_c=float(wx["tmin_c"]),
+                 dry_streak_days=int(log["dry_streak_days"]),
+                 high_and_dry=bool(log["high_and_dry"]),
+                 top5_zips=top5, similar_days=sim, nearest_sites=nearest,
+                 leadtime=dict(lead1=lead["1"]["pooled"]["model30"],
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit tests/test_briefing.py
+Index: tests/test_briefing.py
+===================================================================
+--- tests/test_briefing.py
++++ tests/test_briefing.py
+@@ -1,5 +1,6 @@
+ """Tests for the 3.4 daily briefing. Hermetic: synthetic data, no network."""
++import json
+ import sys
+ from pathlib import Path
+ 
+ import numpy as np
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit tests/test_briefing.py
+Index: tests/test_briefing.py
+===================================================================
+--- tests/test_briefing.py
++++ tests/test_briefing.py
+@@ -66,4 +66,40 @@
+ def test_render_marks_spanish_pending_native_review():
+     html = br.render(data_dict())
+     assert "SIN REVISIÓN" in html
+     assert "borrador" in html.lower()
++
++
++# --- collect() against the committed live logs (real schema 1 and schema 2 files) ----
++LIVE_LOG = Path(__file__).resolve().parents[1] / "data" / "live_log"
++
++REAL_LOGS = [
++    ("2026-11-12.json", 1, dict(gust_kmh=38.9, precip_mm=0.0, tmax_c=22.6, tmin_c=13.1,
++                                dry_streak_days=9, predicted_peak=1215.0, alert_score=0.0,
++                                risk_level="Moderate", risk_scale_holdout=[764.4, 2125.0])),
++    ("2026-11-13.json", 2, dict(gust_kmh=67.7, precip_mm=42.1, tmax_c=16.5, tmin_c=11.4,
++                                dry_streak_days=0, predicted_peak=1745.5, alert_score=0.0,
++                                risk_level="Moderate", risk_scale_holdout=[764.4, 2125.0])),
++    ("2026-11-14.json", 2, dict(gust_kmh=18.5, precip_mm=0.5, tmax_c=17.8, tmin_c=10.6,
++                                dry_streak_days=1, predicted_peak=1329.0, alert_score=0.0,
++                                risk_level="Moderate", risk_scale_holdout=[764.4, 2125.0])),
++]
++
++
++@pytest.mark.parametrize("name,schema,expected", REAL_LOGS, ids=[r[0] for r in REAL_LOGS])
++def test_collect_reads_committed_live_log(name, schema, expected):
++    path = LIVE_LOG / name
++    if not path.exists():
++        pytest.skip(f"committed live log missing: {path}")
++    raw = json.loads(path.read_text())
++    assert raw["schema"] == f"outage-ahead-live-log/{schema}"   # the test covers both layouts
++    d = br.collect(path)
++    assert d["target_date"] == name.removesuffix(".json")
++    for key, want in expected.items():
++        if isinstance(want, float):
++            assert d[key] == pytest.approx(want), key
++        else:
++            assert d[key] == want, key
++    assert len(d["top5_zips"]) == 5
++    assert len(d["model_pack_short"]) == 12
++    assert d["leadtime"]["n_events"] > 0
++    assert d["similar_days"]
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0m.venv\Scripts\python.exe -m pytest tests/test_briefing.py -q
+.......                                                                  [100%]
+7 passed in 4.09s
+> build · deepseek-v4.1-flash-free
+[0m$ [0m.venv\Scripts\python.exe -m pytest tests -q
+........................................................................ [ 91%]
+.......                                                                  [100%]
+79 passed in 42.84s
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead src/briefing.py [90m[offset=212, limit=50][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite .work/oc_briefing_result.md
+Created file successfully: .work/oc_briefing_result.md
+> build · deepseek-v4.1-flash-free
+Done.
+
+**Fix** (`src/briefing.py`): `collect()` now branches on the log layout. Schema 2 nests per-county entries, so it reads `counties["alameda"]` — the county this briefing describes — and maps `forecast_gust_kmh`/`forecast_precip_mm`/`tmax_c`/`tmin_c` and `alert_score` onto the schema-1 names. Schema 1 still uses `forecast_for_target` exactly as before.
+
+**Tests** (`tests/test_briefing.py`): a parametrized test loads the real committed schema-1 file (2026-11-12) and both schema-2 files (2026-11-13, 2026-11-14), asserts the file's own `schema` string so both layouts are genuinely covered, calls `collect()`, and checks the expected weather, peak, alert-score, risk, top-5 ZIP, model-pack, lead-time, and similar-day fields. Missing files skip cleanly.
+
+**Results**: `tests/test_briefing.py` 7 passed; full suite 79 passed. Summary written to `.work/oc_briefing_result.md`.
