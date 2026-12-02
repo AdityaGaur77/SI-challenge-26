@@ -3,6 +3,23 @@
 Per WIN_PLAN.md rule 7. Newest at top. This file records choices and their evidence; STATUS.md
 records work state. Every new model idea gets a tested-and-kept or tested-and-failed line here.
 
+## 2026-12-01 (later) — PRE-REGISTERED: a threshold fixed in advance (prospective check)
+
+Written before this analysis is run. Audit 2 (M5) found that the "ten days" budget is the
+year's top ten scores ranked after the year ends; a real user cannot do that. This adds a check
+that a family or county could actually run. It does not replace the headline.
+
+- **Rule:** for each test year and county, the alert line is fixed using ONLY that fold's
+  training years: the score of the 10th-highest day per training year, averaged over the
+  training years (same model, same as-issued test rows as the headline / county packs). In the
+  test year every day whose score is at or above that line is flagged, in date order, with no
+  look-ahead. Same for k=30 (30th-highest).
+- **Report, for the four headline counties and for all 16:** flags actually used per year (it
+  can be more or less than k), big days caught, catch rate, and the same for the warning feed
+  (which is already prospective). Also the after-the-fact top-k number beside it.
+- **Wording rule:** the PDF must say plainly that the headline budget is ranked after the year,
+  and give this prospective number next to it, whatever it is.
+
 ## 2026-12-01 — PRE-REGISTERED: product coverage expands from 4 to the 16 B2 counties
 
 Written before any per-county number for the product is computed or looked at.
