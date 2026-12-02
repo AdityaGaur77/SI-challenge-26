@@ -302,4 +302,62 @@ om = json.loads((REPORT / "one_model_16.json").read_text())
 for k, v in om["pooled"].items():
     P(f"  {k:24s} events {v['events']:3d} · catch10 {v['catch10']:.3f} · catch30 {v['catch30']:.3f}")
 
+# ---------------------------------------------------------------- PDF headline + B7 + 16 counties + where
+section("PDF headline: fairtest.json curves pooled over 2024+2025 (four counties), every method")
+for k in ("10", "30"):
+    for m in ft_["curves"]["2024"]:
+        cs = [ft_["curves"][y][m][k] for y in ("2024", "2025")]
+        ev = sum(c["events"] for c in cs)
+        ca = sum(c["caught"] for c in cs)
+        fl = sum(c["flags"] for c in cs)
+        P(f"  k={k} {m:24s} {ca}/{ev} = {ca / ev * 100:.0f}%  flags {fl}")
+
+section("PDF B7: report/b7.json both_years_k30 (12 unseen counties)")
+b7 = json.loads((REPORT / "b7.json").read_text())
+for m, v in b7["both_years_k30"].items():
+    if isinstance(v, dict) and "catch" in v:
+        P(f"  {m:28s} n_events {v['n_events']} catch {v['catch'] * 100:.1f}% CI {v['ci']}")
+    elif isinstance(v, dict):
+        P(f"  {m:28s} diff {v['diff'] * 100:.1f} points CI {v['ci']} mcnemar {v['mcnemar']}")
+
+section("PDF 16-county table: report/county_packs.json (uniform as-issued test, 2024+2025)")
+pk = json.loads((REPORT / "county_packs.json").read_text())
+P(f"min_events {pk['min_events']}  threshold {pk['threshold']}")
+for t, c in pk["counties"].items():
+    P(f"  {t:13s} events {c['events']:2d} | k10 {c['model10']['caught']}/{c['events']} = "
+      f"{c['model10']['catch'] * 100:.1f}% | k30 {c['model30']['caught']}/{c['events']} = "
+      f"{c['model30']['catch'] * 100:.1f}% | persist30 {c['persistence30']['catch'] * 100:.1f}% | {c['label']}")
+nm = sum(c["label"] == "measured" for c in pk["counties"].values())
+P(f"measured {nm}, baseline level {len(pk['counties']) - nm}")
+for key in ("model10", "model30", "persistence10", "persistence30", "warning10", "warning30"):
+    ca = sum(pk["counties"][t][key]["caught"] for t in ("alameda", "contracosta", "santaclara", "sonoma"))
+    ev = sum(pk["counties"][t]["events"] for t in ("alameda", "contracosta", "santaclara", "sonoma"))
+    P(f"  four-county pooled uniform {key}: {ca}/{ev} = {ca / ev * 100:.0f}%")
+cc = pk["crosscheck"]
+P(f"  12 new counties: {cc['new12_caught']}/{cc['new12_events']} = {cc['new12_catch'] * 100:.0f}%")
+au = json.loads((REPORT / "b2_county_audit.json").read_text())
+sk = [v["events_2024_2025"] for t, v in au["counties"].items() if t not in au["included"]]
+P(f"  PG&E counties {len(au['counties'])}, covered {au['included_count']}, not covered {len(sk)}, "
+  f"max events among not covered {max(sk)}")
+
+section("PDF where half: report/where/summary.json (16 counties)")
+wh = json.loads((REPORT / "where" / "summary.json").read_text())
+for t, v in wh.items():
+    P(f"  {t:13s} devices {v['empower_total_devices']} zip rows {v['zip_count']} top10 {v['top10_share_pct']}%")
+P(f"  total devices {sum(v['empower_total_devices'] for v in wh.values())}  "
+  f"total zip rows {sum(v['zip_count'] for v in wh.values())}  counties {len(wh)}")
+
+section("PDF numbers that needed their own source line (Safety, p6 daily log, ZIP chart caption)")
+_z5 = pd.read_csv(PROC / "empower_zip.csv").drop_duplicates("Zip_Code")["Power_Dependent_Devices_DME"]
+P(f"five largest Alameda ZIPs, device sum: {int(_z5.sort_values(ascending=False).head(5).sum()):,}")
+_tr = {}
+for _f in sorted((Path(__file__).resolve().parents[1] / "data" / "truth").glob("2026-11-13.json")):
+    for _snap in json.loads(_f.read_text()):
+        for _c, _v in _snap["counties"].items():
+            _tr[_c] = max(_tr.get(_c, 0), _v["customers"])
+P(f"2026-11-13 Cal OES same-day peak customers by county (data/truth): {_tr}")
+import bay_stats  # noqa: E402  (module-level NEAR_MISS constant only)
+P(f"near-miss threshold (bay_stats.NEAR_MISS): {bay_stats.NEAR_MISS:,} customers")
+P(f"Open-Meteo weather pull starts: {min(__import__('config').YEARS)} (config.YEARS, src/pull.py)")
+
 P("\n(claims_check done — transcribe with the CHECKED marks into report/claims.md)")

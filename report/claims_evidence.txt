@@ -1575,4 +1575,100 @@ event days 2024+2025 by county: {'alameda': 11, 'alpine': 0, 'amador': 2, 'butte
   both_new12_clean         events 127 · catch10 0.362 · catch30 0.473
   both_all4                events  50 · catch10 0.440 · catch30 0.600
 
+==============================================================================
+PDF headline: fairtest.json curves pooled over 2024+2025 (four counties), every method
+==============================================================================
+  k=10 model                    21/50 = 42%  flags 80
+  k=10 warning                  9/50 = 18%  flags 73
+  k=10 gust                     16/50 = 32%  flags 80
+  k=10 logistic                 20/50 = 40%  flags 80
+  k=10 persistence              17/50 = 34%  flags 80
+  k=10 climatology              0/50 = 0%  flags 80
+  k=10 pair_warning_then_model  11/50 = 22%  flags 80
+  k=30 model                    29/50 = 58%  flags 240
+  k=30 warning                  13/50 = 26%  flags 111
+  k=30 gust                     26/50 = 52%  flags 240
+  k=30 logistic                 26/50 = 52%  flags 240
+  k=30 persistence              19/50 = 38%  flags 240
+  k=30 climatology              2/50 = 4%  flags 240
+  k=30 pair_warning_then_model  30/50 = 60%  flags 240
+
+==============================================================================
+PDF B7: report/b7.json both_years_k30 (12 unseen counties)
+==============================================================================
+  loco                         n_events 127 catch 45.7% CI [0.3701, 0.5433]
+  per_county_model             n_events 127 catch 46.5% CI [0.378, 0.5512]
+  warning                      n_events 127 catch 10.2% CI [0.0551, 0.1575]
+  gust                         n_events 127 catch 32.3% CI [0.2441, 0.4094]
+  logistic                     n_events 127 catch 37.0% CI [0.2835, 0.4567]
+  persistence                  n_events 127 catch 38.6% CI [0.2992, 0.4646]
+  climatology                  n_events 127 catch 7.1% CI [0.0315, 0.1181]
+  loco_vs_logistic             diff 8.7 points CI [0.0079, 0.1654] mcnemar {'model_only': 19, 'baseline_only': 8, 'p': 0.0522}
+  loco_vs_warning              diff 35.4 points CI [0.2598, 0.4488] mcnemar {'model_only': 49, 'baseline_only': 4, 'p': 0.0}
+  per_county_model_vs_logistic diff 9.4 points CI [0.0236, 0.1654] mcnemar {'model_only': 18, 'baseline_only': 6, 'p': 0.0227}
+  per_county_model_vs_warning  diff 36.2 points CI [0.2677, 0.4567] mcnemar {'model_only': 49, 'baseline_only': 3, 'p': 0.0}
+  logistic_vs_warning          diff 26.8 points CI [0.1732, 0.3622] mcnemar {'model_only': 40, 'baseline_only': 6, 'p': 0.0}
+  warning_vs_logistic          diff -26.8 points CI [-0.3622, -0.1732] mcnemar {'model_only': 6, 'baseline_only': 40, 'p': 0.0}
+  gust_vs_logistic             diff -4.7 points CI [-0.1417, 0.0472] mcnemar {'model_only': 16, 'baseline_only': 22, 'p': 0.4177}
+  gust_vs_warning              diff 22.1 points CI [0.126, 0.315] mcnemar {'model_only': 35, 'baseline_only': 7, 'p': 0.0}
+
+==============================================================================
+PDF 16-county table: report/county_packs.json (uniform as-issued test, 2024+2025)
+==============================================================================
+min_events 8  threshold 10000
+  alameda       events 11 | k10 3/11 = 27.3% | k30 3/11 = 27.3% | persist30 27.3% | baseline level — rely on the official warning feed
+  contracosta   events  6 | k10 2/6 = 33.3% | k30 4/6 = 66.7% | persist30 33.3% | baseline level — rely on the official warning feed
+  kern          events  7 | k10 0/7 = 0.0% | k30 1/7 = 14.3% | persist30 57.1% | baseline level — rely on the official warning feed
+  marin         events  7 | k10 4/7 = 57.1% | k30 5/7 = 71.4% | persist30 42.9% | baseline level — rely on the official warning feed
+  monterey      events 17 | k10 10/17 = 58.8% | k30 11/17 = 64.7% | persist30 64.7% | baseline level — rely on the official warning feed
+  nevada        events  5 | k10 0/5 = 0.0% | k30 2/5 = 40.0% | persist30 20.0% | baseline level — rely on the official warning feed
+  placer        events  4 | k10 0/4 = 0.0% | k30 1/4 = 25.0% | persist30 50.0% | baseline level — rely on the official warning feed
+  plumas        events  6 | k10 0/6 = 0.0% | k30 2/6 = 33.3% | persist30 50.0% | baseline level — rely on the official warning feed
+  sacramento    events 26 | k10 8/26 = 30.8% | k30 9/26 = 34.6% | persist30 19.2% | measured
+  sanfrancisco  events 11 | k10 2/11 = 18.2% | k30 3/11 = 27.3% | persist30 36.4% | baseline level — rely on the official warning feed
+  sanjoaquin    events  8 | k10 2/8 = 25.0% | k30 3/8 = 37.5% | persist30 37.5% | baseline level — rely on the official warning feed
+  sanmateo      events 15 | k10 6/15 = 40.0% | k30 10/15 = 66.7% | persist30 40.0% | measured
+  santaclara    events 18 | k10 9/18 = 50.0% | k30 12/18 = 66.7% | persist30 44.4% | measured
+  santacruz     events 15 | k10 7/15 = 46.7% | k30 8/15 = 53.3% | persist30 40.0% | measured
+  solano        events  6 | k10 2/6 = 33.3% | k30 4/6 = 66.7% | persist30 16.7% | baseline level — rely on the official warning feed
+  sonoma        events 15 | k10 5/15 = 33.3% | k30 7/15 = 46.7% | persist30 40.0% | measured
+measured 5, baseline level 11
+  four-county pooled uniform model10: 19/50 = 38%
+  four-county pooled uniform model30: 26/50 = 52%
+  four-county pooled uniform persistence10: 17/50 = 34%
+  four-county pooled uniform persistence30: 19/50 = 38%
+  four-county pooled uniform warning10: 9/50 = 18%
+  four-county pooled uniform warning30: 13/50 = 26%
+  12 new counties: 59/127 = 46%
+  PG&E counties 47, covered 16, not covered 31, max events among not covered 4
+
+==============================================================================
+PDF where half: report/where/summary.json (16 counties)
+==============================================================================
+  alameda       devices 9447 zip rows 48 top10 41.8%
+  contracosta   devices 8116 zip rows 43 top10 49.4%
+  kern          devices 7708 zip rows 47 top10 67.1%
+  marin         devices 1654 zip rows 29 top10 80.9%
+  monterey      devices 2228 zip rows 29 top10 75.3%
+  nevada        devices 1138 zip rows 10 top10 100.0%
+  placer        devices 4024 zip rows 29 top10 85.9%
+  plumas        devices 406 zip rows 17 top10 89.5%
+  sacramento    devices 13246 zip rows 54 top10 40.8%
+  sanfrancisco  devices 4139 zip rows 30 top10 64.9%
+  sanjoaquin    devices 5051 zip rows 31 top10 63.4%
+  sanmateo      devices 3926 zip rows 29 top10 62.7%
+  santaclara    devices 8973 zip rows 59 top10 33.4%
+  santacruz     devices 1843 zip rows 15 top10 91.2%
+  solano        devices 3916 zip rows 13 top10 99.4%
+  sonoma        devices 4037 zip rows 35 top10 74.8%
+  total devices 79852  total zip rows 518  counties 16
+
+==============================================================================
+PDF numbers that needed their own source line (Safety, p6 daily log, ZIP chart caption)
+==============================================================================
+five largest Alameda ZIPs, device sum: 2,160
+2026-11-13 Cal OES same-day peak customers by county (data/truth): {'alameda': 30, 'contracosta': 18, 'santaclara': 241, 'sonoma': 21}
+near-miss threshold (bay_stats.NEAR_MISS): 5,000 customers
+Open-Meteo weather pull starts: 2014 (config.YEARS, src/pull.py)
+
 (claims_check done — transcribe with the CHECKED marks into report/claims.md)

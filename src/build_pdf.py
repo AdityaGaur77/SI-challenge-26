@@ -21,6 +21,8 @@ from reportlab.lib.units import inch
 from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
+import json
+
 from config import REPORT
 
 OUT = REPORT / "Outage_Ahead_submission.pdf"
@@ -49,6 +51,28 @@ SMALL = ParagraphStyle("small", fontName="Times-Roman", fontSize=12, leading=14,
                        alignment=TA_CENTER, textColor=(0.25, 0.25, 0.25))
 
 styles = getSampleStyleSheet()
+
+# 16-county coverage: every number below is read from committed JSON at build time.
+PACKS = json.loads((REPORT / "county_packs.json").read_text(encoding="utf-8"))
+WHERE = json.loads((REPORT / "where" / "summary.json").read_text(encoding="utf-8"))
+AUDIT = json.loads((REPORT / "b2_county_audit.json").read_text(encoding="utf-8"))
+CTY = PACKS["counties"]
+FOUR = ["alameda", "contracosta", "santaclara", "sonoma"]
+N_CTY = len(CTY)
+N_MEASURED = sum(c["label"] == "measured" for c in CTY.values())
+N_BASE = N_CTY - N_MEASURED
+N_PG = len(AUDIT["counties"])
+N_SKIP = N_PG - AUDIT["included_count"]
+SKIP_MAX = max(v["events_2024_2025"] for t, v in AUDIT["counties"].items()
+               if t not in AUDIT["included"])
+
+
+def pct(x):
+    return f"{round(x * 100)}%"
+
+
+def four(key):
+    return sum(CTY[t][key]["caught"] for t in FOUR), sum(CTY[t]["events"] for t in FOUR)
 
 
 def P(t, s=BODY):
@@ -264,6 +288,66 @@ story.append(P(
     "Clara and 30 in Alameda, so the model was right and the simple rule was wrong. The logs and "
     "the scores are in the repo, including the quiet days."))
 
+# ---------------------------------------------------------------- 16 counties
+_name = {t: WHERE[t]["name"] for t in CTY}
+_rows = [[cell("County", True), cell("Events", True), cell("k=10", True), cell("k=30", True),
+          cell("Persist. k=30", True), cell("Label", True)]]
+for t, c in sorted(CTY.items(), key=lambda kv: _name[kv[0]]):
+    _rows.append([cell(_name[t]), cell(str(c["events"])),
+                  cell(f"{pct(c['model10']['catch'])} ({c['model10']['caught']})"),
+                  cell(f"{pct(c['model30']['catch'])} ({c['model30']['caught']})"),
+                  cell(pct(c["persistence30"]["catch"])),
+                  cell("measured" if c["label"] == "measured" else "baseline level")])
+_f10, _fn = four("model10")
+_f30, _ = four("model30")
+_p10, _ = four("persistence10")
+_w10, _ = four("warning10")
+_cc = PACKS["crosscheck"]
+_dev = sum(v["empower_total_devices"] for v in WHERE.values())
+_zips = sum(v["zip_count"] for v in WHERE.values())
+_alm = CTY["alameda"]
+
+story.append(P("Sixteen counties, one uniform test", H2))
+story.append(P(
+    f"The headline above is four counties. After it was frozen I widened coverage to {N_CTY} "
+    f"counties under a rule I wrote down first (DECISIONS, 1 December 2026): the {N_CTY} of "
+    f"{N_PG} PG&amp;E counties that passed my earlier event-count screen, with no county added or "
+    f"dropped for its result. Each county gets the same frozen design fitted on its own earlier "
+    f"years, scored on 2024 and 2025 with the forecast as it was issued the day before. A county "
+    f"is labelled <b>baseline level</b> if its 30-day catch is not above persistence or it has "
+    f"fewer than {PACKS['min_events']} held-out events, and the app then tells the planner to rely on the "
+    f"official warning feed. Result: <b>{N_MEASURED} measured, {N_BASE} baseline level</b>."))
+_t16 = Table(_rows, colWidths=[1.45 * inch, 0.75 * inch, 1.0 * inch, 1.0 * inch, 1.35 * inch,
+                               1.45 * inch], repeatRows=1)
+_t16.setStyle(TableStyle([
+    ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"), ("FONTNAME", (0, 1), (-1, -1), "Times-Roman"),
+    ("FONTSIZE", (0, 0), (-1, -1), 12), ("LEADING", (0, 0), (-1, -1), 14),
+    ("GRID", (0, 0), (-1, -1), 0.4, (0.6, 0.6, 0.6)),
+    ("BACKGROUND", (0, 0), (-1, 0), (0.92, 0.94, 0.98)),
+    ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+]))
+story.append(KeepTogether([_t16, P(
+    "Events are held-out days above 10,000 customers. The k=10 and k=30 columns are the share "
+    "caught with a 10-day and a 30-day budget, with the number caught in brackets. A county "
+    "can be baseline level on either rule: Marin beats persistence but has "
+    f"{CTY['marin']['events']} events.", CAP)]))
+story.append(P(
+    f"<b>My own county did not pass.</b> Alameda is baseline level: the model catches "
+    f"{_alm['model30']['caught']} of {_alm['events']} big days, and so does persistence, a tie. That "
+    f"differs from the four-county headline because the headline used a hand-built "
+    f"three-station weather point per county, while this test uses the one weather point inside "
+    f"each county. Under this uniform setup the same four counties pooled give "
+    f"{pct(_f10 / _fn)} at ten days ({_f10} of {_fn}), against {pct(_p10 / _fn)} for persistence "
+    f"and {pct(_w10 / _fn)} for the warning feed. That is below 42%, and the headline stays at "
+    f"42% because it was fixed before this test. The {N_CTY - len(FOUR)} counties outside the "
+    f"headline reproduce the earlier transfer result: {_cc['new12_caught']} of "
+    f"{_cc['new12_events']} big days ({pct(_cc['new12_catch'])}). The other {N_SKIP} PG&amp;E "
+    f"counties are not covered: each had {SKIP_MAX} or fewer big days in 2024 and 2025, too few "
+    f"to measure, so the app says so instead of guessing. The where half now covers all "
+    f"{len(WHERE)} counties: {_dev:,} powered-equipment devices in {_zips} ZIP rows, each with "
+    f"the nearest library and fire station."))
+
 # ---------------------------------------------------------------- p7 research
 story.append(P("Research and why the alternatives fail", H1))
 work = Table([
@@ -364,7 +448,7 @@ story.append(P(
     "one; the table is labelled measured demand and never mixed with the model. Reading the score "
     "as a probability is the second; calibration failed, so the vocabulary changed. Using the "
     "list to deprioritise anyone is the third; it ranks where to check first, not who deserves "
-    "service. Using it outside its counties is the fourth; the four-county and twelve-county "
+    "service. Using it outside its counties is the fourth; the four-county and sixteen-county "
     "tests are documented, and a new county needs its own fold before it ships. These map onto "
     "the NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1, January 2023): GOVERN in "
     "the written use rules, MAP in the bias audit, MEASURE in held-out scoring against five "
@@ -392,7 +476,9 @@ story.append(P(
     "contains. Held-out scores use era-anchored folds with a bootstrap interval and a McNemar "
     "test against each baseline. A stress battery feeds the pipeline broken inputs (missing days, "
     "duplicated rows, a frozen archive, a county with no events) and asserts that it fails loudly "
-    "instead of guessing. Two features failed their gate and were removed rather than shipped."))
+    "instead of guessing. Two features failed their gate and were removed rather than shipped. I used AI coding "
+    "assistants (Claude and DeepSeek V4.1 Flash through OpenCode) to write code, run experiments "
+    "and draft text under my direction, which is why the automatic checks matter."))
 story.append(P(
     "<b>The hardest part</b> was not the model. It was accepting that the heavier model I had "
     "already built did not earn its place, and then putting it in a table where it loses to a "
@@ -406,8 +492,8 @@ story.append(P(
     "<b>With three more weeks</b> I would do three things, in this order. Add PSPS events as "
     "their own label instead of letting them hide inside weather, since a deliberate shutoff is "
     "the one outage a planner can see coming and the model currently treats it as a weather "
-    "failure. Extend the as-issued-forecast test from Alameda to all sixteen counties, because "
-    "that is the number a planner gets on a real evening. Then run the quiet pilot: hand the list "
+    "failure. Fix the weather point so the four-county headline and the sixteen-county test agree, "
+    "because Alameda reads differently under each. Then run the quiet pilot: hand the list "
     "to one county OES for a storm season and ask what it would have to say to earn a place in "
     "the shift briefing."))
 story.append(P(
@@ -427,6 +513,8 @@ trace = Table([
     [cell("42% against 18% at a ten-day budget"), cell("report/fairtest.json, curves")],
     [cell("46% of 127 big days on 12 unseen counties"), cell("report/b7.json, both_years_k30")],
     [cell("8.7 points over logistic, p = 0.052"), cell("report/b7.json, loco_vs_logistic")],
+    [cell("Sixteen-county table and the uniform four-county numbers"), cell("report/county_packs.json")],
+    [cell("Devices and ZIP rows for the sixteen counties"), cell("report/where/summary.json")],
     [cell("Size correlation 0.34, error 5,514 against 8,411"), cell("report/fairtest.json, b5")],
     [cell("Lead-time decay from 1 to 5 nights"), cell("report/leadtime.json")],
     [cell("27% and 18% with the as-issued forecast"), cell("report/realforecast.json")],
@@ -476,9 +564,10 @@ refs = [
     "Overpass API.",
     "Iowa Environmental Mesonet VTEC archive (mesonet.agron.iastate.edu) for past warning "
     "polygons; California Public Utilities Commission PSPS event data.",
-    "AI tools: OpenCode (DeepSeek V4.1 Flash) assisted with code, experiments and drafting under "
-    "my direction; every number is generated by the repository scripts and checked with "
-    "src/claims_check.py. Software: Python 3.14, pandas, NumPy, scikit-learn, Streamlit, "
+    "AI tools: AI coding assistants were used heavily, Claude (Anthropic) and free models "
+    "through OpenCode (DeepSeek V4.1 Flash), to write code, run experiments and draft text under "
+    "my direction. Every number is produced by repository scripts and checked automatically "
+    "(src/claims_check.py and tests/test_pdf_claims.py). Software: Python 3.14, pandas, NumPy, scikit-learn, Streamlit, "
     "ReportLab.",
 ]
 for i, r in enumerate(refs, 1):

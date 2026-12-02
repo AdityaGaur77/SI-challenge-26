@@ -89,6 +89,15 @@ hedge, documented approximation · **OK-QUAL** = qualitative, supported by resea
 | A52 | Next steps | 5 concrete next steps (emPOWER refresh, PSPS signal, 9 counties, archived-real-forecast re-test, OES pilot) | plan items 2.x/3.x | OK-QUAL |
 | A53 | References | 10 references, all real; cited from research/raw | research/raw files | CHECKED except ↓ |
 | A54 | Ref #10 | Repository "github/Outage-Ahead" publicly cited | repo-publicity decision not yet made | **FLAG — user task (decide public repo; if private, reword ref)** |
+| A55 | Solution, 16 counties | Coverage grew 4 -> 16 counties under the DECISIONS 2026-12-01 rule (16 of 47 PG&E counties, none added or dropped for its result); 5 measured, 11 baseline level | `claims_evidence.txt` §PDF 16-county table (`county_packs.json`, `b2_county_audit.json`); table rows read from the JSON at build time | CHECKED |
+| A56 | Solution, 16 counties | Alameda is baseline level: 3 of 11 at k=10 and k=30, ties persistence (3 of 11); the difference from the 4-county headline is the weather point (hand-built tripod vs county internal point) | §PDF 16-county table; `county_packs.md` cross-check note | CHECKED (explanation per county_packs.md) |
+| A57 | Solution, 16 counties | Four counties pooled under the uniform setup, k=10: 19/50 = 38% (persistence 17/50 = 34%, warning 9/50 = 18%); k=30 not quoted. Headline stays 42% vs 18% | §PDF 16-county table, "four-county pooled uniform" lines; §PDF headline for 42%/18% | CHECKED |
+| A58 | Solution, 16 counties | The 12 counties outside the headline: 59 of 127 = 46%, reproduces B7 | `county_packs.json` crosscheck; §PDF B7 (`b7.json` both_years_k30 per_county_model 46.5%) | CHECKED |
+| A59 | Solution, 16 counties | 31 PG&E counties not covered, each with 4 or fewer big days in 2024-25 | §PDF 16-county table, last line (`b2_county_audit.json`) | CHECKED |
+| A60 | Solution, 16 counties | Where half covers 16 counties: 79,852 devices, 518 ZIP rows | §PDF where half (`report/where/summary.json`) | CHECKED |
+| A61 | Learning, References | AI disclosure: Claude (Anthropic) and free models via OpenCode (DeepSeek V4.1 Flash) used heavily to write code, run experiments and draft text under the student's direction; numbers checked by `claims_check.py` and `tests/test_pdf_claims.py` | process fact; `tests/test_pdf_claims.py` | OK-QUAL |
+| A62 | Solution headline | 42% (21/50) and 18% (9/50) at 10 days, flags 80 vs 73; all table-p4 rows | §PDF headline (fairtest.json curves pooled 2024+2025) | CHECKED |
+| A63 | Automatic | Every percentage and every integer >= 10 in the built PDF traces to `claims_evidence.txt` or a sourced allow-list | `tests/test_pdf_claims.py` | CHECKED (automatic) |
 
 ## Table B — Video script (`report/video-script.md`)
 
