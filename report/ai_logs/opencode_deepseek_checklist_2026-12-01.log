@@ -1,0 +1,604 @@
+
+> build · deepseek/deepseek-v4.1-flash-1017-free
+I'll read the checklist file first.
+→ Read .work/oc_checklist.md 
+> build · deepseek/deepseek-v4.1-flash-1017-free
+→ Read README.md 
+$ ls && echo "---" && ls src report tests 2>nul
+DATA_CARD.md
+DECISIONS.md
+HOSTED_DEMO.md
+IDEAS.md
+LICENSE
+MEMORY.md
+MODEL_CARD.md
+README.md
+REPRODUCE.md
+STATUS.md
+STUDY_GUIDE.md
+SUBMISSION_CHECKLIST.md
+WIN_PLAN.md
+_commit_msg.txt
+data
+outreach
+report
+requirements.txt
+research
+run_all.bat
+src
+tests
+tools
+\"---\" 
+report:
+Outage_Ahead_submission.pdf
+_qa_p1.png
+_qa_p10.png
+_qa_p11.png
+_qa_p12.png
+_qa_p13.png
+_qa_p2.png
+_qa_p3.png
+_qa_p4.png
+_qa_p5.png
+_qa_p6.png
+_qa_p7.png
+_qa_p8.png
+_qa_p9.png
+ai_logs
+b2_county_audit.json
+b4_variants.json
+b7.json
+b7.md
+baselines.json
+bay_events.csv
+bay_stats.json
+briefing_2026-11-12.html
+calibration.json
+claims.md
+claims_evidence.txt
+county_harris_metrics.json
+county_packs.json
+county_packs.md
+duration.json
+empower_audit.csv
+empower_audit.json
+explanations.json
+fairtest.json
+fairtest.md
+fig_architecture.png
+fig_b7.png
+fig_county_map.png
+fig_fairtest.png
+fig_fairtest_pdf.png
+fig_importance.png
+fig_leadtime.png
+fig_leadtime_real.png
+fig_zip.png
+leadtime.json
+metrics.json
+more_test_years.json
+multi_county.json
+one_model.json
+one_model_16.json
+part_c_agenda.md
+pdf-skeleton.md
+pred_vs_actual.png
+prospective.json
+prospective.md
+psps_head.json
+realforecast.json
+recency.json
+reliability.png
+resource_gap.json
+shot_overview.png
+shot_replay.png
+shot_zip.png
+signals.json
+stress.json
+video-script.md
+weathersplit.json
+where
+zip_priority.csv
+
+src:
+__pycache__
+app.py
+audit.py
+audit2.py
+b2_extract.py
+b2_loco.py
+b2_weather.py
+b4_variants.py
+b7_compare.py
+b7_weather.py
+baselines.py
+bay_stats.py
+briefing.py
+build_pdf.py
+calibration.py
+claims_check.py
+config.py
+county_packs.py
+daily_log.py
+duration.py
+empower_audit.py
+events.py
+explain.py
+fairtest.py
+figures.py
+final_check.py
+fix_home_zip.py
+gap_map.py
+leadtime.py
+model.pkl
+model.py
+more_test_years.py
+multi_county.py
+net.py
+one_model.py
+packs
+prospective.py
+psps_head.py
+pull.py
+pull_where.py
+qa_pdf.py
+rankopts.py
+realforecast.py
+recency.py
+replay_alameda_2024.pkl
+replay_alameda_2025.pkl
+replay_contracosta_2024.pkl
+replay_contracosta_2025.pkl
+replay_packs.py
+replay_santaclara_2024.pkl
+replay_santaclara_2025.pkl
+replay_sonoma_2024.pkl
+replay_sonoma_2025.pkl
+run_county.py
+shots.py
+signals.py
+stress.py
+weathersplit.py
+
+tests:
+__pycache__
+test_app_counties.py
+test_baselines.py
+test_briefing.py
+test_calibration.py
+test_core.py
+test_county_packs.py
+test_daily_log.py
+test_duration.py
+test_empower_audit.py
+test_fairtest.py
+test_leadtime.py
+test_live_row.py
+test_net.py
+test_pdf_claims.py
+test_prospective.py
+test_pull_where.py
+test_realforecast.py
+test_run_county.py
+> build · deepseek/deepseek-v4.1-flash-1017-free
+✱ Grep "COUNTIES16" in src/config.py · 2 matches
+$ ls report\where | head -60
+alameda_gap.csv
+alameda_zip_priority.csv
+contracosta_gap.csv
+contracosta_zip_priority.csv
+kern_gap.csv
+kern_zip_priority.csv
+marin_gap.csv
+marin_zip_priority.csv
+monterey_gap.csv
+monterey_zip_priority.csv
+nevada_gap.csv
+nevada_zip_priority.csv
+placer_gap.csv
+placer_zip_priority.csv
+plumas_gap.csv
+plumas_zip_priority.csv
+sacramento_gap.csv
+sacramento_zip_priority.csv
+sanfrancisco_gap.csv
+sanfrancisco_zip_priority.csv
+sanjoaquin_gap.csv
+sanjoaquin_zip_priority.csv
+sanmateo_gap.csv
+sanmateo_zip_priority.csv
+santaclara_gap.csv
+santaclara_zip_priority.csv
+santacruz_gap.csv
+santacruz_zip_priority.csv
+solano_gap.csv
+solano_zip_priority.csv
+sonoma_gap.csv
+sonoma_zip_priority.csv
+summary.json
+> build · deepseek/deepseek-v4.1-flash-1017-free
+→ Read src/config.py [limit=50]
+$ type report\where\alameda_gap.csv && echo ---- && type report\where\alameda_zip_priority.csv
+zip,devices,lat,lon,library,library_km,fire_station,fire_station_km
+94587,473,37.59,-122.0752,Union City Library,4.2,Alameda County Fire Station 32,0.3
+94544,456,37.6335,-122.0568,George Weekes Branch Hayward Public Library,1.9,Hayward Fire Station Number 7,0.7
+94541,424,37.6738,-122.0878,Hayward Public Library,0.5,Hayward Fire Station Number 1,0.6
+94501,404,37.7747,-122.2781,West End Branch - Alameda Free Library,0.5,Alameda Fire Station 2,0.2
+94577,403,37.7167,-122.1693,San Leandro Community Library,1.7,City of San Leandro Fire Station 10,1.4
+---- 
+rank,Zip_Code,Medicare_Benes,Power_Dependent_Devices_DME,share_pct,cum_pct
+1,94587,13943,473,5.14,5.1
+2,94544,11851,456,4.96,10.1
+3,94541,9954,424,4.61,14.7
+4,94501,12480,404,4.39,19.1
+5,94577,11434,403,4.38,23.5
+6,94536,10601,399,4.34,27.8
+7,94550,9841,330,3.59,31.4
+8,94605,7739,326,3.55,35.0
+9,94538,8642,315,3.43,38.4
+10,94560,7809,313,3.4,41.8
+11,94546,9070,298,3.24,45.0
+12,94539,10137,278,3.02,48.1
+13,94566,8472,247,2.69,50.7
+14,94611,8956,241,2.62,53.4
+15,94601,6350,239,2.6,56.0
+16,94545,6367,236,2.57,58.5
+17,94568,7347,230,2.5,61.0
+18,94578,6384,224,2.44,63.5
+19,94603,4188,211,2.29,65.8
+20,94551,6398,202,2.2,68.0
+21,94580,5648,193,2.1,70.1
+22,94608,4277,179,1.95,72.0
+23,94602,6168,173,1.88,73.9
+24,94621,3727,171,1.86,75.8
+25,94606,5841,169,1.84,77.6
+26,94579,5092,166,1.81,79.4
+27,94555,5303,159,1.73,81.1
+28,94619,4882,152,1.65,82.8
+29,94607,4275,151,1.64,84.4
+30,94610,5499,145,1.58,86.0
+31,94703,3666,120,1.31,87.3
+32,94702,3473,117,1.27,88.6
+33,94552,3597,113,1.23,89.8
+34,94612,3257,106,1.15,91.0
+35,94705,3516,104,1.13,92.1
+36,94707,4243,99,1.08,93.2
+37,94609,2881,98,1.07,94.2
+38,94502,3594,94,1.02,95.3
+39,94618,3928,90,0.98,96.2
+40,94706,3732,88,0.96,97.2
+41,94542,2742,86,0.94,98.1
+42,94704,1774,56,0.61,98.8
+43,94709,1748,51,0.55,99.3
+44,94710,1311,43,0.47,99.8
+45,94586,291,11,0.12,99.9
+46,94604,341,11,0.12,100.0
+47,94613,11,0,0.0,100.0
+48,94720,11,0,0.0,100.0
+$ .venv\Scripts\python.exe -c "import json;d=json.load(open('report/county_packs.json'));print(list(d)[:5]);print(json.dumps(d[list(d)[0]] if isinstance(d,dict) else d[:1],indent=1)[:800])"
+File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+> build · deepseek/deepseek-v4.1-flash-1017-free
+$ .venv\Scripts\python.exe -c 'import json;d=json.load(open("report/county_packs.json"));print(type(d));print(list(d)[:20]);k=list(d)[0];print(json.dumps(d[k],indent=1)[:1200])'
+File "<string>", line 1
+    'import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+> build · deepseek/deepseek-v4.1-flash-1017-free
+→ Read report/county_packs.json [limit=60]
+> build · deepseek/deepseek-v4.1-flash-1017-free
+✱ Grep ""label"|"name"|"county"" in report/county_packs.json · 16 matches
+> build · deepseek/deepseek-v4.1-flash-1017-free
+✱ Grep "http|2-1-1|Medical Baseline|PSPS|1-800|800-|pge\.com|\.gov" in src/app.py · 8 matches
+✱ Grep "http|2-1-1|Medical Baseline|PSPS|1-800|800-|pge\.com|\.gov" in src/briefing.py · 4 matches
+> build · deepseek/deepseek-v4.1-flash-1017-free
+→ Read src/app.py [offset=455, limit=75]
+→ Read src/briefing.py [offset=80, limit=50]
+> build · deepseek/deepseek-v4.1-flash-1017-free
+→ Read tests/test_briefing.py 
+→ Read src/briefing.py [limit=60]
+> build · deepseek/deepseek-v4.1-flash-1017-free
+$ for %f in (report\where\*_gap.csv) do @echo %f & @.venv\Scripts\python.exe -c "import sys;print(sum(1 for _ in open(sys.argv[1]))-1)" %f
+report\where\alameda_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\contracosta_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\kern_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\marin_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\monterey_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\nevada_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\placer_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\plumas_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\sacramento_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\sanfrancisco_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\sanjoaquin_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\sanmateo_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\santaclara_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\santacruz_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\solano_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+report\where\sonoma_gap.csv 
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+> build · deepseek/deepseek-v4.1-flash-1017-free
+← Write C:/Users/adity/AppData/Local/Temp/oc_probe.py
+Created file successfully: C:/Users/adity/AppData/Local/Temp/oc_probe.py
+> build · deepseek/deepseek-v4.1-flash-1017-free
+$ .venv\Scripts\python.exe C:\Users\adity\AppData\Local\Temp\oc_probe.py
+report/where\alameda_gap.csv 5 {'zip': '94587', 'devices': '473', 'lat': '37.59', 'lon': '-122.0752', 'library': 'Union City Library', 'library_km': '4.2', 'fire_station': 'Alameda County Fire Station 32', 'fire_station_km': '0.3'}
+report/where\contracosta_gap.csv 5 {'zip': '94565', 'devices': '634', 'lat': '38.0086', 'lon': '-121.9283', 'library': 'Pittsburg Library', 'library_km': '3.5', 'fire_station': 'Fire Station 87', 'fire_station_km': '1.0'}
+report/where\kern_gap.csv 5 {'zip': '93308', 'devices': '720', 'lat': '35.5475', 'lon': '-118.9469', 'library': 'Rathbun Branch Kern County Library', 'library_km': '15.2', 'fire_station': 'Fire Station #63', 'fire_station_km': '14.6'}
+report/where\marin_gap.csv 5 {'zip': '94903', 'devices': '246', 'lat': '38.0221', 'lon': '-122.5588', 'library': 'Marin County Library', 'library_km': '3.7', 'fire_station': 'Ross Valley Fire District (Station 20)', 'fire_station_km': '3.7'}
+report/where\monterey_gap.csv 5 {'zip': '93906', 'devices': '282', 'lat': '36.7227', 'lon': '-121.6337', 'library': 'El Gabilan Library', 'library_km': '2.6', 'fire_station': 'Salinas Fire Department Station 6', 'fire_station_km': '2.0'}
+report/where\nevada_gap.csv 5 {'zip': '95945', 'devices': '335', 'lat': '39.1933', 'lon': '-120.9801', 'library': 'Searls Historical Library', 'library_km': '7.4', 'fire_station': 'Peardale-Chicago Park Volunteer Fire Department Station 257', 'fire_station_km': '0.6'}
+report/where\placer_gap.csv 5 {'zip': '95747', 'devices': '735', 'lat': '38.7784', 'lon': '-121.3688', 'library': 'Martha Riley Community Library', 'library_km': '3.4', 'fire_station': 'Fire Station 9', 'fire_station_km': '1.2'}
+report/where\plumas_gap.csv 5 {'zip': '95971', 'devices': '115', 'lat': '39.9292', 'lon': '-120.9244', 'library': 'Plumas County Library', 'library_km': '2.1', 'fire_station': 'Quincy Fire Station', 'fire_station_km': '2.2'}
+report/where\sacramento_gap.csv 5 {'zip': '95823', 'devices': '617', 'lat': '38.4747', 'lon': '-121.4426', 'library': 'Valley Hi - North Laguna Library', 'library_km': '1.3', 'fire_station': 'Sacramento Fire Station Number 57', 'fire_station_km': '1.5'}
+report/where\sanfrancisco_gap.csv 5 {'zip': '94112', 'devices': '401', 'lat': '37.7205', 'lon': '-122.4432', 'library': 'Excelsior Branch Library', 'library_km': '1.1', 'fire_station': 'San Francisco Fire Station 15', 'fire_station_km': '0.9'}
+report/where\sanjoaquin_gap.csv 5 {'zip': '95336', 'devices': '452', 'lat': '37.8303', 'lon': '-121.201', 'library': 'Manteca Branch Stockton-San Joaquin County Public Library', 'library_km': '3.9', 'fire_station': 'LMFD Station No. 35', 'fire_station_km': '11.7'}
+report/where\sanmateo_gap.csv 5 {'zip': '94015', 'devices': '360', 'lat': '37.6813', 'lon': '-122.4809', 'library': 'Westlake Branch Daly City Public Library', 'library_km': '1.8', 'fire_station': 'Daly City Fire Station Number 5', 'fire_station_km': '0.4'}
+report/where\santaclara_gap.csv 5 {'zip': '95123', 'devices': '388', 'lat': '37.2442', 'lon': '-121.8316', 'library': 'Edenvale Branch Library', 'library_km': '2.8', 'fire_station': 'San Jose Fire Station 12', 'fire_station_km': '1.5'}
+report/where\santacruz_gap.csv 5 {'zip': '95076', 'devices': '448', 'lat': '36.9458', 'lon': '-121.7561', 'library': 'Freedom Branch Santa Cruz City-County Library', 'library_km': '2.7', 'fire_station': 'Watsonville Fire Station #2', 'fire_station_km': '3.0'}
+report/where\solano_gap.csv 5 {'zip': '94533', 'devices': '648', 'lat': '38.2807', 'lon': '-122.0064', 'library': 'Suisun City Library', 'library_km': '3.6', 'fire_station': 'Fairfield Fire Department Station 39', 'fire_station_km': '1.8'}
+report/where\sonoma_gap.csv 5 {'zip': '95403', 'devices': '379', 'lat': '38.5037', 'lon': '-122.7541', 'library': 'Student Library', 'library_km': '1.6', 'fire_station': 'Sonoma County Fire District - County Station 2', 'fire_station_km': '0.4'}
+---- priorities
+report/where\alameda_zip_priority.csv 48 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\contracosta_zip_priority.csv 43 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\kern_zip_priority.csv 47 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\marin_zip_priority.csv 29 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\monterey_zip_priority.csv 29 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\nevada_zip_priority.csv 10 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\placer_zip_priority.csv 29 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\plumas_zip_priority.csv 17 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\sacramento_zip_priority.csv 54 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\sanfrancisco_zip_priority.csv 30 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\sanjoaquin_zip_priority.csv 31 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\sanmateo_zip_priority.csv 29 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\santaclara_zip_priority.csv 59 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\santacruz_zip_priority.csv 15 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\solano_zip_priority.csv 13 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+report/where\sonoma_zip_priority.csv 35 ['Medicare_Benes', 'Power_Dependent_Devices_DME', 'Zip_Code', 'cum_pct', 'rank', 'share_pct']
+---- packs
+['experiment', 'protocol', 'threshold', 'test_years', 'min_events', 'baseline_label', 'counties', 'crosscheck', 'placer_note', 'generated_at']
+['alameda', 'contracosta', 'kern', 'marin', 'monterey', 'nevada', 'placer', 'plumas', 'sacramento', 'sanfrancisco', 'sanjoaquin', 'sanmateo', 'santaclara', 'santacruz', 'solano', 'sonoma']
+{'alameda': 'baseline level � rely on the official warning feed', 'contracosta': 'baseline level � rely on the official warning feed', 'kern': 'baseline level � rely on the official warning feed', 'marin': 'baseline level � rely on the official warning feed', 'monterey': 'baseline level � rely on the official warning feed', 'nevada': 'baseline level � rely on the official warning feed', 'placer': 'baseline level � rely on the official warning feed', 'plumas': 'baseline level � rely on the official warning feed', 'sacramento': 'measured', 'sanfrancisco': 'baseline level � rely on the official warning feed', 'sanjoaquin': 'baseline level � rely on the official warning feed', 'sanmateo': 'measured', 'santaclara': 'measured', 'santacruz': 'measured', 'solano': 'baseline level � rely on the official warning feed', 'sonoma': 'measured'}
+['caveat', 'data_files', 'events', 'events_by_year', 'label', 'model10', 'model30', 'n_train_rows_by_year', 'n_train_rows_live', 'persistence10', 'persistence30', 'tag', 'warning10', 'warning30', 'warning_source', 'weather_basis']
+> build · deepseek/deepseek-v4.1-flash-1017-free
+Now I have what I need. Writing `src/checklist.py`:
+← Write src/checklist.py
+Created file successfully: src/checklist.py
+> build · deepseek/deepseek-v4.1-flash-1017-free
+← Write tests/test_checklist.py
+Created file successfully: tests/test_checklist.py
+> build · deepseek/deepseek-v4.1-flash-1017-free
+← Edit tests/test_checklist.py
+Index: tests/test_checklist.py
+===================================================================
+--- tests/test_checklist.py
++++ tests/test_checklist.py
+@@ -77,9 +77,10 @@
+     for tag in ck.COUNTIES16:
+         page = ck.render(tag)
+         assert "[[" not in page and "]]" not in page
+         assert "None" not in page
+-        assert "{" not in page.replace("<style>", "").replace("</style>", "").split("<style>")[0]
++        body = page.split("</style>", 1)[1]          # CSS braces are not placeholders
++        assert "{" not in body and "}" not in body
+ 
+ 
+ def test_unknown_county_fails_loudly():
+     with pytest.raises(ValueError):
+
+← Edit tests/test_checklist.py
+Index: tests/test_checklist.py
+===================================================================
+--- tests/test_checklist.py
++++ tests/test_checklist.py
+@@ -61,9 +61,8 @@
+     assert not unexpected, f"not found in app.py/briefing.py/README.md: {sorted(unexpected)}"
+ 
+ 
+ def test_top_five_zips_come_from_the_where_tables():
+-    import csv
+     for tag in ck.COUNTIES16:
+         with (ck.WHERE / f"{tag}_gap.csv").open(newline="", encoding="utf-8") as fh:
+             want = [r["zip"] for r in list(csv.DictReader(fh))[:5]]
+         with (ck.WHERE / f"{tag}_zip_priority.csv").open(newline="", encoding="utf-8") as fh:
+
+> build · deepseek/deepseek-v4.1-flash-1017-free
+← Edit tests/test_checklist.py
+Index: tests/test_checklist.py
+===================================================================
+--- tests/test_checklist.py
++++ tests/test_checklist.py
+@@ -1,5 +1,6 @@
+ """Tests for the one-page family checklist (src/checklist.py). Hermetic: reads committed artifacts."""
++import csv
+ import html as _html
+ import json
+ import re
+ import sys
+
+> build · deepseek/deepseek-v4.1-flash-1017-free
+$ .venv\Scripts\python.exe src\checklist.py
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\alameda.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\contracosta.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\kern.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\marin.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\monterey.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\nevada.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\placer.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\plumas.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\sacramento.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\sanfrancisco.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\sanjoaquin.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\sanmateo.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\santaclara.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\santacruz.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\solano.html
+C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists\sonoma.html
+16 checklists written to C:\Users\adity\Downloads\Presidential-AI-Challenge\report\checklists
+> build · deepseek/deepseek-v4.1-flash-1017-free
+→ Read report/checklists/plumas.html [offset=40]
+$ .venv\Scripts\python.exe -m pytest tests/test_checklist.py -q
+.......                                                                  [100%]
+7 passed in 0.18s
+> build · deepseek/deepseek-v4.1-flash-1017-free
+← Write C:/Users/adity/AppData/Local/Temp/oc_page_check.py
+Created file successfully: C:/Users/adity/AppData/Local/Temp/oc_page_check.py
+> build · deepseek/deepseek-v4.1-flash-1017-free
+$ .venv\Scripts\python.exe C:\Users\adity\AppData\Local\Temp\oc_page_check.py
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sacramento County � power outage checklist</title>
+<style>
+@page { size: letter; margin: 0.45in; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "DejaVu Sans", Verdana, Arial, Helvetica, sans-serif;
+       font-size: 14px; line-height: 1.3; color: #000; background: #fff; }
+h1 { font-size: 19px; line-height: 1.2; margin: 0 0 7px 0; }
+h2 { font-size: 15px; margin: 11px 0 4px 0; }
+p  { margin: 4px 0 0 0; }
+p.label { font-weight: 700; margin: 0 0 5px 0; }
+p.note { margin: 4px 0 0 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #000; padding: 2px 5px; vertical-align: top;
+         text-align: left; font-size: 14px; }
+th { font-weight: 700; }
+td.num { width: 62px; white-space: nowrap; }
+td.zip { width: 58px; white-space: nowrap; }
+ul.check { list-style: none; margin: 0; padding: 
+=== baseline note in sacramento: False
+Traceback (most recent call last):
+  File "C:\Users\adity\AppData\Local\Temp\oc_page_check.py", line 12, in <module>
+    b = p.chromium.launch()
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 4113, in launch
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.launch(
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<17 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\_impl\browser_type.py", line 176, in launch
+    await self._channel.launch(
+    ...<2 lines>...
+    )
+  File "C:\Users\adity\Downloads\Presidential-AI-Challenge\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at C:\Users\adity\AppData\Local\ms-playwright\chromium_headless_shell-1254\chrome-headless-shell-win64\chrome-headless-shell.exe
+\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557
+\u2551 Looks like Playwright was just installed or updated.       \u2551
+\u2551 Please run the following command to download new browsers: \u2551
+\u2551                                                            \u2551
+\u2551     playwright install                                     \u2551
+\u2551                                                            \u2551
+\u2551 <3 Playwright Team                                         \u2551
+\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d
+> build · deepseek/deepseek-v4.1-flash-1017-free
+← Write .work/oc_checklist_result.md
+Created file successfully: .work/oc_checklist_result.md
+> build · deepseek/deepseek-v4.1-flash-1017-free
+$ dir /b report\checklists | find /c ".html"
+Command moved to the background (shell ID: sh_23540bcb6001etsHOKjtrW4vni).
+PID: 2528
+Output is streaming to: C:\Users\adity\.local\share\opencode\shell\9596966b76fe7a18c9570d16694593c746c6c479\sh_23540bcb6001etsHOKjtrW4vni.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek/deepseek-v4.1-flash-1017-free
+✱ Glob "report/checklists/*.html" 16 matches
+> build · deepseek/deepseek-v4.1-flash-1017-free
+Done — checklist executed end to end.
+
+**Files created**
+- `src/checklist.py` — `render(tag) -> str` returns one self-contained Letter page (inline CSS, 14px+ black on white); CLI writes `report/checklists/<tag>.html` for all 16 `config.COUNTIES16` counties.
+- `tests/test_checklist.py` — 7 tests: all counties render, label matches `county_packs.json` word for word (unescaped `<p class="label">` compared exactly), baseline-only sentence appears only for baseline counties, every phone/URL in the output also exists in `src/app.py`/`src/briefing.py`/`README.md`, top-5 ZIPs and device counts match the `report/where/` tables, no `[[`/placeholder/`None`/`{}` leaks, unknown tag fails loudly.
+- `report/checklists/*.html` — 16 pages.
+
+**Page order** follows the spec: title → verbatim label + "planning aid" sentence (+ baseline note when the label starts with "baseline level") → "Where help may be nearest" top-5 ZIP/library/fire table with the OSM call-first line → "Before an outage" with 8 tick boxes → fixed footer.
+
+**Content discipline**: the only numbers/domains are 2-1-1, 833-342-5211, `pge.com`, and the measured device counts/distances from the CSV artifacts; Medical Baseline/PSPS wording is lifted from `app.py`, everything else is a generic no-number step.
+
+**Results**: `python src/checklist.py` wrote 16 files; `pytest tests/test_checklist.py -q` → **7 passed in 0.18s**. Only the three permitted paths were modified (plus `.work/oc_checklist_result.md`).
+
+One flag: I could not print-verify the one-page fit — playwright's browsers aren't installed in `.venv`. By layout estimate the content uses roughly 6.5 in of the 10.1 in text area, so it should fit, but that's an estimate, not a rendered PDF check.
+waiting for 1 background job
+> build · deepseek/deepseek-v4.1-flash-1017-free
+That background command was the stray `dir | find` from my verification step — it resolved to the Unix `find` and walked the C: drive instead of counting files. It changed nothing; it only produced noise. The real count is already confirmed: 16 files in `report/checklists/` (via glob), 7 tests passing, result file written to `.work/oc_checklist_result.md`. No action needed.

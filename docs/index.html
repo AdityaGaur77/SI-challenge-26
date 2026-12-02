@@ -56,7 +56,8 @@ p { margin: 0 0 14px; }
 .switch button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .chart { position: relative; }
 #strip { display: block; width: 100%; height: 250px; overflow: visible; }
-#strip rect { transition: fill .25s; }
+#strip rect { transition: fill .6s; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .axis { display: flex; font: 500 13px var(--display); color: var(--muted); border-top: 1.5px solid var(--ink); }
 .axis span { flex: 1; padding: 6px 0 0 8px; border-left: 1px solid var(--line); }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font: 500 14px/1.35 var(--display); padding: 7px 10px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, calc(-100% - 8px)); display: none; z-index: 5; }
@@ -91,6 +92,11 @@ summary { cursor: pointer; font: 600 15px var(--display); }
 #planchecks label { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; margin: 7px 0; }
 #planchecks input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--ink); }
 .plan .actions { grid-column: 1 / -1; }
+.clock { margin: -2px 0 14px; padding: 12px 14px; background: var(--paper); border-radius: 4px; }
+.clock p { margin: 8px 0 0; font-size: 16px; }
+.btn[hidden] { display: none; }
+.clock p:empty { display: none; }
+.clock.late { background: #fbe9dc; }
 .printonly { display: none; }
 
 /* tag: shape + word, never colour alone */
@@ -135,8 +141,11 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
 .result { border-top: 4px solid var(--ink); padding-top: 14px; }
 .result .big { font: 800 64px/1 var(--display); letter-spacing: -0.02em; }
-.result .vs { font: 600 18px var(--display); color: var(--muted); margin: 6px 0 10px; }
-.result p { font-size: 16px; }
+.result p { font-size: 15px; color: var(--muted); margin-top: 10px; }
+.sqrow { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: start; margin-top: 10px; font: 500 13px var(--display); color: var(--muted); }
+.sq { display: flex; flex-wrap: wrap; gap: 3px; }
+.sq i { width: 9px; height: 9px; border: 1.3px solid var(--ink); border-radius: 1px; }
+.sq i.on { background: var(--ink); }
 .limits { margin-top: 34px; background: #fff; border-radius: 8px; border: 1px solid var(--line); padding: 22px 26px; }
 .limits ul { margin: 6px 0 0; padding-left: 20px; } .limits li { margin: 6px 0; }
 
@@ -167,7 +176,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 @media print {
   .top, .find, #map, .legend, footer, nav { display: none; }
   body.print-plan main > :not(#plan), body.print-plan .skip { display: none; }
-  body.print-plan #plan .actions, body.print-plan #plansaved, body.print-plan #plan > p { display: none; }
+  body.print-plan #plan .actions, body.print-plan #plansaved, body.print-plan .clock, body.print-plan #plan > p { display: none; }
   body.print-plan .plan { border: 0; padding: 0; }
   body.print-plan .printonly { display: block; }
 }
@@ -231,7 +240,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 <section id="counties" class="wrap">
   <h2>Sixteen counties, two kinds of answer</h2>
   <div class="prose">
-    <p>We tested the model on 2024 and 2025 in each county before we wrote this page. In five counties it caught more big outage days than a simple "same as yesterday" rule. We call those <b>measured</b>. In the other eleven it did not do better, or there were too few big days to tell. For those we say so plainly: <b>baseline level</b>, rely on the official warnings.</p>
+    <p><b>Measured</b>: the model beat a simple "same as yesterday" rule in 2024 and 2025. <b>Baseline level</b>: it did not, or there were too few big days to tell, so use the official warnings.</p>
   </div>
   <div class="explore">
     <div>
@@ -257,13 +266,19 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
     <div class="fields">
       <label>Who uses the device<input name="who"></label>
       <label>Device and its settings<input name="device"></label>
-      <label>How long the battery lasts (ask your supplier)<input name="hours"></label>
+      <label>Battery hours (ask your supplier)<input name="hours" inputmode="decimal"></label>
+      <div class="clock">
+        <button type="button" class="btn" id="outstart">The power just went out</button>
+        <button type="button" class="btn" id="outstop" hidden>The power is back</button>
+        <p id="clockmsg" aria-live="polite"></p>
+      </div>
       <label>Backup power, or where we go<input name="backup"></label>
       <label>Person to call, and their number<input name="contact"></label>
     </div>
     <fieldset><legend>Before an outage</legend><div id="planchecks"></div></fieldset>
     <div class="actions">
       <button type="button" class="btn solid" id="planprint">Print my plan</button>
+      <button type="button" class="btn" id="remind">Add a monthly battery check to my calendar</button>
       <button type="button" class="btn" id="planclear">Clear the plan</button>
     </div>
     <p class="small" id="plansaved" aria-live="polite"></p>
@@ -279,7 +294,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 
 <section id="results" class="wrap">
   <h2>How well it works, honestly</h2>
-  <p class="prose">A "big outage day" means 10,000 or more customers out in one county. We tested on 2024 and 2025 and counted how many big days it caught. The ranges show how sure we can be with this few days.</p>
+  <p class="prose">Big outage days caught in 2024 and 2025. A filled square is a catch.</p>
   <div class="results" id="resultcards"></div>
   <div class="limits">
     <h3>What it can't do</h3>
@@ -431,7 +446,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   // ---- latest forecast
   const L0 = S.log, fi = document.getElementById("fcintro"), ft = document.getElementById("fctable");
   if (L0) {
-    fi.innerHTML = `<p>Each morning the project saves a forecast for the next day and checks it later. This is the newest one on this page: issued ${esc(L0.issued.replace("T", " at ").slice(0, 19))}, for <b>${esc(L0.target)}</b>. It uses weather only, because the public outage record ends in 2025. In baseline-level counties we show no level at all.</p>`;
+    fi.innerHTML = `<p>Saved ${esc(L0.issued.replace("T", " at ").slice(0, 19))} for <b>${esc(L0.target)}</b>. Weather only: the public outage record ends in 2025.</p>`;
     ft.innerHTML = `<caption class="small" style="text-align:left;padding-bottom:6px">Forecast by county for ${esc(L0.target)}</caption>
       <thead><tr><th scope="col">County</th><th scope="col">Outlook</th><th scope="col">Top gust</th><th scope="col">Rain</th><th scope="col">Weather warning</th></tr></thead>
       <tbody>${C.map(c => { const f = L0.counties[c.tag] || {}; return `<tr><td>${esc(c.name)}</td><td class="lvl">${c.measured ? esc(f.level || "No level saved") : "Use official alerts"}</td><td class="n">${f.gust ?? "—"} km/h</td><td class="n">${f.rain ?? "—"} mm</td><td>${f.warning ? "Yes" : "No"}</td></tr>`; }).join("")}</tbody>`;
@@ -439,16 +454,17 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 
   // ---- results
   const H = S.headline, P = S.prospective, ci = a => `${Math.round(100 * a[0])}% to ${Math.round(100 * a[1])}%`;
+  const sq = (n, of, who) => `<div class="sqrow"><span class="sqname">${who}</span><div class="sq" role="img" aria-label="${who}: ${n} of ${of} big days caught">${"<i class=on></i>".repeat(n)}${"<i></i>".repeat(of - n)}</div></div>`;
   document.getElementById("resultcards").innerHTML = `
-    <div class="result"><h3>Four Bay Area counties</h3><div class="big">${H.model.caught} of ${H.model.events}</div>
-      <div class="vs">big days caught (${pct(H.model.caught, H.model.events)}). Weather warnings: ${H.warning.caught} of ${H.warning.events} (${pct(H.warning.caught, H.warning.events)}).</div>
-      <p>Each county got its 10 highest-scoring days per year, picked after the year ended: ${H.model.flagged} days in all, against ${H.warning.flagged} warning days. 2024 was used to build the model, so this is a check, not a clean test.</p></div>
-    <div class="result"><h3>Line set in advance</h3><div class="big">${P.four.caught} of ${P.four.events}</div>
-      <div class="vs">big days caught (${pct(P.four.caught, P.four.events)}, likely ${ci(P.four.ci)}). Weather warnings: ${P.four.warn_caught} of ${P.four.events}.</div>
-      <p>Here the alert line was fixed from earlier years, before the test year started, as a live alert would be. It raised ${P.four.flags} alerts; the warnings raised ${P.four.warn_flags}.</p></div>
+    <div class="result"><h3>Alert line set in advance</h3><div class="big">${P.four.caught} of ${P.four.events}</div>
+      ${sq(P.four.caught, P.four.events, "Outage Ahead")}${sq(P.four.warn_caught, P.four.events, "Warnings")}
+      <p>Four Bay Area counties. ${P.four.flags} alerts vs ${P.four.warn_flags} warnings. Likely range ${ci(P.four.ci)}.</p></div>
+    <div class="result"><h3>Top 10 days, ranked after the year</h3><div class="big">${H.model.caught} of ${H.model.events}</div>
+      ${sq(H.model.caught, H.model.events, "Outage Ahead")}${sq(H.warning.caught, H.warning.events, "Warnings")}
+      <p>Same four counties. A check, not a clean test: 2024 helped build the model.</p></div>
     <div class="result"><h3>All 16 counties</h3><div class="big">${P.sixteen.caught} of ${P.sixteen.events}</div>
-      <div class="vs">big days caught (${pct(P.sixteen.caught, P.sixteen.events)}, likely ${ci(P.sixteen.ci)}).</div>
-      <p>The same set-in-advance line, on all 16 counties, with ${P.sixteen.flags} alerts. Most of the new counties are baseline level, so this is lower.</p></div>`;
+      ${sq(P.sixteen.caught, P.sixteen.events, "Outage Ahead")}
+      <p>Line set in advance, ${P.sixteen.flags} alerts. Likely range ${ci(P.sixteen.ci)}.</p></div>`;
 
   // ---- the 50 big days (top of the page)
   const B = S.big_days, svg = document.getElementById("strip"), tip = document.getElementById("tip");
@@ -456,7 +472,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   const day = d => { const [y, m, dd] = d.split("-").map(Number); return Date.UTC(y, m - 1, dd); };
   const nice = d => new Date(day(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const maxOut = Math.max(...B.events.map(e => e.out)), N = B.events.length;
-  let mode = "model";
+  let mode = "model", intro = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const names = { model: "Outage Ahead", warning: "Weather warnings" };
   document.getElementById("h1").textContent = `${N === 50 ? "Fifty" : N} times in two years, a Bay Area county had more than 10,000 homes and businesses in the dark.`;
   function draw() {
@@ -464,7 +480,8 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
     const x = d => 6 + (day(d) - t0) / (t1 - t0) * (W - 12);
     const hgt = o => 14 + Math.sqrt(o / maxOut) * (base - 40);
     const big = B.events.reduce((a, e) => e.out > a.out ? e : a);
-    let h = B.events.map((e, i) => `<rect data-i="${i}" x="${x(e.date) - 2.5}" y="${base - hgt(e.out)}" width="5" height="${hgt(e.out)}" fill="${e[mode] ? "#13232d" : "#f2f4f3"}" stroke="#13232d" stroke-width="1.3"/>`).join("");
+    // intro: bars rise left to right (one pass through the two years), then the catches fill in
+    let h = B.events.map((e, i) => `<rect data-i="${i}" x="${x(e.date) - 2.5}" y="${base - hgt(e.out)}" width="5" height="${hgt(e.out)}" style="fill:${e[mode] && !intro ? "#13232d" : "#f2f4f3"}${intro ? `;animation:grow .45s cubic-bezier(.2,.8,.3,1) ${(x(e.date) / W * 1.8).toFixed(2)}s both` : ""}" stroke="#13232d" stroke-width="1.3"/>`).join("");
     h += B.quiet[mode].map(q => `<circle cx="${x(q.date)}" cy="${base + 22}" r="2.4" fill="#5d6f79"/>`).join("");
     const bx = x(big.date), anchor = bx > W * 0.7 ? "end" : "start", dx = anchor === "end" ? -8 : 8;
     h += `<text x="${bx + dx}" y="${base - hgt(big.out) + 12}" text-anchor="${anchor}" font-family="Bricolage Grotesque, sans-serif" font-size="13" fill="#13232d">${fmt(big.out)} out, ${esc(big.county)}, ${nice(big.date)}</text>`;
@@ -493,8 +510,12 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
     tip.style.display = "block";
   });
   svg.addEventListener("pointerleave", () => tip.style.display = "none");
-  window.addEventListener("resize", draw);
+  window.addEventListener("resize", () => { intro = false; draw(); });
   draw();
+  if (intro) setTimeout(() => {
+    intro = false;
+    svg.querySelectorAll("rect[data-i]").forEach(r => { if (B.events[r.dataset.i][mode]) r.style.fill = "#13232d"; });
+  }, 2500);
   document.getElementById("bigtable").innerHTML = `<thead><tr><th scope="col">Date</th><th scope="col">County</th><th scope="col">Customers out</th><th scope="col">Outage Ahead</th><th scope="col">Weather warnings</th></tr></thead><tbody>` +
     B.events.map(e => `<tr><td class="n">${nice(e.date)}</td><td>${esc(e.county)}</td><td class="n">${fmt(e.out)}</td><td>${e.model ? "Flagged" : "Missed"}</td><td>${e.warning ? "Flagged" : "Missed"}</td></tr>`).join("") + "</tbody>";
 
@@ -504,13 +525,51 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   let plan = {};
   try { plan = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { plan = {}; }
   [...pf.elements].forEach(el => { if (el.name && el.name in plan) { if (el.type === "checkbox") el.checked = plan[el.name]; else el.value = plan[el.name]; } });
-  pf.addEventListener("input", () => {
-    [...pf.elements].forEach(el => { if (el.name) plan[el.name] = el.type === "checkbox" ? el.checked : el.value; });
+  const save = () => {
     try { localStorage.setItem(PK, JSON.stringify(plan)); saved.textContent = "Saved in this browser."; }
     catch (e) { saved.textContent = "This browser cannot save. Print the plan before you close the page."; }
+  };
+  pf.addEventListener("input", () => {
+    [...pf.elements].forEach(el => { if (el.name) plan[el.name] = el.type === "checkbox" ? el.checked : el.value; });
+    save(); tick();
+  });
+
+  // battery clock: uses only the hours the family typed
+  const clock = document.querySelector(".clock"), cmsg = document.getElementById("clockmsg");
+  const outstart = document.getElementById("outstart"), outstop = document.getElementById("outstop");
+  const clockTime = t => new Date(t).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
+  function tick() {
+    const t0 = plan.outageStart, h = parseFloat(String(pf.elements.hours.value).replace(",", "."));
+    outstart.hidden = !!t0; outstop.hidden = !t0; clock.classList.remove("late");
+    if (!t0) { cmsg.textContent = ""; return; }
+    if (!(h > 0)) { cmsg.textContent = `Power out since ${clockTime(t0)}. Type the battery hours above to see when it runs out.`; return; }
+    const end = t0 + h * 3600e3, left = (end - Date.now()) / 3600e3;
+    if (left > 0) {
+      cmsg.innerHTML = `Power out since ${clockTime(t0)}. With ${h} battery hours, it runs out about <b>${clockTime(end)}</b>, in ${left >= 1 ? left.toFixed(1) + " hours" : (m => m + (m === 1 ? " minute" : " minutes"))(Math.max(1, Math.round(left * 60)))}. Move to backup power before then.`;
+    } else {
+      clock.classList.add("late");
+      cmsg.innerHTML = `<b>The battery time you typed ran out at ${clockTime(end)}.</b> Use backup power or get help now. In an emergency, call 911.`;
+    }
+  }
+  outstart.addEventListener("click", () => { plan.outageStart = Date.now(); save(); tick(); });
+  outstop.addEventListener("click", () => { delete plan.outageStart; save(); tick(); });
+  setInterval(tick, 30000); tick();
+
+  // monthly reminder as a calendar file, made in the browser
+  document.getElementById("remind").addEventListener("click", () => {
+    const d = new Date(Date.now() + 864e5), p2 = n => String(n).padStart(2, "0");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Outage Ahead//EN", "BEGIN:VEVENT",
+      `UID:${Date.now()}@outage-ahead`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+      `DTSTART:${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}T100000`, "DURATION:PT15M", "RRULE:FREQ=MONTHLY",
+      "SUMMARY:Check medical device batteries", "DESCRIPTION:Charge device batteries and battery packs. Read your family outage plan.",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "battery-check-reminder.ics"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   document.getElementById("planprint").addEventListener("click", () => { document.body.classList.add("print-plan"); window.print(); document.body.classList.remove("print-plan"); });
-  document.getElementById("planclear").addEventListener("click", () => { pf.reset(); plan = {}; try { localStorage.removeItem(PK); } catch (e) {} saved.textContent = "Plan cleared."; });
+  document.getElementById("planclear").addEventListener("click", () => { pf.reset(); plan = {}; try { localStorage.removeItem(PK); } catch (e) {} saved.textContent = "Plan cleared."; tick(); });
 
   fromHash();
 })();

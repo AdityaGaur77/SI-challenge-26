@@ -1,0 +1,1479 @@
+
+> build · deepseek-v4.1-flash-free
+I'll read that file first.
+→ Read .work/oc_app.md 
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir /b && echo --- && dir /b src && echo --- && dir /b data 2>nul && echo --- && dir /b tests
+.claude
+.gitattributes
+.gitignore
+.gitmsg
+.overnight
+.pytest_cache
+.streamlit
+.venv
+.work
+data
+DATA_CARD.md
+DECISIONS.md
+HOSTED_DEMO.md
+IDEAS.md
+LICENSE
+MEMORY.md
+MODEL_CARD.md
+outreach
+README.md
+report
+REPRODUCE.md
+requirements.txt
+research
+run_all.bat
+src
+STATUS.md
+STUDY_GUIDE.md
+SUBMISSION_CHECKLIST.md
+tests
+tools
+WIN_PLAN.md
+_commit_msg.txt
+--- 
+app.py
+audit.py
+audit2.py
+b2_extract.py
+b2_loco.py
+b2_weather.py
+b4_variants.py
+b7_compare.py
+b7_weather.py
+baselines.py
+bay_stats.py
+briefing.py
+build_pdf.py
+calibration.py
+claims_check.py
+config.py
+county_packs.py
+daily_log.py
+duration.py
+empower_audit.py
+events.py
+explain.py
+fairtest.py
+figures.py
+final_check.py
+fix_home_zip.py
+gap_map.py
+leadtime.py
+model.pkl
+model.py
+more_test_years.py
+multi_county.py
+net.py
+one_model.py
+packs
+prospective.py
+psps_head.py
+pull.py
+pull_where.py
+qa_pdf.py
+rankopts.py
+realforecast.py
+recency.py
+replay_alameda_2024.pkl
+replay_alameda_2025.pkl
+replay_contracosta_2024.pkl
+replay_contracosta_2025.pkl
+replay_packs.py
+replay_santaclara_2024.pkl
+replay_santaclara_2025.pkl
+replay_sonoma_2024.pkl
+replay_sonoma_2025.pkl
+run_county.py
+shots.py
+signals.py
+stress.py
+weathersplit.py
+__pycache__
+--- 
+live_log
+processed
+raw
+truth
+--- 
+test_app_counties.py
+test_baselines.py
+test_briefing.py
+test_calibration.py
+test_core.py
+test_county_packs.py
+test_daily_log.py
+test_duration.py
+test_empower_audit.py
+test_fairtest.py
+test_leadtime.py
+test_live_row.py
+test_net.py
+test_pdf_claims.py
+test_prospective.py
+test_pull_where.py
+test_realforecast.py
+test_run_county.py
+__pycache__
+> build · deepseek-v4.1-flash-free
+→ Read src/app.py 
+> build · deepseek-v4.1-flash-free
+→ Read src/config.py 
+> build · deepseek-v4.1-flash-free
+→ Read src/model.py 
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && type .gitignore && echo ---REQ--- && type requirements.txt && echo ---DEMO--- && type HOSTED_DEMO.md
+# Big/reproducible artifacts stay out of git (data is re-pullable via run_all.bat)
+# EXCEPT the live prediction log: small, timestamped JSONs that ARE the item-1.3 proof.
+data/*
+!data/live_log/
+.venv/
+__pycache__/
+*.pyc
+src/model.pkl
+report/_qa_p*.png
+report/_crop_*
+.gitmsg
+data/live_log/task.log
+---REQ--- 
+# Outage Ahead — core runtime (Python 3.14 tested)
+pandas==3.1.1
+numpy==2.5.4
+scikit-learn==1.9.1
+streamlit==1.67.0
+matplotlib==3.11.2
+pytest==9.2.0
+# PDF submission toolchain (src/build_pdf.py, src/qa_pdf.py)
+reportlab==4.2.5
+pypdfium2==4.30.1
+pypdf==6.1.3
+---DEMO--- 
+# Hosted demo plan — Outage Ahead (prepare only; nothing is published yet)
+
+Prepared 2026-11-11 for the user to decide (WIN_PLAN §10 decisions are the
+user's). Nothing below is live; this is a plan on paper.
+
+## Option A — Streamlit Community Cloud (free tier), recommended
+
+- **Where:** a public Streamlit Cloud app; the app is dependency-light and the
+  frozen pipeline (metrics.json, replay packs, briefing template) ships in the
+  repo, so the demo needs zero retraining on load.
+- **What visitors see:** the overview tab (16 counties, each with its label), the replay tab (counties with a pack × 2
+  hold-out years), the ZIP priorities tab, and the demo-mode toggle ticked by
+  default so no network calls happen from the demo instance (the live weather
+  pull would also fail gracefully with a banner).
+- **What must be true first:**
+  1. Repo decision: public (recommended for a contest submission that says
+     "github/Outage-Ahead") or private with the README's repo reference reworded.
+  2. The replay packs, `src/packs/` and model.pkl are already committed (they are — `src/`),
+     so the demo has no data-download step.
+  3. The hosted instance must call Open-Meteo at most a few times (weather-only
+     live tab). Free tier terms allow this; keep demo mode ticked by default.
+  4. Secrets: none needed. No tokens anywhere in the repo (verified).
+- **Honest limits to print on the demo page:** static hold-out numbers; archive
+  ends 2025-12-31 (weather-only live mode, says so); not an emergency alert.
+
+## Option B — static PDF + screenshots + recorded video (no hosting)
+
+- The competition itself likely does not require a hosted URL; a no-password
+  ≤4-minute video + the submission PDF carry the demo. The demo mode toggle
+  in the app supports exactly this (judges run it locally).
+
+## Option C — local-only (current state)
+
+- `streamlit run src\app.py` runs the full app offline for the author; outreach
+  drafts ask for 5-minute walkthroughs instead of a public URL.
+
+## What the demo proves
+
+- The county picker works end-to-end (16 counties, replay for each county with a pack, zero
+  retraining on load), the honesty panels name every limit on one screen, and
+  demo mode makes it playable with no internet at all.
+
+## Not in the plan
+
+- No live data feeds beyond Open-Meteo's free tier; no personal data
+  collection; no user accounts; no analytics; no background jobs.
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir /b report && echo ---WHERE--- && dir /b report\where && echo ---PACKS--- && dir /b src\packs && echo ---PROC--- && dir /b data\processed | findstr /i "eaglei_alameda empower weather"
+ai_logs
+b2_county_audit.json
+b4_variants.json
+b7.json
+b7.md
+baselines.json
+bay_events.csv
+bay_stats.json
+briefing_2026-11-12.html
+calibration.json
+claims.md
+claims_evidence.txt
+county_harris_metrics.json
+county_packs.json
+county_packs.md
+duration.json
+empower_audit.csv
+empower_audit.json
+explanations.json
+fairtest.json
+fairtest.md
+fig_architecture.png
+fig_b7.png
+fig_county_map.png
+fig_fairtest.png
+fig_fairtest_pdf.png
+fig_importance.png
+fig_leadtime.png
+fig_leadtime_real.png
+fig_zip.png
+leadtime.json
+metrics.json
+more_test_years.json
+multi_county.json
+one_model.json
+one_model_16.json
+Outage_Ahead_submission.pdf
+part_c_agenda.md
+pdf-skeleton.md
+pred_vs_actual.png
+prospective.json
+prospective.md
+psps_head.json
+realforecast.json
+recency.json
+reliability.png
+resource_gap.json
+shot_overview.png
+shot_replay.png
+shot_zip.png
+signals.json
+stress.json
+video-script.md
+weathersplit.json
+where
+zip_priority.csv
+_qa_p1.png
+_qa_p10.png
+_qa_p11.png
+_qa_p12.png
+_qa_p13.png
+_qa_p2.png
+_qa_p3.png
+_qa_p4.png
+_qa_p5.png
+_qa_p6.png
+_qa_p7.png
+_qa_p8.png
+_qa_p9.png
+---WHERE--- 
+alameda_gap.csv
+alameda_zip_priority.csv
+contracosta_gap.csv
+contracosta_zip_priority.csv
+kern_gap.csv
+kern_zip_priority.csv
+marin_gap.csv
+marin_zip_priority.csv
+monterey_gap.csv
+monterey_zip_priority.csv
+nevada_gap.csv
+nevada_zip_priority.csv
+placer_gap.csv
+placer_zip_priority.csv
+plumas_gap.csv
+plumas_zip_priority.csv
+sacramento_gap.csv
+sacramento_zip_priority.csv
+sanfrancisco_gap.csv
+sanfrancisco_zip_priority.csv
+sanjoaquin_gap.csv
+sanjoaquin_zip_priority.csv
+sanmateo_gap.csv
+sanmateo_zip_priority.csv
+santaclara_gap.csv
+santaclara_zip_priority.csv
+santacruz_gap.csv
+santacruz_zip_priority.csv
+solano_gap.csv
+solano_zip_priority.csv
+sonoma_gap.csv
+sonoma_zip_priority.csv
+summary.json
+---PACKS--- 
+alameda_2024.pkl
+alameda_2025.pkl
+alameda_live.pkl
+contracosta_2024.pkl
+contracosta_2025.pkl
+contracosta_live.pkl
+kern_2024.pkl
+kern_2025.pkl
+kern_live.pkl
+marin_2024.pkl
+marin_2025.pkl
+marin_live.pkl
+monterey_2024.pkl
+monterey_2025.pkl
+monterey_live.pkl
+nevada_2024.pkl
+nevada_2025.pkl
+nevada_live.pkl
+placer_2024.pkl
+placer_2025.pkl
+placer_live.pkl
+plumas_2024.pkl
+plumas_2025.pkl
+plumas_live.pkl
+sacramento_2024.pkl
+sacramento_2025.pkl
+sacramento_live.pkl
+sanfrancisco_2024.pkl
+sanfrancisco_2025.pkl
+sanfrancisco_live.pkl
+sanjoaquin_2024.pkl
+sanjoaquin_2025.pkl
+sanjoaquin_live.pkl
+sanmateo_2024.pkl
+sanmateo_2025.pkl
+sanmateo_live.pkl
+santaclara_2024.pkl
+santaclara_2025.pkl
+santaclara_live.pkl
+santacruz_2024.pkl
+santacruz_2025.pkl
+santacruz_live.pkl
+solano_2024.pkl
+solano_2025.pkl
+solano_live.pkl
+sonoma_2024.pkl
+sonoma_2025.pkl
+sonoma_live.pkl
+---PROC--- 
+FINDSTR: Cannot open empower
+FINDSTR: Cannot open weather"
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir /b data\processed | findstr /i eaglei_alameda & echo --- & dir /b data\processed | findstr /i "empower weather" & echo ---RAW--- & dir /b data\raw
+eaglei_alameda_2018.csv
+eaglei_alameda_2019.csv
+eaglei_alameda_2020.csv
+eaglei_alameda_2021.csv
+eaglei_alameda_2022.csv
+eaglei_alameda_2023.csv
+eaglei_alameda_2024.csv
+eaglei_alameda_2025.csv
+--- 
+FINDSTR: Cannot open weather"
+---RAW--- 
+acs_zcta_skipped.json
+censusreporter_zcta_acs_latest.csv
+eaglei_2018.bin
+eaglei_2019.bin
+eaglei_2020.bin
+eaglei_2021.bin
+eaglei_2022.bin
+eaglei_2023.bin
+eaglei_2024.bin
+eaglei_2025.bin
+gaz_counties.zip
+gaz_zcta.zip
+iem_mtr_2021_A.csv
+iem_mtr_2021_W.csv
+iem_mtr_2021_Y.csv
+iem_mtr_2022_A.csv
+iem_mtr_2022_W.csv
+iem_mtr_2022_Y.csv
+iem_mtr_2023_A.csv
+iem_mtr_2023_W.csv
+iem_mtr_2023_Y.csv
+iem_mtr_2024_A.csv
+iem_mtr_2024_W.csv
+iem_mtr_2024_Y.csv
+iem_mtr_2025_A.csv
+iem_mtr_2025_W.csv
+iem_mtr_2025_Y.csv
+osm_sites.csv
+psps_events.csv
+wxfc_0_day1.csv
+wxfc_0_day2.csv
+wxfc_0_day3.csv
+wxfc_0_day5.csv
+wxfc_1_day1.csv
+wxfc_1_day2.csv
+wxfc_1_day3.csv
+wxfc_1_day5.csv
+wxfc_2_day1.csv
+wxfc_2_day2.csv
+wxfc_2_day3.csv
+wxfc_2_day5.csv
+wxfc_alameda_ti_0_day1.csv
+wxfc_alameda_ti_1_day1.csv
+wxfc_alameda_ti_2_day1.csv
+wxfc_contracosta_0_day1.csv
+wxfc_contracosta_1_day1.csv
+wxfc_contracosta_2_day1.csv
+wxfc_contracosta_ti_0_day1.csv
+wxfc_contracosta_ti_1_day1.csv
+wxfc_contracosta_ti_2_day1.csv
+wxfc_kern_0_day1.csv
+wxfc_kern_1_day1.csv
+wxfc_kern_2_day1.csv
+wxfc_marin_0_day1.csv
+wxfc_marin_1_day1.csv
+wxfc_marin_2_day1.csv
+wxfc_monterey_0_day1.csv
+wxfc_monterey_1_day1.csv
+wxfc_monterey_2_day1.csv
+wxfc_nevada_0_day1.csv
+wxfc_nevada_1_day1.csv
+wxfc_nevada_2_day1.csv
+wxfc_placer_0_day1.csv
+wxfc_placer_1_day1.csv
+wxfc_placer_2_day1.csv
+wxfc_plumas_0_day1.csv
+wxfc_plumas_1_day1.csv
+wxfc_plumas_2_day1.csv
+wxfc_sacramento_0_day1.csv
+wxfc_sacramento_1_day1.csv
+wxfc_sacramento_2_day1.csv
+wxfc_sanfrancisco_0_day1.csv
+wxfc_sanfrancisco_1_day1.csv
+wxfc_sanfrancisco_2_day1.csv
+wxfc_sanjoaquin_0_day1.csv
+wxfc_sanjoaquin_1_day1.csv
+wxfc_sanjoaquin_2_day1.csv
+wxfc_sanmateo_0_day1.csv
+wxfc_sanmateo_1_day1.csv
+wxfc_sanmateo_2_day1.csv
+wxfc_santaclara_0_day1.csv
+wxfc_santaclara_1_day1.csv
+wxfc_santaclara_2_day1.csv
+wxfc_santaclara_ti_0_day1.csv
+wxfc_santaclara_ti_1_day1.csv
+wxfc_santaclara_ti_2_day1.csv
+wxfc_santacruz_0_day1.csv
+wxfc_santacruz_1_day1.csv
+wxfc_santacruz_2_day1.csv
+wxfc_solano_0_day1.csv
+wxfc_solano_1_day1.csv
+wxfc_solano_2_day1.csv
+wxfc_sonoma_0_day1.csv
+wxfc_sonoma_1_day1.csv
+wxfc_sonoma_2_day1.csv
+wxfc_sonoma_ti_0_day1.csv
+wxfc_sonoma_ti_1_day1.csv
+wxfc_sonoma_ti_2_day1.csv
+zcta_centroids.csv
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir /b data\processed
+county_customers.json
+county_customers_alameda.json
+county_customers_contracosta.json
+county_customers_kern.json
+county_customers_marin.json
+county_customers_monterey.json
+county_customers_nevada.json
+county_customers_placer.json
+county_customers_plumas.json
+county_customers_sacramento.json
+county_customers_sanfrancisco.json
+county_customers_sanjoaquin.json
+county_customers_sanmateo.json
+county_customers_santaclara.json
+county_customers_santacruz.json
+county_customers_solano.json
+county_customers_sonoma.json
+eaglei_alameda_2018.csv
+eaglei_alameda_2019.csv
+eaglei_alameda_2020.csv
+eaglei_alameda_2021.csv
+eaglei_alameda_2022.csv
+eaglei_alameda_2023.csv
+eaglei_alameda_2024.csv
+eaglei_alameda_2025.csv
+eaglei_alpine_2021.csv
+eaglei_alpine_2022.csv
+eaglei_alpine_2023.csv
+eaglei_alpine_2024.csv
+eaglei_alpine_2025.csv
+eaglei_amador_2021.csv
+eaglei_amador_2022.csv
+eaglei_amador_2023.csv
+eaglei_amador_2024.csv
+eaglei_amador_2025.csv
+eaglei_butte_2021.csv
+eaglei_butte_2022.csv
+eaglei_butte_2023.csv
+eaglei_butte_2024.csv
+eaglei_butte_2025.csv
+eaglei_calaveras_2021.csv
+eaglei_calaveras_2022.csv
+eaglei_calaveras_2023.csv
+eaglei_calaveras_2024.csv
+eaglei_calaveras_2025.csv
+eaglei_colusa_2021.csv
+eaglei_colusa_2022.csv
+eaglei_colusa_2023.csv
+eaglei_colusa_2024.csv
+eaglei_colusa_2025.csv
+eaglei_contracosta_2018.csv
+eaglei_contracosta_2019.csv
+eaglei_contracosta_2020.csv
+eaglei_contracosta_2021.csv
+eaglei_contracosta_2022.csv
+eaglei_contracosta_2023.csv
+eaglei_contracosta_2024.csv
+eaglei_contracosta_2025.csv
+eaglei_eldorado_2021.csv
+eaglei_eldorado_2022.csv
+eaglei_eldorado_2023.csv
+eaglei_eldorado_2024.csv
+eaglei_eldorado_2025.csv
+eaglei_fresno_2021.csv
+eaglei_fresno_2022.csv
+eaglei_fresno_2023.csv
+eaglei_fresno_2024.csv
+eaglei_fresno_2025.csv
+eaglei_glenn_2021.csv
+eaglei_glenn_2022.csv
+eaglei_glenn_2023.csv
+eaglei_glenn_2024.csv
+eaglei_glenn_2025.csv
+eaglei_harris_2018.csv
+eaglei_harris_2019.csv
+eaglei_harris_2020.csv
+eaglei_harris_2021.csv
+eaglei_harris_2022.csv
+eaglei_harris_2023.csv
+eaglei_harris_2024.csv
+eaglei_harris_2025.csv
+eaglei_humboldt_2021.csv
+eaglei_humboldt_2022.csv
+eaglei_humboldt_2023.csv
+eaglei_humboldt_2024.csv
+eaglei_humboldt_2025.csv
+eaglei_kern_2021.csv
+eaglei_kern_2022.csv
+eaglei_kern_2023.csv
+eaglei_kern_2024.csv
+eaglei_kern_2025.csv
+eaglei_kings_2021.csv
+eaglei_kings_2022.csv
+eaglei_kings_2023.csv
+eaglei_kings_2024.csv
+eaglei_kings_2025.csv
+eaglei_lake_2021.csv
+eaglei_lake_2022.csv
+eaglei_lake_2023.csv
+eaglei_lake_2024.csv
+eaglei_lake_2025.csv
+eaglei_lassen_2021.csv
+eaglei_lassen_2022.csv
+eaglei_lassen_2023.csv
+eaglei_lassen_2024.csv
+eaglei_lassen_2025.csv
+eaglei_madera_2021.csv
+eaglei_madera_2022.csv
+eaglei_madera_2023.csv
+eaglei_madera_2024.csv
+eaglei_madera_2025.csv
+eaglei_marin_2021.csv
+eaglei_marin_2022.csv
+eaglei_marin_2023.csv
+eaglei_marin_2024.csv
+eaglei_marin_2025.csv
+eaglei_mariposa_2021.csv
+eaglei_mariposa_2022.csv
+eaglei_mariposa_2023.csv
+eaglei_mariposa_2024.csv
+eaglei_mariposa_2025.csv
+eaglei_mendocino_2021.csv
+eaglei_mendocino_2022.csv
+eaglei_mendocino_2023.csv
+eaglei_mendocino_2024.csv
+eaglei_mendocino_2025.csv
+eaglei_merced_2021.csv
+eaglei_merced_2022.csv
+eaglei_merced_2023.csv
+eaglei_merced_2024.csv
+eaglei_merced_2025.csv
+eaglei_monterey_2021.csv
+eaglei_monterey_2022.csv
+eaglei_monterey_2023.csv
+eaglei_monterey_2024.csv
+eaglei_monterey_2025.csv
+eaglei_napa_2021.csv
+eaglei_napa_2022.csv
+eaglei_napa_2023.csv
+eaglei_napa_2024.csv
+eaglei_napa_2025.csv
+eaglei_nevada_2021.csv
+eaglei_nevada_2022.csv
+eaglei_nevada_2023.csv
+eaglei_nevada_2024.csv
+eaglei_nevada_2025.csv
+eaglei_placer_2021.csv
+eaglei_placer_2022.csv
+eaglei_placer_2023.csv
+eaglei_placer_2024.csv
+eaglei_placer_2025.csv
+eaglei_plumas_2021.csv
+eaglei_plumas_2022.csv
+eaglei_plumas_2023.csv
+eaglei_plumas_2024.csv
+eaglei_plumas_2025.csv
+eaglei_sacramento_2021.csv
+eaglei_sacramento_2022.csv
+eaglei_sacramento_2023.csv
+eaglei_sacramento_2024.csv
+eaglei_sacramento_2025.csv
+eaglei_sanbenito_2021.csv
+eaglei_sanbenito_2022.csv
+eaglei_sanbenito_2023.csv
+eaglei_sanbenito_2024.csv
+eaglei_sanbenito_2025.csv
+eaglei_sanfrancisco_2021.csv
+eaglei_sanfrancisco_2022.csv
+eaglei_sanfrancisco_2023.csv
+eaglei_sanfrancisco_2024.csv
+eaglei_sanfrancisco_2025.csv
+eaglei_sanjoaquin_2021.csv
+eaglei_sanjoaquin_2022.csv
+eaglei_sanjoaquin_2023.csv
+eaglei_sanjoaquin_2024.csv
+eaglei_sanjoaquin_2025.csv
+eaglei_sanluisobispo_2021.csv
+eaglei_sanluisobispo_2022.csv
+eaglei_sanluisobispo_2023.csv
+eaglei_sanluisobispo_2024.csv
+eaglei_sanluisobispo_2025.csv
+eaglei_sanmateo_2021.csv
+eaglei_sanmateo_2022.csv
+eaglei_sanmateo_2023.csv
+eaglei_sanmateo_2024.csv
+eaglei_sanmateo_2025.csv
+eaglei_santabarbara_2021.csv
+eaglei_santabarbara_2022.csv
+eaglei_santabarbara_2023.csv
+eaglei_santabarbara_2024.csv
+eaglei_santabarbara_2025.csv
+eaglei_santaclara_2018.csv
+eaglei_santaclara_2019.csv
+eaglei_santaclara_2020.csv
+eaglei_santaclara_2021.csv
+eaglei_santaclara_2022.csv
+eaglei_santaclara_2023.csv
+eaglei_santaclara_2024.csv
+eaglei_santaclara_2025.csv
+eaglei_santacruz_2021.csv
+eaglei_santacruz_2022.csv
+eaglei_santacruz_2023.csv
+eaglei_santacruz_2024.csv
+eaglei_santacruz_2025.csv
+eaglei_shasta_2021.csv
+eaglei_shasta_2022.csv
+eaglei_shasta_2023.csv
+eaglei_shasta_2024.csv
+eaglei_shasta_2025.csv
+eaglei_sierra_2021.csv
+eaglei_sierra_2022.csv
+eaglei_sierra_2023.csv
+eaglei_sierra_2024.csv
+eaglei_sierra_2025.csv
+eaglei_siskiyou_2021.csv
+eaglei_siskiyou_2022.csv
+eaglei_siskiyou_2023.csv
+eaglei_siskiyou_2024.csv
+eaglei_siskiyou_2025.csv
+eaglei_solano_2021.csv
+eaglei_solano_2022.csv
+eaglei_solano_2023.csv
+eaglei_solano_2024.csv
+eaglei_solano_2025.csv
+eaglei_sonoma_2018.csv
+eaglei_sonoma_2019.csv
+eaglei_sonoma_2020.csv
+eaglei_sonoma_2021.csv
+eaglei_sonoma_2022.csv
+eaglei_sonoma_2023.csv
+eaglei_sonoma_2024.csv
+eaglei_sonoma_2025.csv
+eaglei_stanislaus_2021.csv
+eaglei_stanislaus_2022.csv
+eaglei_stanislaus_2023.csv
+eaglei_stanislaus_2024.csv
+eaglei_stanislaus_2025.csv
+eaglei_sutter_2021.csv
+eaglei_sutter_2022.csv
+eaglei_sutter_2023.csv
+eaglei_sutter_2024.csv
+eaglei_sutter_2025.csv
+eaglei_tehama_2021.csv
+eaglei_tehama_2022.csv
+eaglei_tehama_2023.csv
+eaglei_tehama_2024.csv
+eaglei_tehama_2025.csv
+eaglei_trinity_2021.csv
+eaglei_trinity_2022.csv
+eaglei_trinity_2023.csv
+eaglei_trinity_2024.csv
+eaglei_trinity_2025.csv
+eaglei_tulare_2021.csv
+eaglei_tulare_2022.csv
+eaglei_tulare_2023.csv
+eaglei_tulare_2024.csv
+eaglei_tulare_2025.csv
+eaglei_tuolumne_2021.csv
+eaglei_tuolumne_2022.csv
+eaglei_tuolumne_2023.csv
+eaglei_tuolumne_2024.csv
+eaglei_tuolumne_2025.csv
+eaglei_yolo_2021.csv
+eaglei_yolo_2022.csv
+eaglei_yolo_2023.csv
+eaglei_yolo_2024.csv
+eaglei_yolo_2025.csv
+eaglei_yuba_2021.csv
+eaglei_yuba_2022.csv
+eaglei_yuba_2023.csv
+eaglei_yuba_2024.csv
+eaglei_yuba_2025.csv
+empower_county.json
+empower_county_alameda.json
+empower_county_contracosta.json
+empower_county_harris.json
+empower_county_kern.json
+empower_county_marin.json
+empower_county_monterey.json
+empower_county_nevada.json
+empower_county_placer.json
+empower_county_plumas.json
+empower_county_sacramento.json
+empower_county_sanfrancisco.json
+empower_county_sanjoaquin.json
+empower_county_sanmateo.json
+empower_county_santaclara.json
+empower_county_santacruz.json
+empower_county_solano.json
+empower_county_sonoma.json
+empower_zip.csv
+empower_zip_alameda.csv
+empower_zip_contracosta.csv
+empower_zip_harris.csv
+empower_zip_kern.csv
+empower_zip_marin.csv
+empower_zip_monterey.csv
+empower_zip_nevada.csv
+empower_zip_placer.csv
+empower_zip_plumas.csv
+empower_zip_sacramento.csv
+empower_zip_sanfrancisco.csv
+empower_zip_sanjoaquin.csv
+empower_zip_sanmateo.csv
+empower_zip_santaclara.csv
+empower_zip_santacruz.csv
+empower_zip_solano.csv
+empower_zip_sonoma.csv
+weather.csv
+weather_alameda_ti.csv
+weather_contracosta.csv
+weather_contracosta_ti.csv
+weather_harris.csv
+weather_kern_ti.csv
+weather_marin_ti.csv
+weather_monterey_ti.csv
+weather_nevada_ti.csv
+weather_placer_ti.csv
+weather_plumas_ti.csv
+weather_sacramento_ti.csv
+weather_sanfrancisco_ti.csv
+weather_sanjoaquin_ti.csv
+weather_sanmateo_ti.csv
+weather_santaclara.csv
+weather_santaclara_ti.csv
+weather_santacruz_ti.csv
+weather_solano_ti.csv
+weather_sonoma.csv
+weather_sonoma_ti.csv
+> build · deepseek-v4.1-flash-free
+→ Read tests/test_app_counties.py 
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && type .streamlit\config.toml && echo --- && .venv\Scripts\python.exe -V && echo --- && .venv\Scripts\python.exe -m pip freeze
+# Theme for the Outage Ahead app: warm paper background + amber accent, to match the
+# orange/blue figures used in the submission PDF.
+[theme]
+base = "light"
+primaryColor = "#b45309"
+backgroundColor = "#fdfcf9"
+secondaryBackgroundColor = "#f4f1ea"
+textColor = "#1c1917"
+font = "sans serif"
+--- 
+Python 3.14.7
+--- 
+altair==6.3.0
+anyio==4.16.0
+apify_fingerprint_datapoints==0.16.0
+attrs==26.1.0
+browserforge==1.2.4
+certifi==2026.10.23
+cffi==2.1.1
+charset-normalizer==3.5.2
+click==8.5.1
+cloudpickle==3.1.2
+colorama==0.4.6
+contourpy==1.4.0
+cssselect==1.6.0
+curl_cffi==0.17.0
+cycler==0.12.1
+fonttools==4.68.0
+frostwork==0.2.2
+greenlet==3.5.6
+h11==0.16.0
+idna==3.20
+iniconfig==2.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+joblib==1.6.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+kiwisolver==1.5.1
+lxml==6.1.3
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+msgspec==0.22.0
+narwhals==2.28.0
+numpy==2.5.4
+orjson==3.13.0
+packaging==26.3
+pandas==3.1.1
+patchright==1.64.4
+pillow==13.0.0
+playwright==1.65.0
+pluggy==1.7.0
+Protego==0.7.0
+protobuf==7.36.2
+pyarrow==26.0.1
+pycparser==3.12
+pydeck==0.9.3
+pyee==14.0.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pypdf==7.0.1
+pypdfium2==5.15.2
+pytest==9.2.0
+python-dateutil==4.0.0
+python-multipart==0.0.33
+referencing==0.37.0
+reportlab==5.1.0
+requests==2.34.2
+rpds-py==2026.9.1
+scikit-learn==1.9.1
+scipy==1.18.1
+scrapling==0.5.1
+starlette==1.10.0
+streamlit==1.67.0
+threadpoolctl==3.8.0
+tld==0.13.2
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+uvicorn==0.54.0
+w3lib==2.6.0
+watchdog==7.1.0
+websockets==17.4
+> build · deepseek-v4.1-flash-free
+→ Read src/net.py 
+> build · deepseek-v4.1-flash-free
+✱ Grep "app\.py|demo_mode|Demo mode|at\.info|at\.markdown" in tests · 2 matches
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests -q 2>&1 | tail -20
+........................................................................ [ 62%]
+............................................                             [100%]
+116 passed in 93.29s (0:01:33)
+> build · deepseek-v4.1-flash-free
+Baseline is green. Now the app changes:
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -8,10 +8,10 @@
+ 
+ import numpy as np
+ import pandas as pd
+ import streamlit as st
+-from config import (REPORT, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD, WX_POINTS,
+-                    FILES, TEST_YEARS, HOME_ZIPS, COUNTIES16, CENTROIDS16, ti_points)
++from config import (REPORT, PROC, RAW, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD,
++                    WX_POINTS, FILES, TEST_YEARS, HOME_ZIPS, COUNTIES16, CENTROIDS16, ti_points)
+ from model import FEATS, WXCOLS, add_features, daily_totals, issue_day_row, weather_df
+ import net
+ 
+ # Anchor every artifact to this file, not the launch cwd: `streamlit run` from any directory must work.
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -176,20 +176,32 @@
+ 
+ 
+ @st.cache_resource
+ def model_pack():
+-    with open(HERE / "model.pkl", "rb") as fh:
++    path = HERE / "model.pkl"
++    if not path.exists():
++        return None            # hosted demo without the pickled model: replay tabs still work
++    with open(path, "rb") as fh:
+         return pickle.load(fh)
+ 
+ 
+ pk = model_pack()
+ CP = county_packs()["counties"]
+ metrics = json.loads((REPORT / "metrics.json").read_text())
+ 
++# `data/` is gitignored, so the hosted demo (Streamlit Community Cloud) ships the repo without the
++# processed outage CSVs. Detect that once per run and fall back to demo mode instead of crashing.
++DATA_NOTE = ("Note: full data not included in the hosted demo. Every number shown comes from the "
++             "saved results committed to the repo; the live scoring path also needs the processed "
++             "outage history, which is not in the git repo.")
++data_ready = Path(PROC).is_dir() and any(Path(PROC).glob("eaglei_alameda_*.csv"))
++
+ demo_mode = st.sidebar.checkbox(
+     "Demo mode (no internet)",
+-    value=False,
++    value=not data_ready,
+     help="Everything comes from saved files already committed to the repo; no network calls at all.")
++if not data_ready:
++    st.sidebar.info(DATA_NOTE)
+ st.sidebar.caption("Outage Ahead · advisory planning aid · not an emergency alert")
+ 
+ 
+ def frame_with(wx_df, tag="alameda"):
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -261,8 +261,9 @@
+ tab_over, tab_replay, tab_live, tab_zip = st.tabs(
+     ["Overview", "Replay the hold-out years", "Live 48-hour demo", "Who needs help first"])
+ 
+ with tab_over:
++    st.header("Overview — all 16 counties")
+     rows = []
+     for t, c in COUNTIES16.items():
+         r = CP[t]
+         w = r.get("warning30")
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -284,12 +284,15 @@
+     mp = pd.DataFrame({"lat": [CENTROIDS16[t][0] for t in COUNTIES16], "lon": [CENTROIDS16[t][1] for t in COUNTIES16],
+                        "color": ["#0072B2" if CP[t]["label"] == "measured" else "#E69F00" for t in COUNTIES16],
+                        "size": 12000})
+     st.map(mp, latitude="lat", longitude="lon", color="color", size="size", height=360)
+-    st.caption("Blue dot = measured · orange dot = baseline level (use official alerts). "
+-               "The table below carries the same label in words.")
++    st.caption("Text legend for the map above — blue dot: measured (at least 8 held-out big days and the "
++               "top-30 list beat persistence); orange dot: baseline level — use official alerts. "
++               "The table below carries the same label in words for every county.")
+     st.dataframe(tbl, width="stretch", hide_index=True)
+-    st.markdown(f"### {county_label} County")
++    st.caption("Table: every county's held-out big days, top-10 and top-30 catch with their 95% ranges, "
++               "the persistence and warning-feed comparisons, and the label in words.")
++    st.subheader(f"{county_label} County")
+     if R["label"] == "measured":
+         st.success(f"**Label: measured.** {R['events']} big days in 2024-25. Flagging the 10 top-ranked days a year "
+                    f"caught {R['model10']['caught']} of them ({R['model10']['catch']:.0%}); the top 30, "
+                    f"{R['model30']['caught']} ({R['model30']['catch']:.0%}, 95% range "
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -313,8 +313,9 @@
+         st.caption(f"Caveat: {R['caveat']}.")
+     st.caption(FROZEN_NOTE)
+ 
+ with tab_replay:
++    st.header("Replay the hold-out years")
+     with st.expander("ℹ️ How to read this", expanded=True):
+         st.markdown(
+             "- This is a score for **tomorrow** — not today, not five days.\n"
+             "- The whole product is the **rank**: the top few days get checked first. Catch rates "
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -376,12 +376,17 @@
+         c4.metric("MAE (customers)", f"{mae:,}", COUNTY_HELP.get(tag, ("", "frozen design, per-county pack"))[1])
+         df_pack = pd.DataFrame({"actual": pack["actual"], "predicted": pack["predicted"]},
+                                index=pd.DatetimeIndex(pack["dates"]))
+         st.line_chart(df_pack, height=300)
++        st.caption("Figure: one line per day of the hold-out window — the model's predicted next-day peak "
++                   "customers out against the actual next-day peak. Storm days are the spikes on the "
++                   "actual line.")
+         top = df_pack.nlargest(10, "predicted")[["predicted", "actual"]]
+         top.columns = ["predicted next-day peak", "actual next-day peak"]
+-        top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "–")
++        top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "– not a storm day")
+         st.dataframe(top, width="stretch")
++        st.caption("Table: the ten top-ranked days; the verdict column says in words whether the actual "
++                   "next day was a storm (10,000+ customers out) or not.")
+         st.caption("These are the ten top-ranked days. A calibration test (report/reliability.png) showed the "
+                    "model's score is NOT a calibrated chance of an outage — days scored 90+ were actual "
+                    "storms 2 of 8 hold-out times — so this app quotes ranks and measured catch rates, "
+                    "never probabilities.")
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -410,11 +410,12 @@
+                                 "perfect-weather top-30 catch": [lt[str(k)]["pooled"]["model30"] for k in (1, 2, 3, 5)],
+                                 "climatology": [lt[str(k)]["pooled"]["climatology30"] for k in (1, 2, 3, 5)],
+                                 "persistence": [lt[str(k)]["pooled"]["persist30"] for k in (1, 2, 3, 5)]}).set_index("nights ahead")
+             st.line_chart(ltz, height=220)
+-            st.caption("With the perfect-weather test. With the real as-issued forecast the numbers are "
+-                       "27% at 1-3 nights and 18% at 5 nights (= climatology — no edge that far out). "
+-                       "11 storm days pooled; one event = 9 points.")
++            st.caption("Figure: catch rate of the top-30 watchlist by nights ahead (1, 2, 3, 5) for the "
++                       "model, month-of-year climatology and persistence, on the perfect-weather test. With the "
++                       "real as-issued forecast the numbers are 27% at 1-3 nights and 18% at 5 nights "
++                       "(= climatology — no edge that far out). 11 storm days pooled; one event = 9 points.")
+         with st.expander("🏷 Why these days were flagged", expanded=False):
+             rows = explanations()
+             expl = pd.DataFrame(
+                 [{"landing day": r["target_day"], "actual out": f"{r['actual']:,}",
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -421,11 +421,11 @@
+                 [{"landing day": r["target_day"], "actual out": f"{r['actual']:,}",
+                    "why, in plain words": " · ".join(t["words"] for t in r["top_reasons"])}
+                  for r in rows])
+             st.dataframe(expl, width="stretch", hide_index=True)
+-            st.caption("Top-3 drivers by z-score vs the fold's training-era distribution, with fixed "
+-                       "plain-word templates (no language model). The two storm days with no usable "
+-                       "weather signal are shown too, with no fake story.")
++            st.caption("Table: each flagged landing day, its actual outages, and the top-3 drivers by z-score "
++                       "vs the fold's training-era distribution, with fixed plain-word templates (no language "
++                       "model). The two storm days with no usable weather signal are shown too, with no fake story.")
+ 
+ 
+ with tab_live:
+     if demo_mode:
+
+> build · deepseek-v4.1-flash-free
+→ Read src/app.py [offset=418, limit=90]
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -427,8 +427,9 @@
+                        "model). The two storm days with no usable weather signal are shown too, with no fake story.")
+ 
+ 
+ with tab_live:
++    st.header("Live 48-hour demo")
+     if demo_mode:
+         st.info("**Demo mode is on** — everything shown comes from saved files committed to the "
+                 "repo, with no network calls. The replay tab is fully populated; the live pulls "
+                 "(weather, 48-hour forecast) are the only things disabled. Switch **Demo mode** off "
+@@ -438,8 +439,10 @@
+     else:
+         st.warning("The public outage archive ends 2025-12-31, so live mode runs **weather-only**: the "
+                    "model takes the missing outage history as a NaN and leans on weather and season, and "
+                    "it says so instead of pretending. The replay tab is where the fully honest evaluation lives.")
++    if not data_ready:
++        st.info(DATA_NOTE)
+     LP = live_pack(tag)
+     lpts = WX_POINTS if tag == "alameda" else ti_points(tag)   # the weather points the county's packs trained on
+     if LP is None:
+         st.info("Live forecast not available for this county yet. " + (
+@@ -447,9 +450,9 @@
+         tm = None
+     elif R["label"] != "measured" and tag != "alameda":
+         st.warning(f"**{label_text(R)}.** The live number below is context only.")
+     try:
+-        tm = forecast(lpts) if (not demo_mode and LP is not None) else None
++        tm = forecast(lpts) if (not demo_mode and LP is not None and data_ready) else None
+     except Exception as msg:
+         tm = None
+         st.error(f"Live weather feed unavailable ({type(msg).__name__}) — the replay tab still works offline.")
+     if tm is not None:
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -482,8 +482,11 @@
+         c2.markdown(
+             f"**{tm.index[i].date()}** — gusts **{tm['gust'].iloc[i]:.0f} km/h**, "
+             f"precip **{tm['precip'].iloc[i]:.1f} mm**, max {tm['tmax'].iloc[i]:.0f} °C · "
+             f"min {tm['tmin'].iloc[i]:.0f} °C")
++        st.caption("Risk level is written in words as well as colour: Low, Moderate or High. The word "
++                   "carries the meaning; the coloured circle only repeats it. Baseline-level counties "
++                   "show the same words with no circle.")
+         wxg = wx.groupby(level=0).max()
+         dry = (wxg["precip"].fillna(0) < 1.0).astype(int)
+         streak = int(dry.groupby((1 - dry).cumsum()).cumsum().iloc[-1])
+         gust_f = float(tm["gust"].iloc[i])
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -503,8 +503,10 @@
+             st.caption("**7-day storm watch** — a plain Open-Meteo outlook for context, not a model "
+                        "prediction (the model stays next-day): week's max gusts "
+                        f"{f7['gust'].max():.0f} km/h · total rain {f7['precip'].sum():.1f} mm")
+             st.bar_chart(f7["gust"], height=140)
++            st.caption("Figure: daily maximum wind gust (km/h) for the next 7 days from the plain "
++                       "Open-Meteo outlook — context for planning only; the model itself stays next-day.")
+         except Exception:
+             pass                        # watch strip is optional chrome; live numbers stay
+         st.caption("A calm forecast is not an all-clear, and this tool is never the only warning for anyone who "
+                    "depends on medical equipment: keep your utility's Medical Baseline and shutoff alerts and a "
+
+> build · deepseek-v4.1-flash-free
+→ Read src/app.py [limit=70, offset=516]
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -514,8 +514,9 @@
+                    "PG&E outage center · empowerprogram.hhs.gov"
+                    + (" · acgov.org/ready" if tag == "alameda" else " · your county's emergency-services site"))
+ 
+ with tab_zip:
++    st.header("Who needs help first")
+     z = zips_for(tag)
+     alameda = tag == "alameda"
+     if alameda:
+         tv = z[z["home_zip"] == "Tri-Valley"]
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -573,9 +573,12 @@
+                     f"OpenStreetMap (ODbL) near {county_label} County's top ZIPs; ZIP points are Census "
+                     "ZCTA centroids (Census 2023 Gazetteer), so a ZIP without a centroid is absent. ")
+                    + "A real gap map needs a published cooling-center dataset, which does not exist today.")
+     st.bar_chart(z.head(15).set_index(z["Zip_Code"].astype(str).head(15))["Power_Dependent_Devices_DME"])
++    st.caption("Figure: the 15 ZIPs with the most electricity-dependent devices in ranked order — bar height "
++               "is the HHS emPOWER count for that ZIP; the table below gives the same numbers in words.")
+     st.dataframe(z[["Zip_Code", "Power_Dependent_Devices_DME", "share_pct", "cum_pct"]
+                    + (["action", "home_zip"] if alameda else [])].fillna(""),
+                  width="stretch", hide_index=True, height=320)
+-    st.caption("Colors and shapes: this dashboard uses the Okabe-Ito colorblind-safe palette and every "
++    st.caption("Table: every listed ZIP with its device count, share and cumulative share of the county "
++               "total. Colors and shapes: this dashboard uses the Okabe-Ito colorblind-safe palette and every "
+                "chart/badge carries a text label — nothing in meaning depends on color alone.")
+
+> build · deepseek-v4.1-flash-free
+← Edit src/app.py
+Index: src/app.py
+===================================================================
+--- src/app.py
++++ src/app.py
+@@ -8,9 +8,9 @@
+ 
+ import numpy as np
+ import pandas as pd
+ import streamlit as st
+-from config import (REPORT, PROC, RAW, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD,
++from config import (REPORT, PROC, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD,
+                     WX_POINTS, FILES, TEST_YEARS, HOME_ZIPS, COUNTIES16, CENTROIDS16, ti_points)
+ from model import FEATS, WXCOLS, add_features, daily_totals, issue_day_row, weather_df
+ import net
+ 
+
+> build · deepseek-v4.1-flash-free
+← Write requirements.txt
+Wrote file successfully: requirements.txt
+> build · deepseek-v4.1-flash-free
+← Write HOSTED_DEMO.md
+Wrote file successfully: HOSTED_DEMO.md
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -c "from streamlit.testing.v1.app_test import AppTest; print([a for a in dir(AppTest) if not a.startswith('_')])"
+File "<string>", line 1
+    "from
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+> build · deepseek-v4.1-flash-free
+← Write C:/Users/adity/AppData/Local/Temp/opencode/probe_at.py
+Created file successfully: C:/Users/adity/AppData/Local/Temp/opencode/probe_at.py
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe C:\Users\adity\AppData\Local\Temp\opencode\probe_at.py
+['audio_input', 'button', 'button_group', 'camera_input', 'caption', 'chat_input', 'chat_message', 'checkbox', 'code', 'color_picker', 'columns', 'container', 'data_editor', 'dataframe', 'date_input', 'datetime_input', 'divider', 'download_button', 'error', 'exception', 'expander', 'feedback', 'file_uploader', 'form', 'form_submit_button', 'from_file', 'from_function', 'from_string', 'get', 'get_by_key', 'grid', 'header', 'help', 'html', 'image', 'info', 'json', 'latex', 'link_button', 'main', 'markdown', 'menu_button', 'metric', 'multiselect', 'number_input', 'page_link', 'pagination', 'pills', 'progress', 'radio', 'run', 'segmented_control', 'select_slider', 'selectbox', 'sidebar', 'slider', 'space', 'status', 'subheader', 'success', 'switch_page', 'table', 'tabs', 'text', 'text_area', 'text_input', 'time_input', 'title', 'toast', 'toggle', 'warning']
+> build · deepseek-v4.1-flash-free
+← Write tests/test_app_cloud.py
+Created file successfully: tests/test_app_cloud.py
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests/test_app_cloud.py -q 2>&1 | tail -40
+...                                                                      [100%]
+3 passed in 8.48s
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests -q 2>&1 | tail -30
+................................F....................................... [ 57%]
+......................................................                   [100%]
+================================== FAILURES ===================================
+_________________ test_output_has_no_unrendered_placeholders __________________
+
+    for tag in ck.COUNTIES16:
+        page = ck.render(tag)
+        assert "[[" not in page and "]]" not in page
+        assert "None" not in page
+        body = page.split("</style>", 1)[1]          # CSS braces are not placeholders
+>       assert "{" not in body and "}" not in body
+E       AssertionError: assert '{' not in '<!DOCTYPE h...>\n</html>\n'
+E         
+E         '{' is contained here:
+E           e>
+E           
+E           @page { size: letter; margin: 0.45in; }
+E         ?       +
+E           html, body { margin: 0; padding: 0; }...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_checklist.py:81: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_checklist.py::test_output_has_no_unrendered_placeholders - ...
+1 failed, 125 passed in 80.44s (0:01:20)
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir /b tests && echo --- && dir tests\test_checklist.py
+test_app_cloud.py
+test_app_counties.py
+test_baselines.py
+test_briefing.py
+test_calibration.py
+test_checklist.py
+test_core.py
+test_county_packs.py
+test_daily_log.py
+test_duration.py
+test_empower_audit.py
+test_fairtest.py
+test_leadtime.py
+test_live_row.py
+test_net.py
+test_pdf_claims.py
+test_prospective.py
+test_pull_where.py
+test_realforecast.py
+test_run_county.py
+__pycache__
+--- 
+ Volume in drive C is OS
+ Volume Serial Number is 12E3-2930
+
+ Directory of C:\Users\adity\Downloads\Presidential-AI-Challenge\tests
+
+12/01/2026  09:35 PM             3,314 test_checklist.py
+               1 File(s)          3,314 bytes
+               0 Dir(s)  394,672,005,120 bytes free
+> build · deepseek-v4.1-flash-free
+→ Read tests/test_checklist.py 
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir src\checklist.py src\app.py && echo --- && .venv\Scripts\python.exe -m pytest tests/test_checklist.py -q 2>&1 | tail -5
+Volume in drive C is OS
+ Volume Serial Number is 12E3-2930
+
+ Directory of C:\Users\adity\Downloads\Presidential-AI-Challenge\src
+
+12/01/2026  09:34 PM             6,942 checklist.py
+
+ Directory of C:\Users\adity\Downloads\Presidential-AI-Challenge\src
+
+12/01/2026  09:33 PM            35,535 app.py
+               2 File(s)         42,477 bytes
+               0 Dir(s)  394,659,987,456 bytes free
+--- 
+.......                                                                  [100%]
+7 passed in 0.24s
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests -q 2>&1 | tail -8
+........................................................................ [ 57%]
+......................................................                   [100%]
+126 passed in 97.57s (0:01:37)
+> build · deepseek-v4.1-flash-free
+→ Read src/app.py [limit=45, offset=178]
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && findstr /n /c:"#{1,4} " src\app.py | findstr /v "# *$"
+FINDSTR: Cannot open *$"
+> build · deepseek-v4.1-flash-free
+✱ Grep "\*\*[A-Z][^*]{0,40}\*\*|^#|st\.(title|header|subheader)" in src/app.py · 23 matches
+> build · deepseek-v4.1-flash-free
+✱ Grep "st\.(map|line_chart|bar_chart|area_chart|image|pyplot|altair_chart|scatter_chart|vega_lite_chart)" in src/app.py · 5 matches
+> build · deepseek-v4.1-flash-free
+✱ Grep "PROC|RAW|data/|read_csv|read_text|read_bytes|open\(" in src · 25 matches
+> build · deepseek-v4.1-flash-free
+← Write C:/Users/adity/AppData/Local/Temp/opencode/probe_app.py
+Created file successfully: C:/Users/adity/AppData/Local/Temp/opencode/probe_app.py
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe C:\Users\adity\AppData\Local\Temp\opencode\probe_app.py
+2026-12-01 21:38:34.999 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+demo default: True
+exception: []
+titles: ['Outage Ahead']
+headers: ['Overview � all 16 counties', 'Replay the hold-out years', 'Live 48-hour demo', 'Who needs help first']
+subheaders: ['Alameda County']
+tabs: ['Overview', 'Replay the hold-out years', 'Live 48-hour demo', 'Who needs help first']
+captions: ['A briefing-budget triage layer for 16 California counties (Alameda is ', 'Text legend for the map above � blue dot: measured (at least 8 held-ou', "Table: every county's held-out big days, top-10 and top-30 catch with ", 'The PDF headline is the frozen four-county result. The county numbers ', "Frozen four-county pack (the one behind the PDF). Alameda's per-county", "Figure: one line per day of the hold-out window � the model's predicte", 'Table: the ten top-ranked days; the verdict column says in words wheth', 'These are the ten top-ranked days. A calibration test (report/reliabil']
+infos: ['**Demo mode is on** � everything shown comes from saved files committed to the r']
+errors: []
+> build · deepseek-v4.1-flash-free
+← Write C:/Users/adity/AppData/Local/Temp/opencode/probe_tab.py
+Created file successfully: C:/Users/adity/AppData/Local/Temp/opencode/probe_tab.py
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe C:\Users\adity\AppData\Local\Temp\opencode\probe_tab.py
+2026-12-01 21:38:57.125 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+<class 'streamlit.testing.v1.element_tree.Tab'> ['audio_input', 'button', 'button_group', 'camera_input', 'caption', 'chat_input', 'chat_message', 'checkbox', 'children', 'code', 'color_picker', 'columns', 'container', 'data_editor', 'dataframe', 'date_input', 'datetime_input', 'divider', 'download_button', 'error', 'exception', 'expander', 'feedback', 'file_uploader', 'form', 'form_submit_button', 'get', 'get_by_key', 'grid', 'header', 'help', 'html', 'image', 'info', 'json', 'key', 'label', 'latex', 'link_button', 'markdown', 'menu_button', 'metric', 'multiselect', 'number_input', 'page_link', 'pagination', 'pills', 'progress', 'proto', 'radio', 'root', 'run', 'segmented_control', 'select_slider', 'selectbox', 'slider', 'space', 'status', 'subheader', 'success', 'table', 'tabs', 'text', 'text_area', 'text_input', 'time_input', 'title', 'toast', 'toggle', 'type', 'warning']
+{0: Header(tag='h2'), 1: Markdown(), 2: UnknownElement(), 3: Caption(), 4: Dataframe(), 5: Caption(), 6: Subheader(tag='h3'), 7: Warning(), 8: Caption()}
+> build · deepseek-v4.1-flash-free
+← Write tests/test_app_cloud.py
+Wrote file successfully: tests/test_app_cloud.py
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests/test_app_cloud.py -q 2>&1 | tail -25
+def _check_tabs(at, where):
+        """All four tabs were selected and rendered their own body for this county."""
+        tabs = {t.label: t for t in at.tabs}
+        assert set(tabs) == set(TAB_LABELS), (where, sorted(tabs))
+        for label in TAB_LABELS:
+            tab = tabs[label]
+            assert tab.children, (where, label, "tab body rendered nothing")
+            assert not tab.exception, (where, label, [e.value for e in tab.exception])
+            assert not tab.error, (where, label, [e.value for e in tab.error])
+        assert [h.value for h in tabs["Overview"].header] == [TAB_HEADERS[0]]
+        assert len(tabs["Overview"].dataframe[0].value) == 16                     # 16-county table
+>       assert len(tabs["Replay"].metric) >= 4                                    # replay metrics
+                   ^^^^^^^^^^^^^^
+E       KeyError: 'Replay'
+
+tests\test_app_cloud.py:58: KeyError
+---------------------------- Captured stderr call -----------------------------
+2026-12-01 21:39:29.431 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:522 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ===========================
+FAILED tests/test_app_cloud.py::test_all_four_tabs_render_without_processed_data
+FAILED tests/test_app_cloud.py::test_every_tab_for_every_county - KeyError: '...
+2 failed, 1 passed in 7.78s
+> build · deepseek-v4.1-flash-free
+← Edit tests/test_app_cloud.py
+Index: tests/test_app_cloud.py
+===================================================================
+--- tests/test_app_cloud.py
++++ tests/test_app_cloud.py
+@@ -52,14 +52,14 @@
+         tab = tabs[label]
+         assert tab.children, (where, label, "tab body rendered nothing")
+         assert not tab.exception, (where, label, [e.value for e in tab.exception])
+         assert not tab.error, (where, label, [e.value for e in tab.error])
+-    assert [h.value for h in tabs["Overview"].header] == [TAB_HEADERS[0]]
+-    assert len(tabs["Overview"].dataframe[0].value) == 16                     # 16-county table
+-    assert len(tabs["Replay"].metric) >= 4                                    # replay metrics
+-    assert any(NOTE in i.value for i in tabs["Live"].info)                    # live tab note
+-    assert any("share_pct" in list(df.value.columns)                         # ZIP ranking table
+-               for df in tabs["Who needs help first"].dataframe)
++    over, replay, live, zip_tab = (tabs[label] for label in TAB_LABELS)
++    assert [h.value for h in over.header] == [TAB_HEADERS[0]]
++    assert len(over.dataframe[0].value) == 16                                 # 16-county table
++    assert len(replay.metric) >= 4                                            # replay metrics
++    assert any(NOTE in i.value for i in live.info)                            # live tab note
++    assert any("share_pct" in list(df.value.columns) for df in zip_tab.dataframe)   # ZIP table
+ 
+ 
+ def test_missing_data_starts_in_demo_mode_with_the_note(empty_data):
+     at = _run()
+
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests/test_app_cloud.py -q 2>&1 | tail -25
+...                                                                      [100%]
+3 passed in 13.15s
+> build · deepseek-v4.1-flash-free
+→ Read src/app.py [limit=60, offset=262]
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && .venv\Scripts\python.exe -m pytest tests -q 2>&1 | tail -6
+........................................................................ [ 57%]
+......................................................                   [100%]
+126 passed in 90.39s (0:01:30)
+> build · deepseek-v4.1-flash-free
+$ cd /d C:\Users\adity\Downloads\Presidential-AI-Challenge && dir /b .work
+AUDIT.md
+AUDIT2.md
+oc_app.log
+oc_app.md
+oc_briefing.log
+oc_briefing.md
+oc_briefing_result.md
+oc_checklist.log
+oc_checklist.md
+oc_checklist_result.md
+packs_retry.log
+PROJECT_MAP.md
+RULES_DIGEST.md
+> build · deepseek-v4.1-flash-free
+→ Read .work/oc_briefing_result.md 
+> build · deepseek-v4.1-flash-free
+← Write .work/oc_app_result.md
+Created file successfully: .work/oc_app_result.md
+> build · deepseek-v4.1-flash-free
+Done. Everything passes. Summary:
+
+**Accessibility (`src/app.py`)**
+- Heading tree is now h1 → h2 (one per tab: "Overview — all 16 counties", "Replay the hold-out years", "Live 48-hour demo", "Who needs help first") → h3 county card (was a skipped-level `###`).
+- Map has a text legend directly under it naming both colours in words ("blue dot: measured … orange dot: baseline level — use official alerts") plus the same label in the table.
+- All 5 charts/maps now have adjacent short captions saying what they show; the top-10 table's verdict reads `✅ storm` / `– not a storm day`, and the risk metric's words are explicitly stated as the meaning (colour only repeats it).
+- Palette untouched (Okabe-Ito blue/orange), no new dependencies.
+
+**Cloud readiness**
+- `data/` reads: the only start-up/tab path is `model.daily_totals` (`data/processed`); `model`/`net`/`config` do no module-level data reads.
+- Demo mode now defaults on when `data/processed` is missing; the live tab skips the network/scoring path and shows "Note: full data not included in the hosted demo …". A missing `model.pkl` also degrades gracefully instead of crashing.
+- `requirements.txt`: reportlab/pypdfium2/pypdf corrected to the installed versions (5.1.0 / 5.15.2 / 7.0.1); every imported package present.
+- `HOSTED_DEMO.md`: exact Streamlit Community Cloud steps (main file `src/app.py`, Python 3.14, public repo or owner-authorized private repo, no secrets) and an explicit "not deployed" statement.
+
+**Test**
+- New `tests/test_app_cloud.py` repoints `config`/`model` `PROC`/`RAW` at empty temp dirs, asserts demo-on-by-default plus the hosted note, then checks each of the 4 tabs and all 16 counties render with no exception/error.
+
+`pytest tests -q` → **126 passed**.
+
+One note: `tests/test_checklist.py` (and `src/checklist.py`) appeared in the tree during my run — that's not my work, I left it alone, and it passes.

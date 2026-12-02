@@ -84,8 +84,9 @@ Claude Code with Anthropic Claude models. Claude Opus planned, directed and revi
 Claude Sonnet sub-agents wrote most of the 2026-12-01 code, analysis and text. Claude Haiku wrote
 the iterations of the overnight loop (22-23 November 2026; `.overnight/run-log.txt` shows every
 free-model attempt in that loop timed out or errored, and Haiku was the quota fallback). DeepSeek
-V4.1 Flash, run through OpenCode, wrote one bug fix (commit `d69ef9e`, the briefing schema-2
-fix; run log in `report/ai_logs/`). Other free OpenCode models (Inkling 2 Small,
+V4.1 Flash, run through OpenCode, wrote the briefing schema-2 fix (commit `d69ef9e`), the
+printable checklist pages (`src/checklist.py`) and the app accessibility and hosted-demo changes
+(run logs and prompts in `report/ai_logs/`). Claude Opus built the website in `docs/`. Other free OpenCode models (Inkling 2 Small,
 GLM 5.3 Flash, MiniMax M3.1 Flash) were tried and produced no work that was used. The student
 chose the question, data, rules and metrics, directed the work, read the result files and decided
 what each claim could say. Every number is produced by a script in this repository and checked by

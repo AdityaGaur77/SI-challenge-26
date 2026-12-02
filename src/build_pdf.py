@@ -530,8 +530,9 @@ story.append(P(
     "<b>AI tools I used.</b> Claude Code with Anthropic's Claude models. Claude Opus planned, "
     "directed and reviewed the work. Claude Sonnet sub-agents wrote most of the code, analysis and "
     "text on 1 December 2026. Claude Haiku wrote the iterations of an overnight coding loop in "
-    "late November. DeepSeek V4.1 Flash, a free model run through OpenCode, wrote one bug fix (the "
-    "briefing schema fix). Other free models were tried and produced no work I used. I directed "
+    "late November. DeepSeek V4.1 Flash, a free model run through OpenCode, wrote the "
+    "briefing schema fix, the printable checklist pages and the app's accessibility changes; "
+    "Claude Opus built the website. Other free models were tried and produced no work I used. I directed "
     "all of it: I chose the question, data, rules and metrics, read the result files, and decided "
     "what each claim could say. Every number is produced by a script in the repository and "
     "checked automatically, as the next paragraph says."))
@@ -607,8 +608,8 @@ refs = [
     "MassOutage and ODIN live outage-map documentation (mass.gov), accessed November 2026.",
     "ASTHO issue brief, &quot;Leveraging the HHS emPOWER Program for Public Health Emergency "
     "Planning&quot; (astho.org), accessed in 2026.",
-    "Code repository (private; I can share a read-only link with the organizers if asked): code, tests, stress battery, "
-    "daily logs, and the files named in Next Steps.",
+    "Code repository: github.com/AdityaGaur77/SI-challenge-26 (code, tests, stress battery, "
+    "daily logs, and the files named in Next Steps). Website: adityagaur77.github.io/SI-challenge-26.",
     "NIST AI Risk Management Framework (AI RMF 1.0), NIST AI 100-1, January 2023 "
     "(nist.gov/itl/ai-risk-management-framework).",
     "U.S. Census Bureau: 2023 ZCTA Gazetteer and American Community Survey 2024 five-year "
@@ -619,7 +620,7 @@ refs = [
     "Service wind, fire-weather and storm warnings; California Public Utilities Commission PSPS event data.",
     "AI tools: Claude Code with Anthropic Claude models (Opus planned, directed and reviewed; "
     "Sonnet sub-agents wrote most of the code, analysis and text; Haiku wrote the overnight-loop "
-    "iterations), DeepSeek V4.1 Flash through OpenCode (one bug fix), and other free OpenCode "
+    "iterations), Opus also built the website; DeepSeek V4.1 Flash through OpenCode (a bug fix, the checklist pages, app accessibility), and other free OpenCode "
     "models that were tried and produced nothing I used. Uses, direction and checks are "
     "described in Learning Achievements; numbers are checked by src/claims_check.py and "
     "tests/test_pdf_claims.py. The video credits will name the recording and editing tools. "
