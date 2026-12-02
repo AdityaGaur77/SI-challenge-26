@@ -52,3 +52,13 @@ def test_big_days_match_prospective_counts():
     assert len(b["events"]) == 50
     assert sum(e["model"] for e in b["events"]) == 22 and len(b["quiet"]["model"]) == 87 - 22
     assert sum(e["warning"] for e in b["events"]) == 13 and len(b["quiet"]["warning"]) == 111 - 13
+
+
+def test_track_record_lists_every_saved_log():
+    s = _site()
+    logs = sorted((ROOT / "data" / "live_log").glob("????-??-??.json"))
+    assert len(s["record"]) == len(logs)
+    for d in s["record"]:
+        assert (d["big"] is None) == (not d["scored"])
+    for tag in COUNTIES16:
+        assert (ROOT / "docs" / "zips" / f"{tag}_zip_priority.csv").exists()

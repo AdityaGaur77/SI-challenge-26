@@ -8,6 +8,7 @@ The page (docs/index.html) is a fixed template; it only reads window.SITE from d
 import csv
 import json
 import shutil
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -116,9 +117,38 @@ def latest_log():
     return None
 
 
+def track_record(threshold=10000):
+    """Every saved live forecast and, once scored, what Cal OES reported that day."""
+    days = []
+    for path in sorted(LIVE.glob("????-??-??.json")):
+        d = _j(path)
+        if d.get("schema") == "outage-ahead-live-log/2":
+            flags = {t for t, c in d["counties"].items() if c.get("model_flag_ge_10k")}
+            n = len(d["counties"])
+        else:  # schema 1: Alameda only
+            flags = {"alameda"} if (d.get("predicted_peak") or 0) >= threshold else set()
+            n = 1
+        sc = d.get("scored")
+        big = ({t for t, v in sc["actual_peak_by_county"].items() if v >= threshold} if sc else None)
+        days.append(dict(date=d["target_date"], counties=n,
+                         flagged=sorted(COUNTIES16[t]["name"] for t in flags),
+                         scored=sc is not None, past=d["target_date"] < date.today().isoformat(), scored_counties=len(sc["actual_peak_by_county"]) if sc else 0,
+                         big=sorted(COUNTIES16[t]["name"] for t in big) if big is not None else None,
+                         hits=len(flags & big) if big is not None else None))
+    return days
+
+
+def planner_csvs():
+    out = DOCS / "zips"
+    out.mkdir(exist_ok=True)
+    for tag in COUNTIES16:
+        shutil.copyfile(REPORT / "where" / f"{tag}_zip_priority.csv", out / f"{tag}_zip_priority.csv")
+
+
 def build():
     site = dict(headline=headline(), prospective=prospective(), counties=counties(),
-                log=latest_log(), big_days=big_days(), checks=checklist_lines())
+                log=latest_log(), big_days=big_days(), checks=checklist_lines(),
+                record=track_record())
     site["total_devices"] = sum(c["devices"] for c in site["counties"])
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.js").write_text(
@@ -128,6 +158,7 @@ def build():
     ck.mkdir(exist_ok=True)
     for tag in COUNTIES16:
         shutil.copyfile(REPORT / "checklists" / f"{tag}.html", ck / f"{tag}.html")
+    planner_csvs()
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     return site
 
