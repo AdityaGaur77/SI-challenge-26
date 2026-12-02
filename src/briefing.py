@@ -216,12 +216,19 @@ def collect(log_path: Path | None = None) -> dict:
     if not log_file:
         raise RuntimeError("no live log found in data/live_log — run daily_log.py first")
     log = json.loads(log_file.read_text())
+    if "counties" in log:               # schema 2: one entry per county; this page is Alameda's
+        al = log["counties"]["alameda"]
+        wx = dict(gust_kmh=al["forecast_gust_kmh"], precip_mm=al["forecast_precip_mm"],
+                  tmax_c=al["tmax_c"], tmin_c=al["tmin_c"])
+        log = {**log, **al, "storm_probability": al["alert_score"]}
+    else:                               # schema 1: flat fields + forecast_for_target
+        wx = log["forecast_for_target"]
 
     lead = json.loads((REPORT / "leadtime.json").read_text())["leads"]
     zipy = pd.read_csv(REPORT / "zip_priority.csv")
     g = add_features(daily_totals(FILES).join(weather_df(), how="inner"))
     g = g.rename(columns={"target": "actual"})
-    sim = similar_days(g, log["forecast_for_target"]["gust_kmh"], float(log["dry_streak_days"]), n=3)
+    sim = similar_days(g, wx["gust_kmh"], float(log["dry_streak_days"]), n=3)
     top5 = [dict(zip=str(z), devices=int(d)) for z, d in
             zip(zipy["Zip_Code"].astype(str).head(5), zipy["Power_Dependent_Devices_DME"].head(5))]
 
@@ -237,10 +244,10 @@ def collect(log_path: Path | None = None) -> dict:
                 risk_level=log["risk_level"], predicted_peak=float(log["predicted_peak"]),
                 alert_score=float(log["storm_probability"]),
                 risk_scale_holdout=[float(v) for v in log["risk_scale_holdout"]],
-                gust_kmh=float(log["forecast_for_target"]["gust_kmh"]),
-                precip_mm=float(log["forecast_for_target"]["precip_mm"]),
-                tmax_c=float(log["forecast_for_target"]["tmax_c"]),
-                tmin_c=float(log["forecast_for_target"]["tmin_c"]),
+                gust_kmh=float(wx["gust_kmh"]),
+                precip_mm=float(wx["precip_mm"]),
+                tmax_c=float(wx["tmax_c"]),
+                tmin_c=float(wx["tmin_c"]),
                 dry_streak_days=int(log["dry_streak_days"]),
                 high_and_dry=bool(log["high_and_dry"]),
                 top5_zips=top5, similar_days=sim, nearest_sites=nearest,

@@ -1,4 +1,5 @@
 """Tests for the 3.4 daily briefing. Hermetic: synthetic data, no network."""
+import json
 import sys
 from pathlib import Path
 
@@ -66,3 +67,39 @@ def test_render_marks_spanish_pending_native_review():
     html = br.render(data_dict())
     assert "SIN REVISIÓN" in html
     assert "borrador" in html.lower()
+
+
+# --- collect() against the committed live logs (real schema 1 and schema 2 files) ----
+LIVE_LOG = Path(__file__).resolve().parents[1] / "data" / "live_log"
+
+REAL_LOGS = [
+    ("2026-11-12.json", 1, dict(gust_kmh=38.9, precip_mm=0.0, tmax_c=22.6, tmin_c=13.1,
+                                dry_streak_days=9, predicted_peak=1215.0, alert_score=0.0,
+                                risk_level="Moderate", risk_scale_holdout=[764.4, 2125.0])),
+    ("2026-11-13.json", 2, dict(gust_kmh=67.7, precip_mm=42.1, tmax_c=16.5, tmin_c=11.4,
+                                dry_streak_days=0, predicted_peak=1745.5, alert_score=0.0,
+                                risk_level="Moderate", risk_scale_holdout=[764.4, 2125.0])),
+    ("2026-11-14.json", 2, dict(gust_kmh=18.5, precip_mm=0.5, tmax_c=17.8, tmin_c=10.6,
+                                dry_streak_days=1, predicted_peak=1329.0, alert_score=0.0,
+                                risk_level="Moderate", risk_scale_holdout=[764.4, 2125.0])),
+]
+
+
+@pytest.mark.parametrize("name,schema,expected", REAL_LOGS, ids=[r[0] for r in REAL_LOGS])
+def test_collect_reads_committed_live_log(name, schema, expected):
+    path = LIVE_LOG / name
+    if not path.exists():
+        pytest.skip(f"committed live log missing: {path}")
+    raw = json.loads(path.read_text())
+    assert raw["schema"] == f"outage-ahead-live-log/{schema}"   # the test covers both layouts
+    d = br.collect(path)
+    assert d["target_date"] == name.removesuffix(".json")
+    for key, want in expected.items():
+        if isinstance(want, float):
+            assert d[key] == pytest.approx(want), key
+        else:
+            assert d[key] == want, key
+    assert len(d["top5_zips"]) == 5
+    assert len(d["model_pack_short"]) == 12
+    assert d["leadtime"]["n_events"] > 0
+    assert d["similar_days"]
