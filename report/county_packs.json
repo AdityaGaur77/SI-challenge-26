@@ -1,0 +1,1075 @@
+{
+ "experiment": "per-county packs for the 16 B2 counties",
+ "protocol": "DECISIONS 2026-12-01 (pre-registered); frozen design, B2/B7 fold rules",
+ "threshold": 10000,
+ "test_years": [
+  2024,
+  2025
+ ],
+ "min_events": 8,
+ "baseline_label": "baseline level \u2014 rely on the official warning feed",
+ "counties": {
+  "alameda": {
+   "tag": "alameda",
+   "events": 11,
+   "events_by_year": {
+    "2024": 8,
+    "2025": 3
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_alameda_2021.csv",
+    "eaglei_alameda_2022.csv",
+    "eaglei_alameda_2023.csv",
+    "eaglei_alameda_2024.csv",
+    "eaglei_alameda_2025.csv",
+    "weather_alameda_ti.csv",
+    "wxfc_alameda_ti_0_day1.csv",
+    "wxfc_alameda_ti_1_day1.csv",
+    "wxfc_alameda_ti_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAC001', 'CAZ508', 'CAZ510', 'CAZ515']",
+   "model10": {
+    "caught": 3,
+    "catch": 0.2727,
+    "ci": [
+     0.0,
+     0.5455
+    ]
+   },
+   "persistence10": {
+    "caught": 3,
+    "catch": 0.2727,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 4,
+    "catch": 0.3636,
+    "ci": null
+   },
+   "model30": {
+    "caught": 3,
+    "catch": 0.2727,
+    "ci": [
+     0.0,
+     0.5455
+    ]
+   },
+   "persistence30": {
+    "caught": 3,
+    "catch": 0.2727,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 4,
+    "catch": 0.3636,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "contracosta": {
+   "tag": "contracosta",
+   "events": 6,
+   "events_by_year": {
+    "2024": 5,
+    "2025": 1
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_contracosta_2021.csv",
+    "eaglei_contracosta_2022.csv",
+    "eaglei_contracosta_2023.csv",
+    "eaglei_contracosta_2024.csv",
+    "eaglei_contracosta_2025.csv",
+    "weather_contracosta_ti.csv",
+    "wxfc_contracosta_ti_0_day1.csv",
+    "wxfc_contracosta_ti_1_day1.csv",
+    "wxfc_contracosta_ti_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAZ508', 'CAZ510', 'CAZ515']",
+   "model10": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": [
+     0.0,
+     0.6667
+    ]
+   },
+   "persistence10": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "model30": {
+    "caught": 4,
+    "catch": 0.6667,
+    "ci": [
+     0.3333,
+     1.0
+    ]
+   },
+   "persistence30": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "kern": {
+   "tag": "kern",
+   "events": 7,
+   "events_by_year": {
+    "2024": 4,
+    "2025": 3
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_kern_2021.csv",
+    "eaglei_kern_2022.csv",
+    "eaglei_kern_2023.csv",
+    "eaglei_kern_2024.csv",
+    "eaglei_kern_2025.csv",
+    "weather_kern_ti.csv",
+    "wxfc_kern_0_day1.csv",
+    "wxfc_kern_1_day1.csv",
+    "wxfc_kern_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 0,
+    "catch": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "persistence10": {
+    "caught": 2,
+    "catch": 0.2857,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 1,
+    "catch": 0.1429,
+    "ci": [
+     0.0,
+     0.4286
+    ]
+   },
+   "persistence30": {
+    "caught": 4,
+    "catch": 0.5714,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1095,
+   "n_train_rows_by_year": {
+    "2024": 1093,
+    "2025": 1096
+   }
+  },
+  "marin": {
+   "tag": "marin",
+   "events": 7,
+   "events_by_year": {
+    "2024": 7,
+    "2025": 0
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_marin_2021.csv",
+    "eaglei_marin_2022.csv",
+    "eaglei_marin_2023.csv",
+    "eaglei_marin_2024.csv",
+    "eaglei_marin_2025.csv",
+    "weather_marin_ti.csv",
+    "wxfc_marin_0_day1.csv",
+    "wxfc_marin_1_day1.csv",
+    "wxfc_marin_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAZ502', 'CAZ505', 'CAZ506']",
+   "model10": {
+    "caught": 4,
+    "catch": 0.5714,
+    "ci": [
+     0.1429,
+     0.8571
+    ]
+   },
+   "persistence10": {
+    "caught": 3,
+    "catch": 0.4286,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 1,
+    "catch": 0.1429,
+    "ci": null
+   },
+   "model30": {
+    "caught": 5,
+    "catch": 0.7143,
+    "ci": [
+     0.4286,
+     1.0
+    ]
+   },
+   "persistence30": {
+    "caught": 3,
+    "catch": 0.4286,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 2,
+    "catch": 0.2857,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1082,
+    "2025": 1096
+   }
+  },
+  "monterey": {
+   "tag": "monterey",
+   "events": 17,
+   "events_by_year": {
+    "2024": 8,
+    "2025": 9
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_monterey_2021.csv",
+    "eaglei_monterey_2022.csv",
+    "eaglei_monterey_2023.csv",
+    "eaglei_monterey_2024.csv",
+    "eaglei_monterey_2025.csv",
+    "weather_monterey_ti.csv",
+    "wxfc_monterey_0_day1.csv",
+    "wxfc_monterey_1_day1.csv",
+    "wxfc_monterey_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAZ516', 'CAZ517', 'CAZ528', 'CAZ529', 'CAZ530']",
+   "model10": {
+    "caught": 10,
+    "catch": 0.5882,
+    "ci": [
+     0.3529,
+     0.8235
+    ]
+   },
+   "persistence10": {
+    "caught": 10,
+    "catch": 0.5882,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 1,
+    "catch": 0.0588,
+    "ci": null
+   },
+   "model30": {
+    "caught": 11,
+    "catch": 0.6471,
+    "ci": [
+     0.4118,
+     0.8824
+    ]
+   },
+   "persistence30": {
+    "caught": 11,
+    "catch": 0.6471,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 2,
+    "catch": 0.1176,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "nevada": {
+   "tag": "nevada",
+   "events": 5,
+   "events_by_year": {
+    "2024": 2,
+    "2025": 3
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_nevada_2021.csv",
+    "eaglei_nevada_2022.csv",
+    "eaglei_nevada_2023.csv",
+    "eaglei_nevada_2024.csv",
+    "eaglei_nevada_2025.csv",
+    "weather_nevada_ti.csv",
+    "wxfc_nevada_0_day1.csv",
+    "wxfc_nevada_1_day1.csv",
+    "wxfc_nevada_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 0,
+    "catch": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "persistence10": {
+    "caught": 1,
+    "catch": 0.2,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 2,
+    "catch": 0.4,
+    "ci": [
+     0.0,
+     0.8
+    ]
+   },
+   "persistence30": {
+    "caught": 1,
+    "catch": 0.2,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1086,
+   "n_train_rows_by_year": {
+    "2024": 1078,
+    "2025": 1089
+   }
+  },
+  "placer": {
+   "tag": "placer",
+   "events": 4,
+   "events_by_year": {
+    "2024": 3,
+    "2025": 1
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_placer_2021.csv",
+    "eaglei_placer_2022.csv",
+    "eaglei_placer_2023.csv",
+    "eaglei_placer_2024.csv",
+    "eaglei_placer_2025.csv",
+    "weather_placer_ti.csv",
+    "wxfc_placer_0_day1.csv",
+    "wxfc_placer_1_day1.csv",
+    "wxfc_placer_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 0,
+    "catch": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "persistence10": {
+    "caught": 1,
+    "catch": 0.25,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 1,
+    "catch": 0.25,
+    "ci": [
+     0.0,
+     0.75
+    ]
+   },
+   "persistence30": {
+    "caught": 2,
+    "catch": 0.5,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1091,
+   "n_train_rows_by_year": {
+    "2024": 1085,
+    "2025": 1094
+   }
+  },
+  "plumas": {
+   "tag": "plumas",
+   "events": 6,
+   "events_by_year": {
+    "2024": 4,
+    "2025": 2
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_plumas_2021.csv",
+    "eaglei_plumas_2022.csv",
+    "eaglei_plumas_2023.csv",
+    "eaglei_plumas_2024.csv",
+    "eaglei_plumas_2025.csv",
+    "weather_plumas_ti.csv",
+    "wxfc_plumas_0_day1.csv",
+    "wxfc_plumas_1_day1.csv",
+    "wxfc_plumas_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 0,
+    "catch": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "persistence10": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": [
+     0.0,
+     0.6667
+    ]
+   },
+   "persistence30": {
+    "caught": 3,
+    "catch": 0.5,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 873,
+   "n_train_rows_by_year": {
+    "2024": 934,
+    "2025": 915
+   }
+  },
+  "sacramento": {
+   "tag": "sacramento",
+   "events": 26,
+   "events_by_year": {
+    "2024": 12,
+    "2025": 14
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_sacramento_2021.csv",
+    "eaglei_sacramento_2022.csv",
+    "eaglei_sacramento_2023.csv",
+    "eaglei_sacramento_2024.csv",
+    "eaglei_sacramento_2025.csv",
+    "weather_sacramento_ti.csv",
+    "wxfc_sacramento_0_day1.csv",
+    "wxfc_sacramento_1_day1.csv",
+    "wxfc_sacramento_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 8,
+    "catch": 0.3077,
+    "ci": [
+     0.1538,
+     0.5
+    ]
+   },
+   "persistence10": {
+    "caught": 3,
+    "catch": 0.1154,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 9,
+    "catch": 0.3462,
+    "ci": [
+     0.1538,
+     0.5385
+    ]
+   },
+   "persistence30": {
+    "caught": 5,
+    "catch": 0.1923,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "EAGLE-I mixes SMUD and PG&E customers",
+   "label": "measured",
+   "n_train_rows_live": 1095,
+   "n_train_rows_by_year": {
+    "2024": 1095,
+    "2025": 1096
+   }
+  },
+  "sanfrancisco": {
+   "tag": "sanfrancisco",
+   "events": 11,
+   "events_by_year": {
+    "2024": 3,
+    "2025": 8
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_sanfrancisco_2021.csv",
+    "eaglei_sanfrancisco_2022.csv",
+    "eaglei_sanfrancisco_2023.csv",
+    "eaglei_sanfrancisco_2024.csv",
+    "eaglei_sanfrancisco_2025.csv",
+    "weather_sanfrancisco_ti.csv",
+    "wxfc_sanfrancisco_0_day1.csv",
+    "wxfc_sanfrancisco_1_day1.csv",
+    "wxfc_sanfrancisco_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAZ006', 'CAZ509']",
+   "model10": {
+    "caught": 2,
+    "catch": 0.1818,
+    "ci": [
+     0.0,
+     0.4545
+    ]
+   },
+   "persistence10": {
+    "caught": 3,
+    "catch": 0.2727,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 1,
+    "catch": 0.0909,
+    "ci": null
+   },
+   "model30": {
+    "caught": 3,
+    "catch": 0.2727,
+    "ci": [
+     0.0,
+     0.5455
+    ]
+   },
+   "persistence30": {
+    "caught": 4,
+    "catch": 0.3636,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 1,
+    "catch": 0.0909,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "sanjoaquin": {
+   "tag": "sanjoaquin",
+   "events": 8,
+   "events_by_year": {
+    "2024": 6,
+    "2025": 2
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_sanjoaquin_2021.csv",
+    "eaglei_sanjoaquin_2022.csv",
+    "eaglei_sanjoaquin_2023.csv",
+    "eaglei_sanjoaquin_2024.csv",
+    "eaglei_sanjoaquin_2025.csv",
+    "weather_sanjoaquin_ti.csv",
+    "wxfc_sanjoaquin_0_day1.csv",
+    "wxfc_sanjoaquin_1_day1.csv",
+    "wxfc_sanjoaquin_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 2,
+    "catch": 0.25,
+    "ci": [
+     0.0,
+     0.625
+    ]
+   },
+   "persistence10": {
+    "caught": 2,
+    "catch": 0.25,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 3,
+    "catch": 0.375,
+    "ci": [
+     0.125,
+     0.75
+    ]
+   },
+   "persistence30": {
+    "caught": 3,
+    "catch": 0.375,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1087,
+    "2025": 1096
+   }
+  },
+  "sanmateo": {
+   "tag": "sanmateo",
+   "events": 15,
+   "events_by_year": {
+    "2024": 8,
+    "2025": 7
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_sanmateo_2021.csv",
+    "eaglei_sanmateo_2022.csv",
+    "eaglei_sanmateo_2023.csv",
+    "eaglei_sanmateo_2024.csv",
+    "eaglei_sanmateo_2025.csv",
+    "weather_sanmateo_ti.csv",
+    "wxfc_sanmateo_0_day1.csv",
+    "wxfc_sanmateo_1_day1.csv",
+    "wxfc_sanmateo_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAZ508', 'CAZ509', 'CAZ512']",
+   "model10": {
+    "caught": 6,
+    "catch": 0.4,
+    "ci": [
+     0.1333,
+     0.6667
+    ]
+   },
+   "persistence10": {
+    "caught": 5,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 3,
+    "catch": 0.2,
+    "ci": null
+   },
+   "model30": {
+    "caught": 10,
+    "catch": 0.6667,
+    "ci": [
+     0.4,
+     0.8667
+    ]
+   },
+   "persistence30": {
+    "caught": 6,
+    "catch": 0.4,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 5,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "measured",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "santaclara": {
+   "tag": "santaclara",
+   "events": 18,
+   "events_by_year": {
+    "2024": 10,
+    "2025": 8
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_santaclara_2021.csv",
+    "eaglei_santaclara_2022.csv",
+    "eaglei_santaclara_2023.csv",
+    "eaglei_santaclara_2024.csv",
+    "eaglei_santaclara_2025.csv",
+    "weather_santaclara_ti.csv",
+    "wxfc_santaclara_ti_0_day1.csv",
+    "wxfc_santaclara_ti_1_day1.csv",
+    "wxfc_santaclara_ti_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAC085', 'CAZ512', 'CAZ513', 'CAZ515', 'CAZ529']",
+   "model10": {
+    "caught": 9,
+    "catch": 0.5,
+    "ci": [
+     0.2778,
+     0.7222
+    ]
+   },
+   "persistence10": {
+    "caught": 6,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 2,
+    "catch": 0.1111,
+    "ci": null
+   },
+   "model30": {
+    "caught": 12,
+    "catch": 0.6667,
+    "ci": [
+     0.4444,
+     0.8889
+    ]
+   },
+   "persistence30": {
+    "caught": 8,
+    "catch": 0.4444,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 3,
+    "catch": 0.1667,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "measured",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1084,
+    "2025": 1096
+   }
+  },
+  "santacruz": {
+   "tag": "santacruz",
+   "events": 15,
+   "events_by_year": {
+    "2024": 9,
+    "2025": 6
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_santacruz_2021.csv",
+    "eaglei_santacruz_2022.csv",
+    "eaglei_santacruz_2023.csv",
+    "eaglei_santacruz_2024.csv",
+    "eaglei_santacruz_2025.csv",
+    "weather_santacruz_ti.csv",
+    "wxfc_santacruz_0_day1.csv",
+    "wxfc_santacruz_1_day1.csv",
+    "wxfc_santacruz_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAZ512', 'CAZ529']",
+   "model10": {
+    "caught": 7,
+    "catch": 0.4667,
+    "ci": [
+     0.2,
+     0.7333
+    ]
+   },
+   "persistence10": {
+    "caught": 5,
+    "catch": 0.3333,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 2,
+    "catch": 0.1333,
+    "ci": null
+   },
+   "model30": {
+    "caught": 8,
+    "catch": 0.5333,
+    "ci": [
+     0.2667,
+     0.8
+    ]
+   },
+   "persistence30": {
+    "caught": 6,
+    "catch": 0.4,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 3,
+    "catch": 0.2,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "measured",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "solano": {
+   "tag": "solano",
+   "events": 6,
+   "events_by_year": {
+    "2024": 6,
+    "2025": 0
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_solano_2021.csv",
+    "eaglei_solano_2022.csv",
+    "eaglei_solano_2023.csv",
+    "eaglei_solano_2024.csv",
+    "eaglei_solano_2025.csv",
+    "weather_solano_ti.csv",
+    "wxfc_solano_0_day1.csv",
+    "wxfc_solano_1_day1.csv",
+    "wxfc_solano_2_day1.csv"
+   ],
+   "warning_source": "not available \u2014 no IEM file cached for this county's office; never faked",
+   "model10": {
+    "caught": 2,
+    "catch": 0.3333,
+    "ci": [
+     0.0,
+     0.6667
+    ]
+   },
+   "persistence10": {
+    "caught": 1,
+    "catch": 0.1667,
+    "ci": null
+   },
+   "warning10": null,
+   "model30": {
+    "caught": 4,
+    "catch": 0.6667,
+    "ci": [
+     0.3333,
+     1.0
+    ]
+   },
+   "persistence30": {
+    "caught": 1,
+    "catch": 0.1667,
+    "ci": null
+   },
+   "warning30": null,
+   "caveat": "",
+   "label": "baseline level \u2014 rely on the official warning feed",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  },
+  "sonoma": {
+   "tag": "sonoma",
+   "events": 15,
+   "events_by_year": {
+    "2024": 10,
+    "2025": 5
+   },
+   "weather_basis": "as-issued previous-day-1 forecast",
+   "data_files": [
+    "eaglei_sonoma_2021.csv",
+    "eaglei_sonoma_2022.csv",
+    "eaglei_sonoma_2023.csv",
+    "eaglei_sonoma_2024.csv",
+    "eaglei_sonoma_2025.csv",
+    "weather_sonoma_ti.csv",
+    "wxfc_sonoma_ti_0_day1.csv",
+    "wxfc_sonoma_ti_1_day1.csv",
+    "wxfc_sonoma_ti_2_day1.csv"
+   ],
+   "warning_source": "mtr office IEM VTEC, zones ['CAC097', 'CAZ503', 'CAZ504', 'CAZ506']",
+   "model10": {
+    "caught": 5,
+    "catch": 0.3333,
+    "ci": [
+     0.1333,
+     0.6
+    ]
+   },
+   "persistence10": {
+    "caught": 6,
+    "catch": 0.4,
+    "ci": null
+   },
+   "warning10": {
+    "caught": 1,
+    "catch": 0.0667,
+    "ci": null
+   },
+   "model30": {
+    "caught": 7,
+    "catch": 0.4667,
+    "ci": [
+     0.2,
+     0.7333
+    ]
+   },
+   "persistence30": {
+    "caught": 6,
+    "catch": 0.4,
+    "ci": null
+   },
+   "warning30": {
+    "caught": 4,
+    "catch": 0.2667,
+    "ci": null
+   },
+   "caveat": "",
+   "label": "measured",
+   "n_train_rows_live": 1093,
+   "n_train_rows_by_year": {
+    "2024": 1083,
+    "2025": 1096
+   }
+  }
+ },
+ "crosscheck": {
+  "new12_events": 127,
+  "new12_caught": 59,
+  "new12_catch": 0.4646,
+  "b7_events": 127,
+  "b7_catch": 0.4646,
+  "matches_b7": true,
+  "four_originals": {
+   "alameda": {
+    "here": {
+     "events": 11,
+     "catch10": 0.2727,
+     "catch30": 0.2727
+    },
+    "multi_county_json": {
+     "events": 11,
+     "catch10": 0.25,
+     "catch30": 0.417
+    },
+    "fairtest_json_k30": {
+     "events": 11,
+     "caught": 4
+    },
+    "here_k30_caught": 3
+   },
+   "contracosta": {
+    "here": {
+     "events": 6,
+     "catch10": 0.3333,
+     "catch30": 0.6667
+    },
+    "multi_county_json": {
+     "events": 6,
+     "catch10": 0.4,
+     "catch30": 0.5
+    },
+    "fairtest_json_k30": {
+     "events": 6,
+     "caught": 4
+    },
+    "here_k30_caught": 4
+   },
+   "santaclara": {
+    "here": {
+     "events": 18,
+     "catch10": 0.5,
+     "catch30": 0.6667
+    },
+    "multi_county_json": {
+     "events": 18,
+     "catch10": 0.5,
+     "catch30": 0.65
+    },
+    "fairtest_json_k30": {
+     "events": 18,
+     "caught": 13
+    },
+    "here_k30_caught": 12
+   },
+   "sonoma": {
+    "here": {
+     "events": 15,
+     "catch10": 0.3333,
+     "catch30": 0.4667
+    },
+    "multi_county_json": {
+     "events": 15,
+     "catch10": 0.35,
+     "catch30": 0.7
+    },
+    "fairtest_json_k30": {
+     "events": 15,
+     "caught": 8
+    },
+    "here_k30_caught": 7
+   }
+  }
+ },
+ "placer_note": {
+  "landing_day_events": [
+   "2024-01-01",
+   "2024-02-05",
+   "2024-02-06",
+   "2024-08-12",
+   "2025-06-30"
+  ],
+  "issue_day_events": [
+   "2024-02-05",
+   "2024-02-06",
+   "2024-08-12",
+   "2025-06-30"
+  ]
+ },
+ "generated_at": "2026-12-02T03:11:54+00:00"
+}

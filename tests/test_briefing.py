@@ -103,3 +103,39 @@ def test_collect_reads_committed_live_log(name, schema, expected):
     assert len(d["model_pack_short"]) == 12
     assert d["leadtime"]["n_events"] > 0
     assert d["similar_days"]
+
+
+# --- per-county briefing (the 12 added counties use report/where/ tables) --------------
+def _county_log(tmp_path, tag="marin"):
+    src = json.loads((LIVE_LOG / "2026-11-14.json").read_text())
+    entry = dict(src["counties"]["alameda"], county=tag,
+                 model_pack={"path": f"src/packs/{tag}_live.pkl", "sha256": "ab" * 8})
+    doc = dict(src, counties={**src["counties"], tag: entry,
+                              "kern": {"county": "kern", "live_model": False,
+                                       "note": "live forecast not available for this county yet"}})
+    path = tmp_path / "2026-11-14.json"
+    path.write_text(json.dumps(doc))
+    return path
+
+
+def test_briefing_for_another_county_uses_its_where_tables(tmp_path):
+    if not (Path(__file__).resolve().parents[1] / "data" / "processed" / "weather_marin_ti.csv").exists():
+        pytest.skip("local processed data not present")
+    d = br.collect(_county_log(tmp_path), "marin")
+    zipy = pd.read_csv(br.REPORT / "where" / "marin_zip_priority.csv")
+    assert [z["zip"] for z in d["top5_zips"]] == [str(z) for z in zipy["Zip_Code"].head(5)]
+    assert d["county_name"] == "Marin" and d["similar_days"]
+    html = br.render(d)
+    assert "Shift briefing · Marin County" in html
+    assert "9,194" not in html and "94588" not in html            # Alameda-only sentences stay out
+    cp = json.loads((br.REPORT / "county_packs.json").read_text())["counties"]["marin"]
+    assert cp["label"] in html                                    # the honest label is on the page
+    assert "Mañana" in html and html.count("BORRADOR SIN REVISIÓN") == 1   # no new Spanish text added
+
+
+def test_briefing_county_without_live_model_and_unknown_county_fail_loudly(tmp_path):
+    path = _county_log(tmp_path)
+    with pytest.raises(RuntimeError, match="not available"):
+        br.collect(path, "kern")
+    with pytest.raises(ValueError):
+        br.collect(path, "napa")                                  # not one of the 16

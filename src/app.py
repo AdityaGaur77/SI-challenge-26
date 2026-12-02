@@ -10,14 +10,14 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from config import (REPORT, WX_URL, FORECAST_URL, FORECAST_URL7, UA, EVENT_THRESHOLD, WX_POINTS,
-                    FILES, TEST_YEARS, HOME_ZIPS)
+                    FILES, TEST_YEARS, HOME_ZIPS, COUNTIES16, CENTROIDS16, ti_points)
 from model import FEATS, WXCOLS, add_features, daily_totals, issue_day_row, weather_df
 import net
 
 # Anchor every artifact to this file, not the launch cwd: `streamlit run` from any directory must work.
 HERE = Path(__file__).resolve().parent
 
-st.set_page_config(page_title="Outage Ahead · Alameda County", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Outage Ahead · 16 California counties", page_icon="⚡", layout="wide")
 
 # Modern skin: kill Streamlit chrome, card the metrics, restyle the tabs. Theme colors
 # (warm paper background, amber accent) live in .streamlit/config.toml.
@@ -49,19 +49,80 @@ st.markdown(
 )
 
 st.title("Outage Ahead")
-st.caption("A next-day outage forecast for Alameda County, built on public data only: "
+st.caption("A next-day outage forecast for 16 California counties (Alameda is the home county), built on public data only: "
            "DOE/ORNL EAGLE-I, HHS emPOWER, NOAA weather. This is an advisory planning aid, "
            "not an emergency alert — real life-safety decisions run through county channels.")
 
 
+FOUR = ("alameda", "contracosta", "santaclara", "sonoma")   # frozen four-county replay packs
+NAME2TAG = {c["name"]: t for t, c in COUNTIES16.items()}
+FROZEN_NOTE = ("The PDF headline is the frozen four-county result. The county numbers in this app are a "
+               "separate per-county test (report/county_packs.md) and do not change that headline.")
+
+
 @st.cache_data(show_spinner=False)
-def daily():
-    return daily_totals(FILES)
+def daily(tag="alameda"):
+    return daily_totals(FILES) if tag == "alameda" else daily_totals(range(2021, 2026), tag)
+
+
+@st.cache_data(show_spinner=False)
+def county_packs():
+    """Per-county held-out results, read at run time (null numbers until the forecasts are scored)."""
+    return json.loads((REPORT / "county_packs.json").read_text())
+
+
+@st.cache_data(show_spinner=False)
+def audit_excluded():
+    d = json.loads((REPORT / "b2_county_audit.json").read_text())["counties"]
+    return {k: v["events_2024_2025"] for k, v in d.items() if not v["included"]}
+
+
+def pretty(tag):
+    return {"eldorado": "El Dorado", "sanbenito": "San Benito", "sanluisobispo": "San Luis Obispo",
+            "santabarbara": "Santa Barbara"}.get(tag, tag.title())
+
+
+def pct(x):
+    return "—" if x is None else f"{x:.0%}"
+
+
+def ci_txt(m):
+    return "—" if not m or not m.get("ci") else f"{m['catch']:.0%} ({m['ci'][0]:.0%}–{m['ci'][1]:.0%})"
+
+
+def label_note(r):
+    """Why a county is labelled baseline-level, from the same integer rule county_packs.py applies."""
+    if r["events"] is None:
+        return r.get("reason") or "no scored held-out result"
+    if r["events"] < county_packs()["min_events"]:
+        return f"only {r['events']} held-out big days (the rule needs {county_packs()['min_events']})"
+    return "the model did not catch more big days than 'yesterday was bad' persistence at 30 days"
 
 
 @st.cache_data(show_spinner=False)
 def priority():
     return pd.read_csv(REPORT / "zip_priority.csv")
+
+
+@st.cache_data(show_spinner=False)
+def zips_for(tag):
+    """Alameda keeps its original table (home-ZIP columns); the others use report/where/."""
+    return priority() if tag == "alameda" else pd.read_csv(REPORT / "where" / f"{tag}_zip_priority.csv")
+
+
+@st.cache_data(show_spinner=False)
+def where_summary():
+    return json.loads((REPORT / "where" / "summary.json").read_text())
+
+
+@st.cache_data(show_spinner=False)
+def gap_for(tag):
+    """Nearest library / fire-station rows for the county's top ZIPs (report/where/<tag>_gap.csv)."""
+    g = pd.read_csv(REPORT / "where" / f"{tag}_gap.csv", dtype={"zip": str})
+    fmt = lambda n, km: "—" if not isinstance(n, str) else f"{n} ({km} km)"
+    return pd.DataFrame({"ZIP": g["zip"], "devices": g["devices"],
+                         "nearest library": [fmt(n, k) for n, k in zip(g["library"], g["library_km"])],
+                         "nearest fire station": [fmt(n, k) for n, k in zip(g["fire_station"], g["fire_station_km"])]})
 
 
 WXAPI = ("wind_speed_10m_max", "wind_gusts_10m_max", "precipitation_sum",
@@ -91,20 +152,20 @@ def _point_max(urls):
 
 
 @st.cache_data(show_spinner=False, ttl=900)
-def archive(start, end):
+def archive(start, end, pts=WX_POINTS):
     """Recent-window daily weather (NOAA aggregates via Open-Meteo, no key)."""
-    return _point_max([WX_URL.format(lat=lat, lon=lon, a=start, b=end) for lat, lon, _ in WX_POINTS])
+    return _point_max([WX_URL.format(lat=lat, lon=lon, a=start, b=end) for lat, lon, _ in pts])
 
 
 @st.cache_data(show_spinner=False, ttl=1800)
-def forecast():
-    return _point_max([FORECAST_URL.format(lat=lat, lon=lon) for lat, lon, _ in WX_POINTS])
+def forecast(pts=WX_POINTS):
+    return _point_max([FORECAST_URL.format(lat=lat, lon=lon) for lat, lon, _ in pts])
 
 
 @st.cache_data(show_spinner=False, ttl=1800)
-def forecast7():
+def forecast7(pts=WX_POINTS):
     """Week-long outlook: planning context only — the MODEL stays next-day only."""
-    return _point_max([FORECAST_URL7.format(lat=lat, lon=lon) for lat, lon, _ in WX_POINTS])
+    return _point_max([FORECAST_URL7.format(lat=lat, lon=lon) for lat, lon, _ in pts])
 
 
 @st.cache_resource
@@ -114,6 +175,7 @@ def model_pack():
 
 
 pk = model_pack()
+CP = county_packs()["counties"]
 metrics = json.loads((REPORT / "metrics.json").read_text())
 
 demo_mode = st.sidebar.checkbox(
@@ -123,8 +185,8 @@ demo_mode = st.sidebar.checkbox(
 st.sidebar.caption("Outage Ahead · advisory planning aid · not an emergency alert")
 
 
-def frame_with(wx_df):
-    g = add_features(daily().join(wx_df, how="outer"))
+def frame_with(wx_df, tag="alameda"):
+    g = add_features(daily(tag).join(wx_df, how="outer"))
     for c in WXCOLS:
         g[c] = g[c].interpolate(limit=3)
     return g
@@ -132,8 +194,26 @@ def frame_with(wx_df):
 
 @st.cache_data(show_spinner=False)
 def replay_pack(tag, year):
-    with open(HERE / f"replay_{tag}_{year}.pkl", "rb") as fh:
+    """Frozen four-county pack, or src/packs/<tag>_<year>.pkl for the other 12 (None if missing)."""
+    path = HERE / f"replay_{tag}_{year}.pkl" if tag in FOUR else HERE / "packs" / f"{tag}_{year}.pkl"
+    if not path.exists():
+        return None
+    with open(path, "rb") as fh:
         return pickle.load(fh)
+
+
+@st.cache_resource
+def live_pack(tag):
+    """Alameda: the shipped model.pkl. Others: src/packs/<tag>_live.pkl, or None if not built."""
+    if tag == "alameda":
+        return pk
+    path = HERE / "packs" / f"{tag}_live.pkl"
+    return pickle.loads(path.read_bytes()) if path.exists() else None
+
+
+def _cols(est, row):
+    names = getattr(est, "feature_names_in_", None)     # heads were fit on their usable columns
+    return row if names is None else row.reindex(columns=list(names))
 
 
 @st.cache_data(show_spinner=False)
@@ -151,7 +231,64 @@ def gap_map():
     return json.loads((REPORT / "resource_gap.json").read_text())["top5"]
 
 
-tab_replay, tab_live, tab_zip = st.tabs(["Replay the hold-out years", "Live 48-hour demo", "Who needs help first"])
+county_label = st.selectbox("County", [c["name"] for c in COUNTIES16.values()], key="county")
+tag = NAME2TAG[county_label]
+R = CP[tag]
+with st.expander("31 PG&E counties not covered", expanded=False):
+    st.markdown("These counties are named, not silently left out. Each had too few past outage days to measure:"
+                "\n\n" + "\n".join(f"- {pretty(k)}: too few past outage days to measure: {n} in 2024-25"
+                                  for k, n in audit_excluded().items()))
+
+tab_over, tab_replay, tab_live, tab_zip = st.tabs(
+    ["Overview", "Replay the hold-out years", "Live 48-hour demo", "Who needs help first"])
+
+with tab_over:
+    rows = []
+    for t, c in COUNTIES16.items():
+        r = CP[t]
+        w = r.get("warning30")
+        rows.append({"county": c["name"],
+                     "held-out events": "—" if r["events"] is None else str(r["events"]),
+                     "catch top-10 (95% CI)": ci_txt(r.get("model10")),
+                     "catch top-30 (95% CI)": ci_txt(r.get("model30")),
+                     "persistence top-10": pct((r.get("persistence10") or {}).get("catch")),
+                     "persistence top-30": pct((r.get("persistence30") or {}).get("catch")),
+                     "warning feed": pct(w["catch"]) if w else "not available",
+                     "label": r["label"],
+                     "caveat": r.get("caveat") or ("" if r["events"] is not None else r.get("reason", ""))})
+    tbl = pd.DataFrame(rows)
+    st.markdown("**All 16 counties, measured the same way.** Each county's own held-out 2024 and 2025 big days "
+                "(10,000+ customers out), trained on earlier years only. A county is labelled "
+                "*measured* only if it has at least 8 held-out events and its top-30 list beat persistence; "
+                "otherwise it is **baseline level — rely on the official warning feed**.")
+    mp = pd.DataFrame({"lat": [CENTROIDS16[t][0] for t in COUNTIES16], "lon": [CENTROIDS16[t][1] for t in COUNTIES16],
+                       "color": ["#0072B2" if CP[t]["label"] == "measured" else "#E69F00" for t in COUNTIES16],
+                       "size": 12000})
+    st.map(mp, latitude="lat", longitude="lon", color="color", size="size", height=360)
+    st.caption("Blue dot = measured · orange dot = baseline level (rely on the official warning feed). "
+               "The table below carries the same label in words.")
+    st.dataframe(tbl, width="stretch", hide_index=True)
+    st.markdown(f"### {county_label} County")
+    if R["label"] == "measured":
+        st.success(f"**Label: measured.** {R['events']} big days in 2024-25. Flagging the 10 top-ranked days a year "
+                   f"caught {R['model10']['caught']} of them ({R['model10']['catch']:.0%}); the top 30, "
+                   f"{R['model30']['caught']} ({R['model30']['catch']:.0%}, 95% range "
+                   f"{R['model30']['ci'][0]:.0%}–{R['model30']['ci'][1]:.0%}). 'Yesterday was bad' persistence "
+                   f"caught {R['persistence30']['caught']} at 30 days. "
+                   + (f"The official warning feed caught {R['warning30']['caught']} using fewer flags."
+                      if R.get("warning30") else "A warning-feed comparison is not available for this county."))
+    elif R["events"] is None:
+        st.warning(f"**Label: {R['label']}.** No result is shown: {label_note(R)}. For this county, "
+                   "use the official warning feed (NWS / PG&E) — this app does not claim a measured forecast here.")
+    else:
+        st.warning(f"**Label: {R['label']}.** {R['events']} big days in 2024-25; top-10 caught "
+                   f"{R['model10']['caught']}, top-30 caught {R['model30']['caught']} "
+                   f"(persistence {R['persistence30']['caught']} at 30 days) — {label_note(R)}. "
+                   "The numbers are shown for transparency; do not read them as a dependable forecast. "
+                   "Rely on the official warning feed.")
+    if R.get("caveat"):
+        st.caption(f"Caveat: {R['caveat']}.")
+    st.caption(FROZEN_NOTE)
 
 with tab_replay:
     with st.expander("ℹ️ How to read this", expanded=True):
@@ -183,67 +320,79 @@ with tab_replay:
                    "contracosta": ("Contra Costa", "internal-point tripod (fixed rule); same frozen folds"),
                    "santaclara": ("Santa Clara", "internal-point tripod (fixed rule); same frozen folds"),
                    "sonoma": ("Sonoma", "internal-point tripod (fixed rule); same frozen folds")}
-    pcol, ycol = st.columns(2)
-    county_label = pcol.selectbox("County", ["Alameda", "Contra Costa", "Santa Clara", "Sonoma"])
-    tag = county_label.lower().replace(" ", "")
-    year = ycol.selectbox("Hold-out year", list(TEST_YEARS), index=1)
+    year = st.selectbox("Hold-out year", list(TEST_YEARS), index=1)
     pack = replay_pack(tag, year)
-    acc = np.array(pack["actual"])
-    n_events = int((acc >= EVENT_THRESHOLD).sum())
-    mae = int(round(np.mean(np.abs(acc - np.array(pack["predicted"]))), 0))
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Storm-day catch (top-10)", f"{pack['catches']['catch10']:.0%}",
-              f"{county_label} {year}")
-    c2.metric("Storm-day catch (top-30)", f"{pack['catches']['catch30']:.0%}",
-              f"of {n_events} storm days (≥{EVENT_THRESHOLD:,} out)")
-    c3.metric("Storm days in window", n_events, f"≥{EVENT_THRESHOLD:,} customers out")
-    c4.metric("MAE (customers)", f"{mae:,}", COUNTY_HELP[tag][1])
-    df_pack = pd.DataFrame({"actual": pack["actual"], "predicted": pack["predicted"]},
-                           index=pd.DatetimeIndex(pack["dates"]))
-    st.line_chart(df_pack, height=300)
-    top = df_pack.assign(probability=pack["probability"]).nlargest(10, "predicted")[
-        ["predicted", "actual", "probability"]]
-    top.columns = ["predicted next-day peak", "actual next-day peak", "alert score"]
-    top["alert score"] = (top["alert score"] * 100).round(1)
-    top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "–")
-    st.dataframe(top, width="stretch")
-    st.caption("Alert score ranks days; a calibration test (report/reliability.png) showed it is "
-               "NOT a calibrated chance of an outage — days scored 90+ were actual storms 2 of "
-               "8 hold-out times — so this app quotes ranks and measured catch rates, never "
-               "raw probabilities.")
-    p24, p25 = metrics["per_year"]
-    if tag == "alameda":
-        r24, r25 = p24["mae"] / p24["peak_median"], p25["mae"] / p25["peak_median"]
-        st.warning(f"**Drift check — 2025 weather faults less, errors grow in relative terms.** "
-                   f"The model's typical error is **{r24:.1f}× the median day** in the 2024 hold-out "
-                   f"(MAE {p24['mae']:,} vs median {p24['peak_median']:,}) and **{r25:.1f}×** in 2025 "
-                   f"(MAE {p25['mae']:,} vs median {p25['peak_median']:,}) — about +{(r25/r24 - 1)*100:.0f}%, "
-                   f"the grid-hardening change. Treat 2025 numbers as the honest expectation, not 2024's. "
-                   f"Weighting recent years more (experiment 2.9) does not fix this — it was tested and "
-                   f"held back.")
-    else:
-        st.caption("Drift framing is told on the Alameda tab (the frozen artifacts' home); "
-                   "these numbers carry the same 2025 hardening caveat.")
-    with st.expander("⏱ Why the wait matters — lead time", expanded=False):
-        lt = leadtime()
-        ltz = pd.DataFrame({"nights ahead": [1, 2, 3, 5],
-                            "perfect-weather top-30 catch": [lt[str(k)]["pooled"]["model30"] for k in (1, 2, 3, 5)],
-                            "climatology": [lt[str(k)]["pooled"]["climatology30"] for k in (1, 2, 3, 5)],
-                            "persistence": [lt[str(k)]["pooled"]["persist30"] for k in (1, 2, 3, 5)]}).set_index("nights ahead")
-        st.line_chart(ltz, height=220)
-        st.caption("With the perfect-weather test. With the real as-issued forecast the numbers are "
-                   "27% at 1-3 nights and 18% at 5 nights (= climatology — no edge that far out). "
-                   "11 storm days pooled; one event = 9 points.")
-    with st.expander("🏷 Why these days were flagged", expanded=False):
-        rows = explanations()
-        expl = pd.DataFrame(
-            [{"landing day": r["target_day"], "actual out": f"{r['actual']:,}",
-               "why, in plain words": " · ".join(t["words"] for t in r["top_reasons"])}
-             for r in rows])
-        st.dataframe(expl, width="stretch", hide_index=True)
-        st.caption("Top-3 drivers by z-score vs the fold's training-era distribution, with fixed "
-                   "plain-word templates (no language model). The two storm days with no usable "
-                   "weather signal are shown too, with no fake story.")
+    if tag in FOUR:
+        st.caption(f"Frozen four-county pack (the one behind the PDF). {county_label}'s per-county label "
+                   "is on the Overview tab.")
+    elif pack is not None:
+        st.caption("Per-county pack from src/county_packs.py (not the frozen four-county pack). "
+                   "Catch rates are 2024 + 2025 pooled.")
+        if R["label"] != "measured":
+            st.warning(f"**{R['label']}.** These numbers are shown for transparency only.")
+    if pack is None:
+        st.info(f"No replay pack for {county_label} yet ({label_note(R)}). The Overview tab explains "
+                "what this county's label means.")
+    if pack is not None:
+        acc = np.array(pack["actual"])
+        n_events = int((acc >= EVENT_THRESHOLD).sum())
+        mae = int(round(np.mean(np.abs(acc - np.array(pack["predicted"]))), 0))
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Storm-day catch (top-10)", f"{pack['catches']['catch10']:.0%}",
+                  f"{county_label} {year}" if tag in FOUR else f"{county_label} 2024+25 pooled")
+        c2.metric("Storm-day catch (top-30)", f"{pack['catches']['catch30']:.0%}",
+                  f"of {n_events} storm days (≥{EVENT_THRESHOLD:,} out)" if tag in FOUR
+                  else f"of {pack['events']} storm days, 2024+25 pooled")
+        c3.metric("Storm days in window", n_events, f"≥{EVENT_THRESHOLD:,} customers out")
+        c4.metric("MAE (customers)", f"{mae:,}", COUNTY_HELP.get(tag, ("", "frozen design, per-county pack"))[1])
+        df_pack = pd.DataFrame({"actual": pack["actual"], "predicted": pack["predicted"]},
+                               index=pd.DatetimeIndex(pack["dates"]))
+        st.line_chart(df_pack, height=300)
+        top = df_pack.assign(probability=pack["probability"]).nlargest(10, "predicted")[
+            ["predicted", "actual", "probability"]]
+        top.columns = ["predicted next-day peak", "actual next-day peak", "alert score"]
+        top["alert score"] = (top["alert score"] * 100).round(1)
+        top["verdict"] = np.where(top["actual next-day peak"] >= EVENT_THRESHOLD, "✅ storm", "–")
+        st.dataframe(top, width="stretch")
+        st.caption("Alert score ranks days; a calibration test (report/reliability.png) showed it is "
+                   "NOT a calibrated chance of an outage — days scored 90+ were actual storms 2 of "
+                   "8 hold-out times — so this app quotes ranks and measured catch rates, never "
+                   "raw probabilities.")
+        p24, p25 = metrics["per_year"]
+        if tag == "alameda":
+            r24, r25 = p24["mae"] / p24["peak_median"], p25["mae"] / p25["peak_median"]
+            st.warning(f"**Drift check — 2025 weather faults less, errors grow in relative terms.** "
+                       f"The model's typical error is **{r24:.1f}× the median day** in the 2024 hold-out "
+                       f"(MAE {p24['mae']:,} vs median {p24['peak_median']:,}) and **{r25:.1f}×** in 2025 "
+                       f"(MAE {p25['mae']:,} vs median {p25['peak_median']:,}) — about +{(r25/r24 - 1)*100:.0f}%, "
+                       f"the grid-hardening change. Treat 2025 numbers as the honest expectation, not 2024's. "
+                       f"Weighting recent years more (experiment 2.9) does not fix this — it was tested and "
+                       f"held back.")
+        else:
+            st.caption("Drift framing is told on the Alameda tab (the frozen artifacts' home); "
+                       "these numbers carry the same 2025 hardening caveat.")
+    if pack is not None and tag in FOUR:   # lead time / explanations are the frozen four-county artifacts
+        with st.expander("⏱ Why the wait matters — lead time", expanded=False):
+            lt = leadtime()
+            ltz = pd.DataFrame({"nights ahead": [1, 2, 3, 5],
+                                "perfect-weather top-30 catch": [lt[str(k)]["pooled"]["model30"] for k in (1, 2, 3, 5)],
+                                "climatology": [lt[str(k)]["pooled"]["climatology30"] for k in (1, 2, 3, 5)],
+                                "persistence": [lt[str(k)]["pooled"]["persist30"] for k in (1, 2, 3, 5)]}).set_index("nights ahead")
+            st.line_chart(ltz, height=220)
+            st.caption("With the perfect-weather test. With the real as-issued forecast the numbers are "
+                       "27% at 1-3 nights and 18% at 5 nights (= climatology — no edge that far out). "
+                       "11 storm days pooled; one event = 9 points.")
+        with st.expander("🏷 Why these days were flagged", expanded=False):
+            rows = explanations()
+            expl = pd.DataFrame(
+                [{"landing day": r["target_day"], "actual out": f"{r['actual']:,}",
+                   "why, in plain words": " · ".join(t["words"] for t in r["top_reasons"])}
+                 for r in rows])
+            st.dataframe(expl, width="stretch", hide_index=True)
+            st.caption("Top-3 drivers by z-score vs the fold's training-era distribution, with fixed "
+                       "plain-word templates (no language model). The two storm days with no usable "
+                       "weather signal are shown too, with no fake story.")
+
 
 with tab_live:
     if demo_mode:
@@ -251,34 +400,42 @@ with tab_live:
                 "repo, with no network calls. The replay tab is fully populated; the live pulls "
                 "(weather, 48-hour forecast) are the only things disabled. Switch **Demo mode** off "
                 "in the sidebar to go live.")
-        st.caption("Replay tab: 4 counties × 2 hold-out years, each with its own frozen-fold pack "
+        st.caption("Replay tab: every county with a pack × 2 hold-out years, each with its own frozen-fold pack "
                    "(no retraining on load).")
     else:
         st.warning("The public outage archive ends 2025-12-31, so live mode runs **weather-only**: the "
                    "model takes the missing outage history as a NaN and leans on weather and season, and "
                    "it says so instead of pretending. The replay tab is where the fully honest evaluation lives.")
+    LP = live_pack(tag)
+    lpts = WX_POINTS if tag == "alameda" else ti_points(tag)   # the weather points the county's packs trained on
+    if LP is None:
+        st.info("Live forecast not available for this county yet. " + (
+            "Use the official warning feed." if R["label"] != "measured" else "Use the Replay tab."))
+        tm = None
+    elif R["label"] != "measured" and tag != "alameda":
+        st.warning(f"**{R['label']}.** The live number below is context only.")
     try:
-        tm = forecast() if not demo_mode else None
+        tm = forecast(lpts) if (not demo_mode and LP is not None) else None
     except Exception as msg:
         tm = None
         st.error(f"Live weather feed unavailable ({type(msg).__name__}) — the replay tab still works offline.")
     if tm is not None:
         try:
             wxa = archive((date.today() - timedelta(days=21)).isoformat(),
-                          (date.today() - timedelta(days=1)).isoformat())
+                          (date.today() - timedelta(days=1)).isoformat(), lpts)
         except Exception:
             wxa, msg2 = None, None
             st.warning("Weather archive unreachable — running on the forecast window only.")
         wx = tm if wxa is None else pd.concat([wxa, tm], sort=False)
         try:   # score TODAY's row: its *_next columns hold tomorrow's forecast (see issue_day_row)
-            row = issue_day_row(frame_with(wx.groupby(level=0).max().asfreq("D")), date.today(), FEATS)
-        except RuntimeError as err:
+            row = issue_day_row(frame_with(wx.groupby(level=0).max().asfreq("D"), tag), date.today(), FEATS)
+        except (RuntimeError, FileNotFoundError) as err:
             st.error(f"Cannot build today's forecast row ({err}) — the replay tab still works offline.")
             st.stop()
-        p = float(max(pk["clf"].predict_proba(row)[0, 1],
-                      pk["clfw"].predict_proba(row.reindex(columns=pk["wfeats"]))[0, 1]))
-        mag = float(np.expm1(pk["reg"].predict(row))[0])
-        lo, hi = pk["risk_scale"]                     # hold-out magnitude quantiles
+        p = float(max(LP["clf"].predict_proba(_cols(LP["clf"], row))[0, 1],
+                      LP["clfw"].predict_proba(_cols(LP["clfw"], row))[0, 1]))
+        mag = float(np.expm1(LP["reg"].predict(_cols(LP["reg"], row)))[0])
+        lo, hi = LP["risk_scale"]                     # hold-out magnitude quantiles
         level = "🟢 Low" if mag < lo else ("🟡 Moderate" if mag < hi else "🔴 High")
         c1, c2 = st.columns([1, 2])
         c1.metric("Tomorrow's storm risk", level)
@@ -298,12 +455,12 @@ with tab_live:
             st.warning(f"**High & dry: dry fuel streak {streak} days, tomorrow's gusts {gust_f:.0f} km/h.** "
                        "This is the PSPS pattern — PG&E may cut power ON PURPOSE to prevent wildfire, "
                        "so outages can arrive with no storm damage at all.")
-        top5 = priority().head(5)
+        top5 = zips_for(tag).head(5)
         st.markdown("**Pre-stage batteries / charging / wellness checks in:** "
                     + ", ".join(f"{int(r.Zip_Code)} ({r.Power_Dependent_Devices_DME} devices)"
                                 for r in top5.itertuples()))
         try:
-            f7 = forecast7()
+            f7 = forecast7(lpts)
             st.caption("**7-day storm watch** — a plain NOAA outlook for context, not a model "
                        "prediction (the model stays next-day): week's max gusts "
                        f"{f7['gust'].max():.0f} km/h · total rain {f7['precip'].sum():.1f} mm")
@@ -311,28 +468,45 @@ with tab_live:
         except Exception:
             pass                        # watch strip is optional chrome; live numbers stay
         st.caption("Backup power, utility Medical Baseline alerts, and county shelter info: "
-                   "PG&E outage center · empowerprogram.hhs.gov · acgov.org/ready")
+                   "PG&E outage center · empowerprogram.hhs.gov"
+                   + (" · acgov.org/ready" if tag == "alameda" else " · your county's emergency-services site"))
 
 with tab_zip:
-    z = priority()
-    tv = z[z["home_zip"] == "Tri-Valley"]
-    c1, c2, c3 = st.columns(3)
-    c1.metric("County electricity-dependent devices", f"{int(z['Power_Dependent_Devices_DME'].sum()):,}",
-              "HHS emPOWER, public table")
-    c2.metric("Tri-Valley devices", f"{int(tv['Power_Dependent_Devices_DME'].sum()):,}",
-              f"{tv['Power_Dependent_Devices_DME'].sum() / z['Power_Dependent_Devices_DME'].sum():.1%} of county")
-    c3.metric("Best Tri-Valley rank", f"#{int(tv.index.min()) + 1}", "of all county ZIPs")
-    st.markdown("How many electricity-dependent Medicare beneficiaries live in each ZIP, ranked "
-                "(HHS emPOWER public table, refreshed monthly; counts of 1-10 print as 11+). One "
-                "Pleasanton ZIP, 94588, never appears in the table — an open-data quirk I documented "
-                "instead of papering over.")
+    z = zips_for(tag)
+    alameda = tag == "alameda"
+    if alameda:
+        tv = z[z["home_zip"] == "Tri-Valley"]
+        c1, c2, c3 = st.columns(3)
+        c1.metric("County electricity-dependent devices", f"{int(z['Power_Dependent_Devices_DME'].sum()):,}",
+                  "HHS emPOWER, public table")
+        c2.metric("Tri-Valley devices", f"{int(tv['Power_Dependent_Devices_DME'].sum()):,}",
+                  f"{tv['Power_Dependent_Devices_DME'].sum() / z['Power_Dependent_Devices_DME'].sum():.1%} of county")
+        c3.metric("Best Tri-Valley rank", f"#{int(tv.index.min()) + 1}", "of all county ZIPs")
+        st.markdown("How many electricity-dependent Medicare beneficiaries live in each ZIP, ranked "
+                    "(HHS emPOWER public table, refreshed monthly; counts of 1-10 print as 11+). One "
+                    "Pleasanton ZIP, 94588, never appears in the table — an open-data quirk I documented "
+                    "instead of papering over.")
+    else:
+        ws = where_summary()[tag]
+        c1, c2 = st.columns(2)
+        c1.metric("County electricity-dependent devices", f"{ws['empower_total_devices']:,}",
+                  "HHS emPOWER, public table")
+        c2.metric("Top-10 ZIPs' share of devices", f"{ws['top10_share_pct']}%", f"{ws['zip_count']} ZIPs in the table")
+        st.markdown("How many electricity-dependent Medicare beneficiaries live in each ZIP, ranked "
+                    "(HHS emPOWER public table, refreshed monthly; counts of 1-10 print as 11+). "
+                    f"This is a measured ranking for {county_label} County, not a forecast.")
     with st.expander("⛑️ During a shutoff — where to charge", expanded=False):
         st.markdown(
-            "There is **no public, machine-readable list of cooling centers** for Alameda County — "
-            "the county's list is live-only and changes with each advisory.\n\n"
-            "- **Call 2-1-1** (or 833-342-5211) for current charging/cooling locations\n"
-            "- **County heat resources:** acgov.org/cda/planning/sustainability/heat-health-resources.htm\n"
-            "- **PG&E PSPS page:** pge.com — shutoff timing + community-center notices\n\n"
+            ("There is **no public, machine-readable list of cooling centers** for Alameda County — "
+             "the county's list is live-only and changes with each advisory.\n\n"
+             "- **Call 2-1-1** (or 833-342-5211) for current charging/cooling locations\n"
+             "- **County heat resources:** acgov.org/cda/planning/sustainability/heat-health-resources.htm\n"
+             if alameda else
+             f"This app does **not** ship a cooling-center list for {county_label} County — it does not "
+             "invent sites, hours or capacities.\n\n"
+             "- **Call 2-1-1** for current charging/cooling locations\n"
+             "- **County emergency-services website:** check your county's own site for heat and shutoff resources\n")
+            + "- **PG&E PSPS page:** pge.com — shutoff timing + community-center notices\n\n"
             "This panel is deliberately a pointer, not a fabricated map: nothing here invents sites, hours, or "
             "capacities. What we *can* measure, honestly, is distance to the nearest always-named civic buildings.")
     with st.expander("🧰 Nearest library & fire station — top device ZIPs (not a gap map)", expanded=False):
@@ -340,18 +514,24 @@ with tab_zip:
                     "official cooling sites. Distances are haversine from each ZIP's internal point to "
                     "the nearest named site in OpenStreetMap (community-maintained; verify before relying on it). "
                     "This part is **not AI** and is **not** a cooling-center gap map.")
-        gap = pd.DataFrame(gap_map())
-        gap["library"] = gap["library"].apply(lambda d: f"{d['name']} ({d['km']} km)")
-        gap["fire_station"] = gap["fire_station"].apply(lambda d: f"{d['name']} ({d['km']} km)")
-        gap = gap.rename(columns={"zip": "ZIP", "devices": "devices", "library": "nearest library",
-                                  "fire_station": "nearest fire station"})
-        st.dataframe(gap[["ZIP", "devices", "nearest library", "nearest fire station"]],
-                     width="stretch", hide_index=True)
-        st.caption("OpenStreetMap (ODbL) inside Alameda County's approximate extent; ZCTA 94604 has no "
-                   "centroid in the Census 2023 Gazetteer and is absent. A real gap map needs a published "
-                   "cooling-center dataset, which does not exist today.")
+        if alameda:
+            gap = pd.DataFrame(gap_map())
+            gap["library"] = gap["library"].apply(lambda d: f"{d['name']} ({d['km']} km)")
+            gap["fire_station"] = gap["fire_station"].apply(lambda d: f"{d['name']} ({d['km']} km)")
+            gap = gap.rename(columns={"zip": "ZIP", "devices": "devices", "library": "nearest library",
+                                      "fire_station": "nearest fire station"})
+            gap = gap[["ZIP", "devices", "nearest library", "nearest fire station"]]
+        else:
+            gap = gap_for(tag)
+        st.dataframe(gap, width="stretch", hide_index=True)
+        st.caption(("OpenStreetMap (ODbL) inside Alameda County's approximate extent; ZCTA 94604 has no "
+                    "centroid in the Census 2023 Gazetteer and is absent. " if alameda else
+                    f"OpenStreetMap (ODbL) near {county_label} County's top ZIPs; ZIP points are Census "
+                    "ZCTA centroids (Census 2023 Gazetteer), so a ZIP without a centroid is absent. ")
+                   + "A real gap map needs a published cooling-center dataset, which does not exist today.")
     st.bar_chart(z.head(15).set_index(z["Zip_Code"].astype(str).head(15))["Power_Dependent_Devices_DME"])
-    st.dataframe(z[["Zip_Code", "Power_Dependent_Devices_DME", "share_pct", "cum_pct", "action", "home_zip"]].fillna(""),
+    st.dataframe(z[["Zip_Code", "Power_Dependent_Devices_DME", "share_pct", "cum_pct"]
+                   + (["action", "home_zip"] if alameda else [])].fillna(""),
                  width="stretch", hide_index=True, height=320)
     st.caption("Colors and shapes: this dashboard uses the Okabe-Ito colorblind-safe palette and every "
                "chart/badge carries a text label — nothing in meaning depends on color alone.")

@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 import pandas as pd
 
-from config import REPORT, FILES
+from config import REPORT, FILES, PROC, COUNTIES16
 from model import daily_totals, weather_df, add_features, TH
 from daily_log import LOG_DIR
 
@@ -79,13 +79,15 @@ def render(d: dict) -> str:
               f"streak and tomorrow's gusts at {d['gust_kmh']:.0f} km/h — the pattern in which "
               f"PG&amp;E has cut power on purpose to prevent wildfire. Outages can arrive with "
               f"no storm damage at all.</p>") if d["high_and_dry"] else ""
+    # Only for non-default counties, so the Alameda page stays byte-identical to before.
+    label_note = (f"<div class='banner'>{d['label_note']}</div>" if d.get("label_note") else "")
     lt = d["leadtime"]
     ptag = d["predicted_peak"]
     lo, hi = d["risk_scale_holdout"]
 
     html_en = f"""
 <h2>Tomorrow — {d['target_date']} <span class="sub">(issued {d['issued_at_local']}, {d['phase']})</span></h2>
-{banner}
+{banner}{label_note}
 <table class="call"><tr>
   <td class="badge" style="background:{badge}">{d['risk_level']}</td>
   <td><strong>{ptag:,.0f} customers</strong> expected peak out<br>
@@ -109,7 +111,7 @@ def render(d: dict) -> str:
 <table class="tbl"><thead><tr><th>#</th><th>ZIP</th><th>devices</th></tr></thead>
 <tbody>
 {arows}</tbody></table>
-<p class="muted">Per the public ZIP table (9,194 devices across 48 ZIPs; the county total is 9,447). ZIP 94588 is absent from the public table — a documented quirk, not an oversight to patch over.</p>
+<p class="muted">{d.get('zip_note') or "Per the public ZIP table (9,194 devices across 48 ZIPs; the county total is 9,447). ZIP 94588 is absent from the public table — a documented quirk, not an oversight to patch over."}</p>
 <h3>Where to wait out the outage — nearest library &amp; fire station</h3>
 <table class="tbl"><thead><tr><th>ZIP</th><th>devices</th><th>library (haversine km)</th><th>fire station</th></tr></thead>
 <tbody>
@@ -191,7 +193,7 @@ def render(d: dict) -> str:
 </style></head>
 <body>
 <div class="pagehead">
-  <div class="tag">Outage Ahead · Shift briefing · Alameda County</div>
+  <div class="tag">Outage Ahead · Shift briefing · {d.get('county_name', 'Alameda')} County</div>
   <h1>Tomorrow's outage briefing</h1>
   <div class="sub">model pack {d['model_pack_short']} · weather-only mode {'yes' if d['weather_only'] else 'no'} · issued {d['issued_at_local']}</div>
 </div>
@@ -209,24 +211,50 @@ def render(d: dict) -> str:
 """
 
 
-def collect(log_path: Path | None = None) -> dict:
+def collect(log_path: Path | None = None, county: str = "alameda") -> dict:
     """Gather every number from the artifacts. Fails loudly — never fills a gap."""
     logs = sorted(LOG_DIR.glob("2*.json"))
     log_file = Path(log_path) if log_path else (logs[-1] if logs else None)
     if not log_file:
         raise RuntimeError("no live log found in data/live_log — run daily_log.py first")
     log = json.loads(log_file.read_text())
-    if "counties" in log:               # schema 2: one entry per county; this page is Alameda's
-        al = log["counties"]["alameda"]
+    if county not in COUNTIES16:
+        raise ValueError(f"unknown county {county!r}; the 16 covered counties: {sorted(COUNTIES16)}")
+    if "counties" in log:               # schema 2: one entry per county
+        if county not in log["counties"]:
+            raise RuntimeError(f"{log_file.name} has no entry for {county}")
+        al = log["counties"][county]
+        if al.get("live_model") is False or al.get("alert_score") is None:
+            raise RuntimeError(f"{county}: no briefing possible from {log_file.name} — "
+                               + (al.get("note") or "this county's log entry has no alert score / risk level"))
         wx = dict(gust_kmh=al["forecast_gust_kmh"], precip_mm=al["forecast_precip_mm"],
                   tmax_c=al["tmax_c"], tmin_c=al["tmin_c"])
         log = {**log, **al, "storm_probability": al["alert_score"]}
-    else:                               # schema 1: flat fields + forecast_for_target
+    else:                               # schema 1: flat fields + forecast_for_target (Alameda only)
+        if county != "alameda":
+            raise RuntimeError(f"{log_file.name} is a schema-1 log (Alameda only)")
         wx = log["forecast_for_target"]
 
     lead = json.loads((REPORT / "leadtime.json").read_text())["leads"]
-    zipy = pd.read_csv(REPORT / "zip_priority.csv")
-    g = add_features(daily_totals(FILES).join(weather_df(), how="inner"))
+    extra = {}
+    if county == "alameda":
+        zipy = pd.read_csv(REPORT / "zip_priority.csv")
+        g = add_features(daily_totals(FILES).join(weather_df(), how="inner"))
+    else:
+        W = REPORT / "where"
+        zipy = pd.read_csv(W / f"{county}_zip_priority.csv")
+        g = add_features(daily_totals(range(2021, 2026), county).join(
+            weather_df(PROC / f"weather_{county}_ti.csv"), how="inner"))
+        summ = json.loads((W / "summary.json").read_text())[county]
+        extra["zip_note"] = (f"Per the public ZIP table ({int(zipy['Power_Dependent_Devices_DME'].sum()):,} "
+                             f"devices across {len(zipy)} ZIPs; the county total is "
+                             f"{summ['empower_total_devices']:,}).")
+        cp = json.loads((REPORT / "county_packs.json").read_text())["counties"][county]
+        # TODO(native-speaker check): English only; not added to the Spanish half.
+        if cp["label"] == "measured":
+            extra["label_note"] = "Label: measured (held-out catch above persistence; see report/county_packs.md)."
+        else:
+            extra["label_note"] = (f"{cp['label']}. Treat the call below as context, not a confident forecast.")
     g = g.rename(columns={"target": "actual"})
     sim = similar_days(g, wx["gust_kmh"], float(log["dry_streak_days"]), n=3)
     top5 = [dict(zip=str(z), devices=int(d)) for z, d in
@@ -234,7 +262,14 @@ def collect(log_path: Path | None = None) -> dict:
 
     nearest = []
     try:
-        gap = json.loads((REPORT / "resource_gap.json").read_text())["top5"]
+        if county == "alameda":
+            gap = json.loads((REPORT / "resource_gap.json").read_text())["top5"]
+        else:
+            gp = pd.read_csv(REPORT / "where" / f"{county}_gap.csv", dtype={"zip": str})
+            gap = [dict(zip=r.zip, devices=int(r.devices),
+                        library=dict(name=r.library, km=r.library_km) if isinstance(r.library, str) else None,
+                        fire_station=dict(name=r.fire_station, km=r.fire_station_km)
+                        if isinstance(r.fire_station, str) else None) for r in gp.head(5).itertuples()]
         nearest = [g for g in gap if g.get("library") and g.get("fire_station")]
     except Exception:
         nearest = []            # the page prints without the nearest-sites table
@@ -254,15 +289,18 @@ def collect(log_path: Path | None = None) -> dict:
                 leadtime=dict(lead1=lead["1"]["pooled"]["model30"],
                               lead5=lead["5"]["pooled"]["model30"],
                               n_events=lead["1"]["event_days_pooled"]),
-                model_pack_short=log["model_pack"]["sha256"][:12])
+                model_pack_short=(log["model_pack"].get("sha256") or "no-pack")[:12],
+                county=county, county_name=COUNTIES16[county]["name"], **extra)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", default=None, help="path to a specific live-log JSON")
+    ap.add_argument("--county", default="alameda", help="county tag (one of the 16), default alameda")
     args = ap.parse_args()
-    d = collect(args.log)
-    out = REPORT / f"briefing_{d['target_date']}.html"
+    d = collect(args.log, args.county)
+    out = REPORT / (f"briefing_{d['target_date']}.html" if args.county == "alameda"
+                    else f"briefing_{d['target_date']}_{args.county}.html")
     out.write_text(render(d), encoding="utf-8")
     print(f"briefing -> {out}")
 

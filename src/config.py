@@ -70,3 +70,24 @@ FORECAST_URL7 = ("https://api.open-meteo.com/v1/forecast?latitude={lat}&longitud
 # 10,000 ≈ 1% of Alameda County's ~1.1M EAGLE-I-covered customers — storm scale,
 # far above the routine day-to-day incidents that made TH=1,000 meaningless.
 EVENT_THRESHOLD = 10_000
+
+# County internal points (Census 2023 Gazetteer INTPTLAT/INTPTLONG) for the 16 B2 counties. Used for
+# the overview map and for the live weather tripod: the same "internal point, +/-0.35 deg NE/SW"
+# rule as b7_weather.gazetteer_points / county_packs (so live uses the point the packs trained on).
+CENTROIDS16 = {
+    "alameda": (37.647139, -121.912488), "contracosta": (37.919479, -121.951543),
+    "kern": (35.346629, -118.729506), "marin": (38.051367, -122.746396),
+    "monterey": (36.240104, -121.315578), "nevada": (39.297508, -120.771343),
+    "placer": (39.062032, -120.722718), "plumas": (39.992295, -120.824371),
+    "sacramento": (38.450136, -121.344329), "sanfrancisco": (37.727239, -123.032229),
+    "sanjoaquin": (37.934982, -121.272244), "sanmateo": (37.414672, -122.371546),
+    "santaclara": (37.221614, -121.68954), "santacruz": (37.012347, -122.007789),
+    "solano": (38.267226, -121.939594), "sonoma": (38.525182, -122.92611),
+}
+
+
+def ti_points(tag):
+    """The three weather points (lat, lon, name) the county packs were built on."""
+    lat, lon = CENTROIDS16[tag]
+    return ((lat, lon, "internal point"), (lat + 0.35, lon + 0.35, "NE +0.35"),
+            (lat - 0.35, lon - 0.35, "SW -0.35"))

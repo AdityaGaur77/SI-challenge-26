@@ -12,6 +12,7 @@ import pytest
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 import daily_log as dl
+from config import COUNTIES, COUNTIES16, PROC
 
 
 def test_epoch_range_parses_iso_durations():
@@ -109,7 +110,8 @@ def test_fetch_truth_counts_parses_counties_and_stamp(monkeypatch):
     snap = dl.fetch_truth_counts()
     assert snap["counties"]["alameda"] == {"customers": 30, "incidents": 5}
     assert snap["counties"]["santaclara"]["customers"] == 242
-    assert "marin" not in snap["counties"]
+    assert snap["counties"]["marin"] == {"customers": 9, "incidents": 2}   # all 16 B2 counties are tracked
+    assert set(dl.TRUTH_COUNTY_NAMES) == set(COUNTIES16) and dl.TRUTH_COUNTY_NAMES["sanfrancisco"] == "SAN FRANCISCO"
     assert snap["layer_last_edit_utc"] and snap["layer_last_edit_utc"].startswith("2026-")
 
 
@@ -152,3 +154,39 @@ def test_score_leaves_pending_when_no_snapshot(tmp_path, monkeypatch):
     dl.score()
     doc = json.loads((log_dir / "2026-11-11.json").read_text())
     assert doc["scored"] is None
+
+
+def test_warn_zones_cover_all_16_and_keep_the_original_four():
+    assert set(dl.WARN_ZONES) == set(COUNTIES16)
+    assert dl.WARN_ZONES["alameda"] == ("CAZ508", "CAZ510", "CAZ515")      # unchanged
+    assert dl.WARN_ZONES["marin"] == ("CAZ502", "CAZ505", "CAZ506")
+
+
+def _fake_forecast(pts):
+    days = [pd.Timestamp(date.today()), pd.Timestamp(date.today()) + pd.Timedelta(days=1)]
+    return pd.DataFrame({"wind": 12.0, "gust": 30.0, "precip": 0.0, "tmax": 20.0, "tmin": 10.0},
+                        index=days), "fake forecast (test)"
+
+
+def test_issue_logs_all_16_counties_additively(tmp_path, monkeypatch):
+    if not (PROC / "weather_marin_ti.csv").exists():
+        pytest.skip("local processed data not present")
+    monkeypatch.setattr(dl, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(dl, "_forecast_frame", _fake_forecast)
+    monkeypatch.setattr(dl, "_point_max", lambda urls: (_ for _ in ()).throw(RuntimeError("no network")))
+    monkeypatch.setattr(dl, "live_warning_flag", lambda tag, target: (False, {"events": []}))
+    assert dl.issue("manual") == 0
+    doc = json.loads(next(tmp_path.glob("2*.json")).read_text())
+    assert doc["schema"] == "outage-ahead-live-log/2"
+    assert set(doc["counties"]) == set(COUNTIES16)
+    assert list(doc["counties"])[:4] == list(COUNTIES)                    # original four first, same entries
+    for tag in COUNTIES:
+        assert {"predicted_peak", "model_flag_ge_10k", "warning_flag", "model_pack", "alert_score",
+                "risk_level"} <= set(doc["counties"][tag])
+    assert doc["counties"]["alameda"]["model_pack"]["path"] == "src/model.pkl"
+    for tag in set(COUNTIES16) - set(COUNTIES):
+        e = doc["counties"][tag]
+        if (dl.PACKS / f"{tag}_live.pkl").exists():
+            assert e["model_pack"]["path"] == f"src/packs/{tag}_live.pkl" and e["alert_score"] is not None
+        else:
+            assert e["live_model"] is False and "not available" in e["note"] and "predicted_peak" not in e

@@ -1,5 +1,5 @@
 r"""Live prediction log (WIN_PLAN item A1): issue tomorrow's forecast from the real NOAA
-forecast and save it, timestamped, BEFORE the day it predicts — for ALL FOUR counties,
+forecast and save it, timestamped, BEFORE the day it predicts — for the four original counties plus (additively) the 12 added B2 counties,
 with three flags side by side per county:
 
   1. model flag   — predicted peak >= EVENT_THRESHOLD (10,000 customers)
@@ -58,13 +58,16 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import (COUNTIES, EVENT_THRESHOLD, FILES, FORECAST_URL, PROC, REPORT, UA,  # noqa: E402
-                    WX_URL)
+from config import (COUNTIES, COUNTIES16, EVENT_THRESHOLD, FILES, FORECAST_URL, PROC, REPORT,  # noqa: E402
+                    UA, WX_URL, ti_points)
+from b7_compare import WARN as _B7_WARN  # noqa: E402  (NWS zones pre-registered for the 12 added counties)
 import net  # noqa: E402  (shared retry helper)
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "data" / "live_log"
 PKL = ROOT / "src" / "model.pkl"
+PACKS = ROOT / "src" / "packs"
+EXTRA_YEARS = tuple(range(2021, 2026))     # EAGLE-I years on disk for the 12 added counties
 
 WXAPI = ("wind_speed_10m_max", "wind_gusts_10m_max", "precipitation_sum",
          "temperature_2m_max", "temperature_2m_min")
@@ -78,6 +81,7 @@ WARN_ZONES = {
     "santaclara": ("CAZ512", "CAZ513", "CAZ515", "CAZ529"),
     "sonoma": ("CAZ503", "CAZ504", "CAZ506"),
 }
+WARN_ZONES.update({t: tuple(sorted(z)) for t, z in _B7_WARN.items()})   # additive: the 12 added counties
 NWS_ALERTS = "https://api.weather.gov/alerts/active?zone={zone}"
 WARN_KEYWORDS = ("wind", "red flag", "fire weather", "severe thunderstorm")
 SCHEMA = "outage-ahead-live-log/2"
@@ -92,8 +96,7 @@ TRUTH_BASE = ("https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services
               "Power_Outages_(View)/FeatureServer/2/query")
 TRUTH_LAYER = ("https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/"
                "Power_Outages_(View)/FeatureServer/2?f=json")
-TRUTH_COUNTY_NAMES = {"alameda": "ALAMEDA", "contracosta": "CONTRA COSTA",
-                      "santaclara": "SANTA CLARA", "sonoma": "SONOMA"}
+TRUTH_COUNTY_NAMES = {t: c["name"].upper() for t, c in COUNTIES16.items()}
 TRUTH_DIR = ROOT / "data" / "truth"
 
 
@@ -282,6 +285,8 @@ def live_warning_flag(tag, target):
 
 
 def _weather_history_path(tag):
+    if tag not in COUNTIES:                      # the 12 added counties: internal-point tripod history
+        return PROC / f"weather_{tag}_ti.csv"
     return PROC / ("weather.csv" if tag == "alameda" else f"weather_{tag}.csv")
 
 
@@ -329,6 +334,100 @@ def _live_fit_predict_peak(M, g_full, usable, run_date):
     return float(np.expm1(reg.predict(row))[0]), int(len(h))
 
 
+def _issue_county(M, pk, tag, today, target):
+    """One county's log entry (shared by the original four and the 12 added counties)."""
+    pts = COUNTIES[tag]["pts"] if tag in COUNTIES else ti_points(tag)
+    files = FILES if tag in COUNTIES else EXTRA_YEARS
+    tm, wx_src = _forecast_frame(pts)
+    tgt_ts = pd.Timestamp(target)
+    if tgt_ts not in tm.index:
+        raise RuntimeError(f"forecast did not return {target} (rows: {list(tm.index)})")
+    try:
+        wxa = _point_max([WX_URL.format(lat=lat, lon=lon,
+                                         a=(today - timedelta(days=21)).isoformat(),
+                                         b=(today - timedelta(days=1)).isoformat())
+                          for lat, lon, _ in pts])
+        wx_tail = pd.concat([wxa, tm], sort=False)
+    except Exception:
+        wx_tail = tm                           # forecast window only; lags stay NaN
+    wx_all = pd.concat([M.weather_df(_weather_history_path(tag)), wx_tail], sort=False)
+    wx_all = wx_all[~wx_all.index.duplicated(keep="last")].sort_index()
+    g = M.add_features(M.daily_totals(files, tag).join(wx_all, how="outer"))
+    for c in WXCOLS:
+        g[c] = g[c].interpolate(limit=3)
+    # Score the ISSUE-day row: its *_next columns hold tomorrow's forecast, which is
+    # what the model was trained on. The target-day row has those NaN (see issue_day_row).
+    try:
+        row = M.issue_day_row(g, today, M.FEATS)
+    except RuntimeError as e:
+        raise RuntimeError(f"could not build a feature row for {target} ({tag}): {e}") from e
+
+    if tag == "alameda":
+        p = float(max(pk["clf"].predict_proba(row)[0, 1],
+                      pk["clfw"].predict_proba(row.reindex(columns=pk["wfeats"]))[0, 1]))
+        mag = float(np.expm1(pk["reg"].predict(row)[0]))
+        lo, hi = pk["risk_scale"]
+        level = "Low" if mag < lo else ("Moderate" if mag < hi else "High")
+        model_pack = {"path": "src/model.pkl",
+                      "sha256": hashlib.sha256(PKL.read_bytes()).hexdigest()[:16],
+                      "note": "frozen shipped model (as in the dashboard)"}
+        pack_extra = {"alert_score": round(p, 4), "risk_level": level,
+                      "risk_scale_holdout": [round(lo, 1), round(hi, 1)]}
+    elif tag not in COUNTIES:                  # added county: its own committed live pack
+        lp = pickle.loads((PACKS / f"{tag}_live.pkl").read_bytes())
+        cols = list(lp["reg"].feature_names_in_)       # heads were fit on the usable subset
+        p = float(max(lp["clf"].predict_proba(row.reindex(columns=cols))[0, 1],
+                      lp["clfw"].predict_proba(row.reindex(columns=list(lp["clfw"].feature_names_in_)))[0, 1]))
+        mag = float(np.expm1(lp["reg"].predict(row.reindex(columns=cols))[0]))
+        lo, hi = lp["risk_scale"]
+        level = "Low" if mag < lo else ("Moderate" if mag < hi else "High")
+        model_pack = {"path": f"src/packs/{tag}_live.pkl",
+                      "sha256": hashlib.sha256((PACKS / f"{tag}_live.pkl").read_bytes()).hexdigest()[:16],
+                      "note": "per-county live pack, frozen design, trained 2023-2025 "
+                              "(src/county_packs.py) — NOT the shipped Alameda model",
+                      "label": lp.get("label")}
+        pack_extra = {"alert_score": round(p, 4), "risk_level": level,
+                      "risk_scale_holdout": [round(lo, 1), round(hi, 1)]}
+    else:
+        usable = [f for f in M.FEATS if (g["target"].notna() & g[f].notna()).any()]
+        mag, n_train = _live_fit_predict_peak(M, g, usable, today)
+        model_pack = {"path": None,
+                      "note": "LIVE-FIT per-county frozen design (features/seeds identical "
+                              "to src/model.py), trained on the last 3 complete years and "
+                              "refit at issue time — NOT the shipped product",
+                      "train_window_years": [today.year - 3, today.year - 1],
+                      "train_rows": n_train}
+        pack_extra = {"alert_score": None, "risk_level": None}
+
+    gust_f = float(tm.loc[tgt_ts, "gust"])
+    warn_flag, warn_detail = live_warning_flag(tag, target)
+
+    wxg = wx_tail.groupby(level=0).max()
+    streak, dry_gap = dry_streak(wxg["precip"])
+    high_dry = bool(streak >= 7 and gust_f >= 40)
+
+    entry = {
+        "county": tag,
+        "predicted_peak": round(mag, 1),
+        "model_flag_ge_10k": bool(mag >= EVENT_THRESHOLD),
+        "gust_flag_ge_50": bool(gust_f >= 50),
+        "warning_flag": warn_flag,
+        "warning_detail": warn_detail,
+        "forecast_gust_kmh": round(gust_f, 1),
+        "forecast_wind_kmh": round(float(tm.loc[tgt_ts, "wind"]), 1),
+        "forecast_precip_mm": round(float(tm.loc[tgt_ts, "precip"]), 1),
+        "tmax_c": round(float(tm.loc[tgt_ts, "tmax"]), 1),
+        "tmin_c": round(float(tm.loc[tgt_ts, "tmin"]), 1),
+        "dry_streak_days": streak,
+        "dry_streak_gap": dry_gap,
+        "high_and_dry": high_dry,
+        "weather_source": wx_src,
+        "model_pack": model_pack,
+        **pack_extra,
+    }
+    return entry, wx_src
+
+
 def issue(phase: str) -> int:
     import model as M
     pk = pickle.loads(PKL.read_bytes())
@@ -348,83 +447,24 @@ def issue(phase: str) -> int:
 
     counties_doc = {}
     weather_sources = {}
-    for tag, cfg in COUNTIES.items():
-        pts = cfg["pts"]
-        tm, wx_src = _forecast_frame(pts)
+    for tag in list(COUNTIES) + [t for t in COUNTIES16 if t not in COUNTIES]:
+        if tag not in COUNTIES and not (PACKS / f"{tag}_live.pkl").exists():
+            counties_doc[tag] = {"county": tag, "live_model": False,
+                                 "note": "live forecast not available for this county yet "
+                                         "(no src/packs/%s_live.pkl)" % tag}
+            continue
+        try:
+            entry, wx_src = _issue_county(M, pk, tag, today, target)
+        except Exception as e:             # an added county failing must never lose the original four
+            if tag in COUNTIES:
+                raise
+            counties_doc[tag] = {"county": tag, "live_model": True,
+                                 "note": f"entry failed at issue time: {type(e).__name__}: {e}"}
+            continue
         weather_sources[tag] = wx_src
-        tgt_ts = pd.Timestamp(target)
-        if tgt_ts not in tm.index:
-            raise RuntimeError(f"forecast did not return {target} (rows: {list(tm.index)})")
-        try:
-            wxa = _point_max([WX_URL.format(lat=lat, lon=lon,
-                                             a=(today - timedelta(days=21)).isoformat(),
-                                             b=(today - timedelta(days=1)).isoformat())
-                              for lat, lon, _ in pts])
-            wx_tail = pd.concat([wxa, tm], sort=False)
-        except Exception:
-            wx_tail = tm                           # forecast window only; lags stay NaN
-        wx_all = pd.concat([M.weather_df(_weather_history_path(tag)), wx_tail], sort=False)
-        wx_all = wx_all[~wx_all.index.duplicated(keep="last")].sort_index()
-        g = M.add_features(M.daily_totals(FILES, tag).join(wx_all, how="outer"))
-        for c in WXCOLS:
-            g[c] = g[c].interpolate(limit=3)
-        # Score the ISSUE-day row: its *_next columns hold tomorrow's forecast, which is
-        # what the model was trained on. The target-day row has those NaN (see issue_day_row).
-        try:
-            row = M.issue_day_row(g, today, M.FEATS)
-        except RuntimeError as e:
-            raise RuntimeError(f"could not build a feature row for {target} ({tag}): {e}") from e
-
-        if tag == "alameda":
-            p = float(max(pk["clf"].predict_proba(row)[0, 1],
-                          pk["clfw"].predict_proba(row.reindex(columns=pk["wfeats"]))[0, 1]))
-            mag = float(np.expm1(pk["reg"].predict(row)[0]))
-            lo, hi = pk["risk_scale"]
-            level = "Low" if mag < lo else ("Moderate" if mag < hi else "High")
-            model_pack = {"path": "src/model.pkl",
-                          "sha256": hashlib.sha256(PKL.read_bytes()).hexdigest()[:16],
-                          "note": "frozen shipped model (as in the dashboard)"}
-            pack_extra = {"alert_score": round(p, 4), "risk_level": level,
-                          "risk_scale_holdout": [round(lo, 1), round(hi, 1)]}
-        else:
-            usable = [f for f in M.FEATS if (g["target"].notna() & g[f].notna()).any()]
-            mag, n_train = _live_fit_predict_peak(M, g, usable, today)
-            model_pack = {"path": None,
-                          "note": "LIVE-FIT per-county frozen design (features/seeds identical "
-                                  "to src/model.py), trained on the last 3 complete years and "
-                                  "refit at issue time — NOT the shipped product",
-                          "train_window_years": [today.year - 3, today.year - 1],
-                          "train_rows": n_train}
-            pack_extra = {"alert_score": None, "risk_level": None}
-
-        gust_f = float(tm.loc[tgt_ts, "gust"])
-        warn_flag, warn_detail = live_warning_flag(tag, target)
-
-        wxg = wx_tail.groupby(level=0).max()
-        streak, dry_gap = dry_streak(wxg["precip"])
-        high_dry = bool(streak >= 7 and gust_f >= 40)
-
-        entry = {
-            "county": tag,
-            "predicted_peak": round(mag, 1),
-            "model_flag_ge_10k": bool(mag >= EVENT_THRESHOLD),
-            "gust_flag_ge_50": bool(gust_f >= 50),
-            "warning_flag": warn_flag,
-            "warning_detail": warn_detail,
-            "forecast_gust_kmh": round(gust_f, 1),
-            "forecast_wind_kmh": round(float(tm.loc[tgt_ts, "wind"]), 1),
-            "forecast_precip_mm": round(float(tm.loc[tgt_ts, "precip"]), 1),
-            "tmax_c": round(float(tm.loc[tgt_ts, "tmax"]), 1),
-            "tmin_c": round(float(tm.loc[tgt_ts, "tmin"]), 1),
-            "dry_streak_days": streak,
-            "dry_streak_gap": dry_gap,
-            "high_and_dry": high_dry,
-            "weather_source": weather_sources[tag],
-            "model_pack": model_pack,
-            **pack_extra,
-        }
         counties_doc[tag] = entry
-        print(f"  {tag:11s} peak {mag:,.0f} · gust {gust_f:.0f} km/h · "
+        warn_flag = entry["warning_flag"]
+        print(f"  {tag:11s} peak {entry['predicted_peak']:,.0f} · gust {entry['forecast_gust_kmh']:.0f} km/h · "
               f"warn {('YES' if warn_flag else ('no' if warn_flag is False else 'ERR')):3s} · "
               f"model-flag {'YES' if entry['model_flag_ge_10k'] else 'no'}")
 
