@@ -254,7 +254,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 </section>
 
 <section id="counties" class="wrap">
-  <h2>Sixteen counties, two kinds of answer</h2>
+  <h2>How the 16 counties compare</h2>
   <div class="prose">
     <p><b>Measured</b>: the model beat a simple "same as yesterday" rule in 2024 and 2025. <b>Baseline level</b>: it did not, or there were too few big days to tell, so use the official warnings.</p>
   </div>
@@ -276,7 +276,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 
 <section id="plan" class="wrap">
   <h2>Write your family's plan</h2>
-  <p class="prose">Fill it in once, then print it for the fridge. It is saved only in this browser on this device. Nothing is sent anywhere. After one visit, this page also opens with no internet.</p>
+  <p class="prose">Fill it in once and print it for the fridge. It stays in this browser on this device, and after your first visit the page opens with no internet.</p>
   <form id="planform" class="plan" autocomplete="off">
     <h3 class="printonly">Our power outage plan</h3>
     <div class="fields">
@@ -312,7 +312,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 </section>
 
 <section id="results" class="wrap">
-  <h2>How well it works, honestly</h2>
+  <h2>How well it works</h2>
   <p class="prose">Big outage days caught in 2024 and 2025. A filled square is a catch.</p>
   <div class="results" id="resultcards"></div>
   <div class="limits">
@@ -338,7 +338,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 </section>
 <section id="evidence" class="wrap">
   <h2>Check our work</h2>
-  <p class="prose">Every number on this page comes from a script you can run. Start here.</p>
+  <p class="prose">Every number on this page comes from a script you can run.</p>
   <ul class="evid" id="evid"></ul>
 </section>
 </main>
@@ -356,7 +356,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
     </div>
     <div>
       <h3>Code and AI use</h3>
-      <p><a href="https://github.com/AdityaGaur77/SI-challenge-26">Source code on GitHub</a>. AI coding tools helped build this project; the full record is in the repository.</p>
+      <p><a href="https://github.com/AdityaGaur77/SI-challenge-26">Source code on GitHub</a>. AI coding tools helped build this project. The repository records which tool did what.</p>
     </div>
   </div>
 </footer>
@@ -501,7 +501,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
       <p>Four Bay Area counties. ${P.four.flags} alerts vs ${P.four.warn_flags} warnings. Likely range ${ci(P.four.ci)}.</p></div>
     <div class="result"><h3>Top 10 days, ranked after the year</h3><div class="big">${H.model.caught} of ${H.model.events}</div>
       ${sq(H.model.caught, H.model.events, "Outage Ahead")}${sq(H.warning.caught, H.warning.events, "Warnings")}
-      <p>Same four counties. A check, not a clean test: 2024 helped build the model.</p></div>
+      <p>Same four counties. 2024 helped build the model, so treat this as a check.</p></div>
     <div class="result"><h3>All 16 counties</h3><div class="big">${P.sixteen.caught} of ${P.sixteen.events}</div>
       ${sq(P.sixteen.caught, P.sixteen.events, "Outage Ahead")}
       <p>Line set in advance, ${P.sixteen.flags} alerts. Likely range ${ci(P.sixteen.ci)}.</p></div>`;

@@ -561,7 +561,7 @@ story.append(P(
     "test against each baseline. A stress battery feeds the pipeline broken inputs and asserts "
     "that it fails loudly. Two app outputs failed their gate and were removed: the probability quotes and the size ranges."))
 story.append(P(
-    "<b>The hardest part</b> was not the model. It was accepting that the heavier model I had "
+    "<b>The hardest part</b> was accepting that the heavier model I had "
     "already built did not earn its place, and reporting it anyway. "
     "The second hardest was the 11-12 January 2024 outage (26 km/h gusts, 15,741 customers out). "
     "No weather feature I tried saw it, so I kept it as a miss."))

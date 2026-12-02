@@ -24,7 +24,7 @@ def test_every_county_renders_a_full_page():
     for tag, meta in ck.COUNTIES16.items():
         page = ck.render(tag)
         assert page.startswith("<!DOCTYPE html>")
-        assert f"{meta['name']} County — power outage checklist for home medical devices" in page
+        assert f"{meta['name']} County: power outage checklist for home medical devices" in page
         assert "Where help may be nearest" in page
         assert "Before an outage" in page
         assert ck.FOOTER in page
