@@ -7,15 +7,15 @@
 <meta name="description" content="Plan ahead for power outages if someone at home uses a medical device. 16 Northern California counties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root {
   --night: #0f2733;
   --night-2: #17394a;
-  --paper: #edf2f3;
+  --paper: #f2f4f3;
   --card: #ffffff;
-  --ink: #102a38;
+  --ink: #13232d;
   --muted: #4f6470;
   --lamp: #f2b632;
   --measured: #0072b2;
@@ -39,41 +39,62 @@ p { margin: 0 0 14px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--lamp); color: var(--night); padding: 8px 14px; z-index: 2000; }
 .skip:focus { left: 8px; }
 
-/* hero: the porch light */
-.hero { background: radial-gradient(1200px 520px at 78% -10%, #24506488, transparent 60%), var(--night); color: #e9f1f4; padding: 28px 0 72px; position: relative; overflow: hidden; }
-.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--display); }
-.brand { font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.bulb { width: 14px; height: 14px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 6px #f2b63222, 0 0 24px 6px #f2b63255; animation: flicker 4.5s 1 .6s both; }
-@keyframes flicker { 0%{opacity:1} 8%{opacity:.15} 12%{opacity:1} 18%{opacity:.3} 22%,100%{opacity:1} }
-.bar nav { display: flex; gap: 22px; font-size: 15px; }
-.bar nav a { color: #b8cbd3; text-decoration: none; }
-.bar nav a:hover { color: #fff; }
-.hero h1 { font-size: clamp(42px, 7.4vw, 92px); font-weight: 800; max-width: 13ch; margin: 64px 0 22px; color: #fff; }
-.lede { font-size: 20px; max-width: 54ch; color: #c9d9df; }
-.lookup { margin-top: 36px; max-width: 640px; }
-.lookup label { display: block; font-family: var(--display); font-size: 17px; color: #e9f1f4; margin-bottom: 8px; }
-.zipline { display: flex; align-items: stretch; border-bottom: 4px solid var(--lamp); }
-.zipline input { flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; font: 800 clamp(48px, 9vw, 96px)/1 var(--display); letter-spacing: .06em; padding: 6px 0; }
-.zipline input::placeholder { color: #ffffff30; }
-.zipline input:focus-visible { outline: none; }
-.zipline:focus-within { border-bottom-color: #fff; }
-.zipline button { background: var(--lamp); color: var(--night); border: 0; font: 600 18px var(--display); padding: 0 22px; cursor: pointer; align-self: center; height: 52px; border-radius: 26px; }
-.hint { font-size: 15px; color: #9fb6c0; margin-top: 10px; }
-.hint button { background: none; border: 0; color: #e9f1f4; text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
-#zipresult { margin-top: 26px; max-width: 760px; }
-.zcard { background: #fff; color: var(--ink); border-radius: 14px; padding: 22px 24px; margin-bottom: 14px; animation: rise .35s ease-out; }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.zcard h3 { font-size: 26px; }
-.zfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 20px; margin: 14px 0; }
+/* top: the record of big days */
+.top { padding: 22px 0 0; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.brand { font: 700 20px var(--display); font-stretch: 80%; color: var(--ink); text-decoration: none; }
+.bar nav { display: flex; gap: 20px; font: 500 15px var(--display); }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--ink); text-decoration: underline; }
+.lead { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 44px; align-items: end; padding: 54px 0 34px; }
+.top h1 { font: 700 clamp(38px, 5.4vw, 68px)/1.02 var(--display); font-stretch: 76%; letter-spacing: -0.012em; max-width: 18ch; }
+.lede { font-size: 19px; margin: 0; }
+.lede + .lede { margin-top: 12px; font-size: 16px; color: var(--muted); }
+.strip { margin: 0; padding-bottom: 28px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font: 500 15px var(--display); margin-bottom: 18px; }
+.switch button { font: 600 15px var(--display); border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+.switch button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.chart { position: relative; }
+#strip { display: block; width: 100%; height: 250px; overflow: visible; }
+#strip rect { transition: fill .25s; }
+.axis { display: flex; font: 500 13px var(--display); color: var(--muted); border-top: 1.5px solid var(--ink); }
+.axis span { flex: 1; padding: 6px 0 0 8px; border-left: 1px solid var(--line); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font: 500 14px/1.35 var(--display); padding: 7px 10px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, calc(-100% - 8px)); display: none; z-index: 5; }
+.strip figcaption { font-size: 15px; color: var(--muted); margin-top: 14px; max-width: 82ch; }
+.strip details { margin-top: 8px; font-size: 15px; }
+summary { cursor: pointer; font: 600 15px var(--display); }
+/* find */
+.find { background: #fff; border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
+.findgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: start; }
+.zipline { display: flex; gap: 10px; }
+.zipline input { flex: 1; min-width: 0; font: 700 34px var(--display); letter-spacing: .08em; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.zipline button { font: 600 17px var(--display); background: var(--ink); color: #fff; border: 0; border-radius: 4px; padding: 0 18px; cursor: pointer; }
+.hint { font-size: 15px; color: var(--muted); margin-top: 8px; }
+.hint button { background: none; border: 0; color: var(--measured); text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
+#zipresult { margin-top: 18px; }
+.zcard { border-top: 3px solid var(--ink); padding: 16px 0 6px; animation: rise .3s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.zcard h3 { font-size: 28px; }
+.zfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 20px; margin: 14px 0; }
 .zfacts div { border-left: 3px solid var(--line); padding-left: 12px; font-size: 16px; }
-.zfacts b { display: block; font: 800 28px var(--display); }
-.zcard .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.btn { display: inline-block; font: 600 16px var(--display); padding: 10px 18px; border-radius: 22px; border: 2px solid var(--ink); color: var(--ink); background: #fff; text-decoration: none; cursor: pointer; }
+.zfacts b { display: block; font: 700 28px var(--display); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn { display: inline-block; font: 600 16px var(--display); padding: 10px 16px; border-radius: 4px; border: 2px solid var(--ink); color: var(--ink); background: #fff; text-decoration: none; cursor: pointer; }
 .btn.solid { background: var(--ink); color: #fff; }
-.zmiss { background: var(--night-2); border-radius: 14px; padding: 18px 22px; color: #dbe7ec; }
+.zmiss { border-left: 4px solid var(--baseline); padding: 10px 14px; background: var(--paper); }
+/* plan */
+.plan { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 26px; margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.fields label { display: block; font: 600 15px var(--display); margin-bottom: 12px; }
+.fields input { display: block; width: 100%; margin-top: 4px; font: 17px var(--body); padding: 8px 10px; border: 1.5px solid var(--muted); border-radius: 4px; color: var(--ink); }
+.plan fieldset { border: 0; padding: 0; margin: 0; }
+.plan legend { font: 600 19px var(--display); margin-bottom: 8px; padding: 0; }
+#planchecks label { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; margin: 7px 0; }
+#planchecks input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--ink); }
+.plan .actions { grid-column: 1 / -1; }
+.printonly { display: none; }
 
 /* tag: shape + word, never colour alone */
-.tag { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--display); padding: 3px 12px 3px 8px; border-radius: 16px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--display); padding: 3px 10px 3px 8px; border-radius: 4px; }
 .tag i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .tag.m { background: #0072b218; color: #005a8c; } .tag.m i { background: var(--measured); }
 .tag.b { background: #c26a0018; color: #8a4b00; } .tag.b i { border: 3px solid var(--baseline); }
@@ -83,16 +104,16 @@ section { padding: 84px 0 12px; }
 
 /* counties */
 .explore { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; margin-top: 26px; }
-#map { height: 520px; border-radius: 16px; border: 1px solid var(--line); background: #dfe8eb; z-index: 0; }
+#map { height: 520px; border-radius: 8px; border: 1px solid var(--line); background: #dfe8eb; z-index: 0; }
 #map .leaflet-tile-pane { filter: saturate(.35); }
 .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; font-size: 15px; color: var(--muted); }
 .clist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.clist button { font: 600 15px var(--display); border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 18px; padding: 6px 12px 6px 9px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+.clist button { font: 600 15px var(--display); border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 4px; padding: 6px 12px 6px 9px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
 .clist button i { width: 10px; height: 10px; border-radius: 50%; }
 .clist button[data-m="1"] i { background: var(--measured); }
 .clist button[data-m="0"] i { border: 2.5px solid var(--baseline); }
 .clist button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-.panel { background: var(--card); border-radius: 16px; padding: 24px; border: 1px solid var(--line); }
+.panel { background: var(--card); border-radius: 8px; padding: 24px; border: 1px solid var(--line); }
 .panel h3 { font-size: 30px; font-weight: 800; }
 .bars { margin: 16px 0 6px; }
 .brow { display: grid; grid-template-columns: 150px 1fr 54px; gap: 10px; align-items: center; font-size: 15px; margin: 7px 0; }
@@ -104,7 +125,7 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-family: var(--display); font-weight: 600; }
 td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tablewrap { overflow-x: auto; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
 
 /* forecast */
 .fc { margin-top: 22px; }
@@ -116,7 +137,7 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .result .big { font: 800 64px/1 var(--display); letter-spacing: -0.02em; }
 .result .vs { font: 600 18px var(--display); color: var(--muted); margin: 6px 0 10px; }
 .result p { font-size: 16px; }
-.limits { margin-top: 34px; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 22px 26px; }
+.limits { margin-top: 34px; background: #fff; border-radius: 8px; border: 1px solid var(--line); padding: 22px 26px; }
 .limits ul { margin: 6px 0 0; padding-left: 20px; } .limits li { margin: 6px 0; }
 
 /* how */
@@ -131,7 +152,8 @@ footer .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
 footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 
 @media (max-width: 900px) {
-  .explore, .results, footer .cols { grid-template-columns: 1fr; }
+  .explore, .results, footer .cols, .lead, .findgrid, .plan { grid-template-columns: minmax(0, 1fr); }
+  .lead { gap: 18px; padding-top: 36px; }
   .steps { grid-template-columns: 1fr 1fr; }
   #map { height: 360px; }
   .bar nav { display: none; }
@@ -142,34 +164,70 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   .brow { grid-template-columns: 110px 1fr 44px; }
   .zipline button { padding: 0 14px; }
 }
-@media print { .hero, #map, .legend, footer, nav { display: none; } }
+@media print {
+  .top, .find, #map, .legend, footer, nav { display: none; }
+  body.print-plan main > :not(#plan), body.print-plan .skip { display: none; }
+  body.print-plan #plan .actions, body.print-plan #plansaved, body.print-plan #plan > p { display: none; }
+  body.print-plan .plan { border: 0; padding: 0; }
+  body.print-plan .printonly { display: block; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="hero">
+<header class="top">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#"><span class="bulb" aria-hidden="true"></span>Outage Ahead</a>
+      <a class="brand" href="#">Outage Ahead</a>
       <nav aria-label="Sections">
-        <a href="#counties">Counties</a><a href="#forecast">Latest forecast</a><a href="#results">How well it works</a><a href="#how">How it works</a>
+        <a href="#find">Find your ZIP</a><a href="#counties">Counties</a><a href="#plan">Your plan</a><a href="#forecast">Forecast</a><a href="#results">Results</a>
       </nav>
     </div>
-    <h1>Some machines can't wait for the lights to come back.</h1>
-    <p class="lede">Oxygen concentrators, home ventilators and other medical devices need power. Outage Ahead helps families in <span data-count></span> Northern California counties plan before a big outage day. It is a planning aid, not an emergency alert.</p>
-    <form class="lookup" id="zipform" role="search">
-      <label for="zip">Type your ZIP code to see your county's plan</label>
-      <div class="zipline">
-        <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="94566" aria-describedby="ziphint">
-        <button type="submit">Show my plan</button>
+    <div class="lead">
+      <h1 id="h1"></h1>
+      <div>
+        <p class="lede">For a family whose oxygen machine or home ventilator runs on wall power, each of these days was a problem. Outage Ahead looks at the weather forecast and tries to flag them the day before.</p>
+        <p class="lede">It is a student project and a planning aid, not an emergency alert.</p>
       </div>
-      <p class="hint" id="ziphint">Try <button type="button" data-try="94587">94587</button> or <button type="button" data-try="95060">95060</button>. Your ZIP stays in your browser.</p>
-    </form>
-    <div id="zipresult" aria-live="polite"></div>
+    </div>
+    <figure class="strip">
+      <div class="switch" role="radiogroup" aria-label="Which days to mark as flagged">
+        <span>Flagged by</span>
+        <button type="button" role="radio" data-mode="model" aria-checked="true"></button>
+        <button type="button" role="radio" data-mode="warning" aria-checked="false"></button>
+      </div>
+      <div class="chart">
+        <svg id="strip" role="img" aria-labelledby="stripcap"></svg>
+        <div class="axis" aria-hidden="true"><span>Jan 2024</span><span>Jul 2024</span><span>Jan 2025</span><span>Jul 2025</span></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <figcaption id="stripcap"></figcaption>
+      <details><summary>Show the 50 days as a table</summary><div class="tablewrap"><table id="bigtable"></table></div></details>
+    </figure>
   </div>
 </header>
 
 <main id="main">
+<section id="find" class="find">
+  <div class="wrap findgrid">
+    <div>
+      <h2>Find your county's plan</h2>
+      <p>Type a ZIP code. You get the county, how many home medical devices are in that ZIP, the nearest library and fire station, and a checklist to print.</p>
+    </div>
+    <div>
+      <form id="zipform" role="search">
+        <label for="zip" class="small" style="display:block;margin-bottom:6px">ZIP code</label>
+        <div class="zipline">
+          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="94566" aria-describedby="ziphint">
+          <button type="submit">Show my plan</button>
+        </div>
+        <p class="hint" id="ziphint">Try <button type="button" data-try="94587">94587</button> or <button type="button" data-try="95060">95060</button>. The ZIP is not sent anywhere. Share the page link to show the same ZIP.</p>
+      </form>
+      <div id="zipresult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section id="counties" class="wrap">
   <h2>Sixteen counties, two kinds of answer</h2>
   <div class="prose">
@@ -189,6 +247,28 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
   </div>
+</section>
+
+<section id="plan" class="wrap">
+  <h2>Write your family's plan</h2>
+  <p class="prose">Fill it in once, then print it for the fridge. It is saved only in this browser on this device. Nothing is sent anywhere.</p>
+  <form id="planform" class="plan" autocomplete="off">
+    <h3 class="printonly">Our power outage plan</h3>
+    <div class="fields">
+      <label>Who uses the device<input name="who"></label>
+      <label>Device and its settings<input name="device"></label>
+      <label>How long the battery lasts (ask your supplier)<input name="hours"></label>
+      <label>Backup power, or where we go<input name="backup"></label>
+      <label>Person to call, and their number<input name="contact"></label>
+    </div>
+    <fieldset><legend>Before an outage</legend><div id="planchecks"></div></fieldset>
+    <div class="actions">
+      <button type="button" class="btn solid" id="planprint">Print my plan</button>
+      <button type="button" class="btn" id="planclear">Clear the plan</button>
+    </div>
+    <p class="small" id="plansaved" aria-live="polite"></p>
+    <p class="printonly small">Outage Ahead is a planning aid, not an emergency alert. Keep your official alerts on. In an emergency, call 911.</p>
+  </form>
 </section>
 
 <section id="forecast" class="wrap">
@@ -261,6 +341,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   function lookup(zip) {
     zip = (zip || "").trim();
     if (!/^\d{5}$/.test(zip)) { out.innerHTML = '<div class="zmiss">Type a 5-digit ZIP code, for example 94587.</div>'; return; }
+    history.replaceState(null, "", "#zip=" + zip);
     const hits = index[zip];
     if (!hits) {
       out.innerHTML = `<div class="zmiss"><b>${esc(zip)} is not in our 16 counties.</b> We cover ${C.map(c => esc(c.name)).join(", ")}. Outside these, sign up for your utility's outage alerts and call 2-1-1.</div>`;
@@ -285,6 +366,8 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   }
   document.getElementById("zipform").addEventListener("submit", e => { e.preventDefault(); lookup(document.getElementById("zip").value); });
   document.querySelectorAll("[data-try]").forEach(b => b.addEventListener("click", () => { document.getElementById("zip").value = b.dataset.try; lookup(b.dataset.try); }));
+  const fromHash = () => { const m = location.hash.match(/^#zip=(\d{5})$/); if (m) { document.getElementById("zip").value = m[1]; lookup(m[1]); } };
+  window.addEventListener("hashchange", fromHash);
   out.addEventListener("click", e => { const t = e.target.closest("[data-show]"); if (t) { pick(t.dataset.show); document.getElementById("counties").scrollIntoView(); } });
 
   // ---- county list + panel
@@ -366,6 +449,70 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
     <div class="result"><h3>All 16 counties</h3><div class="big">${P.sixteen.caught} of ${P.sixteen.events}</div>
       <div class="vs">big days caught (${pct(P.sixteen.caught, P.sixteen.events)}, likely ${ci(P.sixteen.ci)}).</div>
       <p>The same set-in-advance line, on all 16 counties, with ${P.sixteen.flags} alerts. Most of the new counties are baseline level, so this is lower.</p></div>`;
+
+  // ---- the 50 big days (top of the page)
+  const B = S.big_days, svg = document.getElementById("strip"), tip = document.getElementById("tip");
+  const t0 = Date.UTC(2024, 0, 1), t1 = Date.UTC(2026, 0, 1);
+  const day = d => { const [y, m, dd] = d.split("-").map(Number); return Date.UTC(y, m - 1, dd); };
+  const nice = d => new Date(day(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const maxOut = Math.max(...B.events.map(e => e.out)), N = B.events.length;
+  let mode = "model";
+  const names = { model: "Outage Ahead", warning: "Weather warnings" };
+  document.getElementById("h1").textContent = `${N === 50 ? "Fifty" : N} times in two years, a Bay Area county had more than 10,000 homes and businesses in the dark.`;
+  function draw() {
+    const W = svg.clientWidth, H = 250, base = 214;
+    const x = d => 6 + (day(d) - t0) / (t1 - t0) * (W - 12);
+    const hgt = o => 14 + Math.sqrt(o / maxOut) * (base - 40);
+    const big = B.events.reduce((a, e) => e.out > a.out ? e : a);
+    let h = B.events.map((e, i) => `<rect data-i="${i}" x="${x(e.date) - 2.5}" y="${base - hgt(e.out)}" width="5" height="${hgt(e.out)}" fill="${e[mode] ? "#13232d" : "#f2f4f3"}" stroke="#13232d" stroke-width="1.3"/>`).join("");
+    h += B.quiet[mode].map(q => `<circle cx="${x(q.date)}" cy="${base + 22}" r="2.4" fill="#5d6f79"/>`).join("");
+    const bx = x(big.date), anchor = bx > W * 0.7 ? "end" : "start", dx = anchor === "end" ? -8 : 8;
+    h += `<text x="${bx + dx}" y="${base - hgt(big.out) + 12}" text-anchor="${anchor}" font-family="Bricolage Grotesque, sans-serif" font-size="13" fill="#13232d">${fmt(big.out)} out, ${esc(big.county)}, ${nice(big.date)}</text>`;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = h;
+    const hit = B.events.filter(e => e[mode]).length;
+    document.querySelectorAll(".switch button").forEach(b => {
+      const m = b.dataset.mode, n = B.events.filter(e => e[m]).length;
+      b.textContent = `${names[m]}: ${n} of ${N}`;
+      b.setAttribute("aria-checked", m === mode);
+    });
+    document.getElementById("stripcap").textContent =
+      `Each bar is one day with 10,000 or more customers out in Alameda, Contra Costa, Santa Clara or Sonoma County, 2024 to 2025. Taller means more customers out. ` +
+      `A solid bar means ${names[mode]} flagged that day (${hit} of ${N}). An empty bar means it was missed. ` +
+      `Each dot under the line is a flagged day with no big outage: ${B.quiet[mode].length} of them. ` +
+      (mode === "model" ? "Outage Ahead used an alert line fixed before each year began, and the forecast issued the day before." : "Weather warnings are the National Weather Service warnings for each county.");
+  }
+  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => { mode = b.dataset.mode; draw(); }));
+  svg.addEventListener("pointermove", e => {
+    const r = e.target.closest("rect[data-i]");
+    if (!r) { tip.style.display = "none"; return; }
+    const ev = B.events[r.dataset.i], box = svg.getBoundingClientRect();
+    tip.innerHTML = `${nice(ev.date)}, ${esc(ev.county)}<br>${fmt(ev.out)} customers out<br>Outage Ahead: ${ev.model ? "flagged" : "missed"}. Warnings: ${ev.warning ? "flagged" : "missed"}.`;
+    tip.style.left = Math.min(Math.max(e.clientX - box.left, 130), box.width - 130) + "px";
+    tip.style.top = (+r.getAttribute("y")) + "px";
+    tip.style.display = "block";
+  });
+  svg.addEventListener("pointerleave", () => tip.style.display = "none");
+  window.addEventListener("resize", draw);
+  draw();
+  document.getElementById("bigtable").innerHTML = `<thead><tr><th scope="col">Date</th><th scope="col">County</th><th scope="col">Customers out</th><th scope="col">Outage Ahead</th><th scope="col">Weather warnings</th></tr></thead><tbody>` +
+    B.events.map(e => `<tr><td class="n">${nice(e.date)}</td><td>${esc(e.county)}</td><td class="n">${fmt(e.out)}</td><td>${e.model ? "Flagged" : "Missed"}</td><td>${e.warning ? "Flagged" : "Missed"}</td></tr>`).join("") + "</tbody>";
+
+  // ---- family plan, saved only in this browser
+  const PK = "outage-ahead-plan", pf = document.getElementById("planform"), saved = document.getElementById("plansaved");
+  document.getElementById("planchecks").innerHTML = S.checks.map((c, i) => `<label><input type="checkbox" name="c${i}"><span>${esc(c)}</span></label>`).join("");
+  let plan = {};
+  try { plan = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { plan = {}; }
+  [...pf.elements].forEach(el => { if (el.name && el.name in plan) { if (el.type === "checkbox") el.checked = plan[el.name]; else el.value = plan[el.name]; } });
+  pf.addEventListener("input", () => {
+    [...pf.elements].forEach(el => { if (el.name) plan[el.name] = el.type === "checkbox" ? el.checked : el.value; });
+    try { localStorage.setItem(PK, JSON.stringify(plan)); saved.textContent = "Saved in this browser."; }
+    catch (e) { saved.textContent = "This browser cannot save. Print the plan before you close the page."; }
+  });
+  document.getElementById("planprint").addEventListener("click", () => { document.body.classList.add("print-plan"); window.print(); document.body.classList.remove("print-plan"); });
+  document.getElementById("planclear").addEventListener("click", () => { pf.reset(); plan = {}; try { localStorage.removeItem(PK); } catch (e) {} saved.textContent = "Plan cleared."; });
+
+  fromHash();
 })();
 </script>
 </body>

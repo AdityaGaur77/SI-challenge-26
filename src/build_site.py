@@ -78,6 +78,31 @@ def counties():
     return out
 
 
+def big_days():
+    """The 50 four-county big days (report/bay_events.csv) and whether each was flagged by the
+    fixed-in-advance k=10 line or by an NWS warning (report/prospective.json flag dates)."""
+    p = _j(REPORT / "prospective.json")["headline4"]["per_county"]
+    events, seen = [], set()
+    for e in _csv(REPORT / "bay_events.csv"):
+        y = p[e["county"]]["years"][e["date"][:4]]
+        seen.add((e["county"], e["date"]))
+        events.append(dict(date=e["date"], county=COUNTIES16[e["county"]]["name"], out=int(e["actual"]),
+                           model=e["date"] in y["k10"]["flag_dates"],
+                           warning=e["date"] in y["warning"]["flag_dates"]))
+    quiet = {"model": [], "warning": []}  # flagged days with no big outage
+    for tag, c in p.items():
+        for y in c["years"].values():
+            for kind, key in (("model", "k10"), ("warning", "warning")):
+                quiet[kind] += [dict(date=d, county=COUNTIES16[tag]["name"])
+                                for d in y[key]["flag_dates"] if (tag, d) not in seen]
+    return dict(events=sorted(events, key=lambda e: e["date"]), quiet=quiet)
+
+
+def checklist_lines():
+    from checklist import CHECKS
+    return [c.replace("&amp;", "&") for c in CHECKS]
+
+
 def latest_log():
     logs = sorted(LIVE.glob("????-??-??.json"))
     for path in reversed(logs):
@@ -93,7 +118,7 @@ def latest_log():
 
 def build():
     site = dict(headline=headline(), prospective=prospective(), counties=counties(),
-                log=latest_log())
+                log=latest_log(), big_days=big_days(), checks=checklist_lines())
     site["total_devices"] = sum(c["devices"] for c in site["counties"])
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.js").write_text(

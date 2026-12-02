@@ -45,3 +45,10 @@ def test_page_has_no_placeholders_and_no_probabilities():
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert "[[" not in html and 'src="data.js"' in html
     assert "probability" not in html.lower()
+
+
+def test_big_days_match_prospective_counts():
+    b = _site()["big_days"]
+    assert len(b["events"]) == 50
+    assert sum(e["model"] for e in b["events"]) == 22 and len(b["quiet"]["model"]) == 87 - 22
+    assert sum(e["warning"] for e in b["events"]) == 13 and len(b["quiet"]["warning"]) == 111 - 13
