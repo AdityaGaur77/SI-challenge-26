@@ -423,6 +423,12 @@ story.append(P(
     f"guessing. I left Alameda in on purpose. The where half covers all {len(WHERE)} counties: {_dev:,} powered-equipment "
     f"devices county-wide ({_zdev:,} of them in {_zips} listed ZIP rows), with the nearest "
     f"library and fire station for each county's five top ZIPs."))
+story.append(P(
+    "<b>What a family opens.</b> The public website (adityagaur77.github.io/SI-challenge-26) is the "
+    "family side. A ZIP lookup gives the county's label, its device count, the nearest library and "
+    "fire station, and a one-page checklist to print. A family plan with a battery clock stays in "
+    "the browser, and the page opens with no internet after one visit. A live record publishes "
+    "every saved forecast, scored against same-day Cal OES outage reports."))
 
 # ---------------------------------------------------------------- research
 work = grid(Table([
@@ -571,10 +577,11 @@ story.append(P(
     "hand the list to one county OES for a storm season and ask what it would have to say to earn "
     "a place in the shift briefing."))
 story.append(P(
-    "<b>To make this deployable</b> four things are missing: a nightly scheduler with "
-    "monitoring, so a stale archive fails visibly; a small database for the daily log and its "
-    "scores; one page of documentation for a planner who will never read this report; and a "
-    "hosting decision, because a Streamlit app on a laptop is not a county service."))
+    "<b>To make this deployable</b> four things are missing: monitoring for the nightly run (it "
+    "now runs on a home PC and publishes the record, but nothing warns when it fails); a small "
+    "database for the daily log and its scores; one page of documentation for a planner who will "
+    "never read this report; and hosting for the planner app, which still runs on a laptop. Only "
+    "the family website is hosted."))
 story.append(P(
     "<b>To prove it works</b> the missing evidence is a season of field use with the county, not "
     "more model work. The claim is about attention, so the test that matters is whether a planner "

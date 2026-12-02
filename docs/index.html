@@ -166,6 +166,9 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: s; }
 .steps li { counter-increment: s; font-size: 16px; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--night); color: var(--lamp); font: 800 18px var(--display); margin-bottom: 10px; }
+.evid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
+.evid li { border-top: 1px solid var(--line); padding: 12px 0; font-size: 16px; }
+.evid a { font: 600 17px var(--display); display: block; }
 .steps b { display: block; font: 600 19px var(--display); margin-bottom: 4px; }
 
 footer { background: var(--night); color: #b8cbd3; margin-top: 90px; padding: 46px 0; font-size: 15px; }
@@ -257,7 +260,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   </div>
   <div class="explore">
     <div>
-      <div id="map" role="img" aria-label="Map of the 16 counties. The same information is in the county buttons and panel next to it."></div>
+      <div id="map" role="region" aria-label="Map of the 16 counties. The same information is in the county buttons and panel next to it."></div>
       <div class="legend">
         <span class="tag m"><i></i>measured: filled dot</span>
         <span class="tag b"><i></i>baseline level: ring</span>
@@ -273,7 +276,7 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 
 <section id="plan" class="wrap">
   <h2>Write your family's plan</h2>
-  <p class="prose">Fill it in once, then print it for the fridge. It is saved only in this browser on this device. Nothing is sent anywhere.</p>
+  <p class="prose">Fill it in once, then print it for the fridge. It is saved only in this browser on this device. Nothing is sent anywhere. After one visit, this page also opens with no internet.</p>
   <form id="planform" class="plan" autocomplete="off">
     <h3 class="printonly">Our power outage plan</h3>
     <div class="fields">
@@ -332,6 +335,11 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
     <li><b>A score for tomorrow</b>A model learns which weather and recent outages came before big outage days, and gives every day a score.</li>
     <li><b>Where help is needed</b>HHS emPOWER counts of power-dependent devices by ZIP show where to plan first.</li>
   </ol>
+</section>
+<section id="evidence" class="wrap">
+  <h2>Check our work</h2>
+  <p class="prose">Every number on this page comes from a script you can run. Start here.</p>
+  <ul class="evid" id="evid"></ul>
 </section>
 </main>
 
@@ -532,16 +540,21 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
       (mode === "model" ? "Outage Ahead used an alert line fixed before each year began, and the forecast issued the day before." : "Weather warnings are the National Weather Service warnings for each county.");
   }
   document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => { mode = b.dataset.mode; draw(); }));
-  svg.addEventListener("pointermove", e => {
-    const r = e.target.closest("rect[data-i]");
+  // nearest bar within 14 px, so a finger on a phone can hit a 5 px bar
+  const showTip = e => {
+    const box = svg.getBoundingClientRect(), px = e.clientX - box.left;
+    let r = null, best = 14;
+    svg.querySelectorAll("rect[data-i]").forEach(b => { const dx = Math.abs(+b.getAttribute("x") + 2.5 - px); if (dx < best) { best = dx; r = b; } });
     if (!r) { tip.style.display = "none"; return; }
-    const ev = B.events[r.dataset.i], box = svg.getBoundingClientRect();
+    const ev = B.events[r.dataset.i];
     tip.innerHTML = `${nice(ev.date)}, ${esc(ev.county)}<br>${fmt(ev.out)} customers out<br>Outage Ahead: ${ev.model ? "flagged" : "missed"}. Warnings: ${ev.warning ? "flagged" : "missed"}.`;
     tip.style.left = Math.min(Math.max(e.clientX - box.left, 130), box.width - 130) + "px";
     tip.style.top = (+r.getAttribute("y")) + "px";
     tip.style.display = "block";
-  });
-  svg.addEventListener("pointerleave", () => tip.style.display = "none");
+  };
+  svg.addEventListener("pointermove", showTip);
+  svg.addEventListener("pointerdown", showTip);
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") tip.style.display = "none"; });
   window.addEventListener("resize", () => { intro = false; draw(); });
   draw();
   if (intro) setTimeout(() => {
@@ -603,6 +616,23 @@ footer h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
   document.getElementById("planprint").addEventListener("click", () => { document.body.classList.add("print-plan"); window.print(); document.body.classList.remove("print-plan"); });
   document.getElementById("planclear").addEventListener("click", () => { pf.reset(); plan = {}; try { localStorage.removeItem(PK); } catch (e) {} saved.textContent = "Plan cleared."; tick(); });
 
+
+  // ---- evidence links
+  const GH = "https://github.com/AdityaGaur77/SI-challenge-26/";
+  const ev = [
+    S.pdf && ["Outage_Ahead_submission.pdf", "Full report (PDF)", "The 10-page competition report."],
+    [GH + "blob/main/DECISIONS.md", "Rules written before each test", "Every test's pass bar, set before it ran."],
+    [GH + "blob/main/REPRODUCE.md", "Rerun everything", "The commands that rebuild every number."],
+    [GH + "tree/main/tests", "Automatic tests", "Checks that each claim matches its result file."],
+    [GH + "blob/main/MODEL_CARD.md", "Model card", "What the model is, and where it fails."],
+    [GH + "blob/main/DATA_CARD.md", "Data card", "Every data source, and what is missing."],
+    [GH + "tree/main/data/live_log", "Daily forecast files", "Each saved forecast, with its time."],
+    [GH + "tree/main/report/ai_logs", "AI use record", "Which AI tools did what, with logs."],
+  ].filter(Boolean);
+  document.getElementById("evid").innerHTML = ev.map(([h, t, d]) => `<li><a href="${h}">${t}</a>${d}</li>`).join("");
+
+  // ---- keep working offline after the first visit
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   fromHash();
 })();
 </script>

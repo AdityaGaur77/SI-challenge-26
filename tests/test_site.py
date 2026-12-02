@@ -62,3 +62,9 @@ def test_track_record_lists_every_saved_log():
         assert (d["big"] is None) == (not d["scored"])
     for tag in COUNTIES16:
         assert (ROOT / "docs" / "zips" / f"{tag}_zip_priority.csv").exists()
+
+
+def test_offline_cache_lists_every_checklist():
+    sw = (ROOT / "docs" / "sw.js").read_text(encoding="utf-8")
+    tags = re.search(r"TAGS = \[(.*?)\]", sw, re.S).group(1)
+    assert re.findall(r'"(\w+)"', tags) == list(COUNTIES16)
