@@ -1,0 +1,551 @@
+{
+  "schema": "outage-ahead-live-log/2",
+  "issued_at_local": "2026-12-03T07:02:42",
+  "issued_at_utc": "2026-12-03T15:02:42+00:00",
+  "phase": "morning",
+  "run_date": "2026-12-03",
+  "target_date": "2026-12-04",
+  "knowledge": "Open-Meteo forecast (NWS gridpoint fallback) pulled at issue time (source per county in weather_sources); public outage archive ends 2025-12-31",
+  "archive_last_date": "2025-12-31",
+  "archivally_blind": true,
+  "archival_note": "Outage-lag features are NaN past the public archive end (2025-12-31). Live predictions are weather/season-only, and the live-fit county training window (last 3 complete years) is archivally blind past that date too.",
+  "weather_only": true,
+  "weather_sources": {
+    "alameda": "open-meteo live forecast (forecast_days=2)",
+    "contracosta": "open-meteo live forecast (forecast_days=2)",
+    "santaclara": "open-meteo live forecast (forecast_days=2)",
+    "sonoma": "open-meteo live forecast (forecast_days=2)",
+    "kern": "open-meteo live forecast (forecast_days=2)",
+    "marin": "open-meteo live forecast (forecast_days=2)",
+    "monterey": "open-meteo live forecast (forecast_days=2)",
+    "nevada": "open-meteo live forecast (forecast_days=2)",
+    "placer": "open-meteo live forecast (forecast_days=2)",
+    "plumas": "open-meteo live forecast (forecast_days=2)",
+    "sacramento": "open-meteo live forecast (forecast_days=2)",
+    "sanfrancisco": "open-meteo live forecast (forecast_days=2)",
+    "sanjoaquin": "open-meteo live forecast (forecast_days=2)",
+    "sanmateo": "open-meteo live forecast (forecast_days=2)",
+    "santacruz": "open-meteo live forecast (forecast_days=2)",
+    "solano": "open-meteo live forecast (forecast_days=2)"
+  },
+  "threshold": 10000,
+  "counties": {
+    "alameda": {
+      "county": "alameda",
+      "predicted_peak": 2450.4,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 46.1,
+      "forecast_wind_kmh": 21.8,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 14.4,
+      "tmin_c": 7.6,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/model.pkl",
+        "sha256": "5c2f59384350bfcb",
+        "note": "frozen shipped model (as in the dashboard)"
+      },
+      "alert_score": 0.0,
+      "risk_level": "High",
+      "risk_scale_holdout": [
+        764.4,
+        2125.0
+      ]
+    },
+    "contracosta": {
+      "county": "contracosta",
+      "predicted_peak": 799.8,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 47.5,
+      "forecast_wind_kmh": 23.9,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 14.8,
+      "tmin_c": 7.4,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "santaclara": {
+      "county": "santaclara",
+      "predicted_peak": 237.9,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 40.3,
+      "forecast_wind_kmh": 21.7,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 14.0,
+      "tmin_c": 6.7,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "sonoma": {
+      "county": "sonoma",
+      "predicted_peak": 1041.0,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 50.4,
+      "forecast_wind_kmh": 24.2,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 14.8,
+      "tmin_c": 6.1,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": null,
+        "note": "LIVE-FIT per-county frozen design (features/seeds identical to src/model.py), trained on the last 3 complete years and refit at issue time \u2014 NOT the shipped product",
+        "train_window_years": [
+          2023,
+          2025
+        ],
+        "train_rows": 1093
+      },
+      "alert_score": null,
+      "risk_level": null
+    },
+    "kern": {
+      "county": "kern",
+      "predicted_peak": 1454.9,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 49.3,
+      "forecast_wind_kmh": 40.0,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 9.8,
+      "tmin_c": 5.0,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/kern_live.pkl",
+        "sha256": "c3ad448e20980688",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        814.8,
+        2166.6
+      ]
+    },
+    "marin": {
+      "county": "marin",
+      "predicted_peak": 238.6,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 65.2,
+      "forecast_wind_kmh": 55.9,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 15.5,
+      "tmin_c": 13.2,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/marin_live.pkl",
+        "sha256": "1aca478ac7949d54",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0007,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        166.1,
+        522.6
+      ]
+    },
+    "monterey": {
+      "county": "monterey",
+      "predicted_peak": 426.4,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 53.6,
+      "forecast_wind_kmh": 47.1,
+      "forecast_precip_mm": 0.4,
+      "tmax_c": 15.8,
+      "tmin_c": 13.5,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/monterey_live.pkl",
+        "sha256": "9b8017be9a0f030c",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        341.6,
+        1087.1
+      ]
+    },
+    "nevada": {
+      "county": "nevada",
+      "predicted_peak": 35.5,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 32.8,
+      "forecast_wind_kmh": 16.4,
+      "forecast_precip_mm": 10.4,
+      "tmax_c": 9.8,
+      "tmin_c": 4.5,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/nevada_live.pkl",
+        "sha256": "d857eec19f89697d",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Low",
+      "risk_scale_holdout": [
+        99.9,
+        528.0
+      ]
+    },
+    "placer": {
+      "county": "placer",
+      "predicted_peak": 183.7,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 59.8,
+      "forecast_wind_kmh": 35.2,
+      "forecast_precip_mm": 2.9,
+      "tmax_c": 11.7,
+      "tmin_c": 6.1,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/placer_live.pkl",
+        "sha256": "9cd02cb2d467092a",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Low",
+      "risk_scale_holdout": [
+        218.2,
+        840.2
+      ]
+    },
+    "plumas": {
+      "county": "plumas",
+      "predicted_peak": 56.5,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 47.2,
+      "forecast_wind_kmh": 25.0,
+      "forecast_precip_mm": 1.5,
+      "tmax_c": 4.4,
+      "tmin_c": -0.1,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/plumas_live.pkl",
+        "sha256": "b00c6cee4bf4da46",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        22.5,
+        136.8
+      ]
+    },
+    "sacramento": {
+      "county": "sacramento",
+      "predicted_peak": 988.3,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 30.2,
+      "forecast_wind_kmh": 17.2,
+      "forecast_precip_mm": 5.4,
+      "tmax_c": 13.9,
+      "tmin_c": 4.5,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/sacramento_live.pkl",
+        "sha256": "0fb5c8ff88ec7068",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "measured"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        615.5,
+        2221.3
+      ]
+    },
+    "sanfrancisco": {
+      "county": "sanfrancisco",
+      "predicted_peak": 407.8,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 64.1,
+      "forecast_wind_kmh": 55.9,
+      "forecast_precip_mm": 1.1,
+      "tmax_c": 15.5,
+      "tmin_c": 13.9,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/sanfrancisco_live.pkl",
+        "sha256": "9036de1b66b61f12",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        314.6,
+        813.7
+      ]
+    },
+    "sanjoaquin": {
+      "county": "sanjoaquin",
+      "predicted_peak": 63.0,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 35.3,
+      "forecast_wind_kmh": 21.3,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 13.0,
+      "tmin_c": 4.9,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/sanjoaquin_live.pkl",
+        "sha256": "2013cddb97bf6bdd",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Low",
+      "risk_scale_holdout": [
+        345.3,
+        1030.0
+      ]
+    },
+    "sanmateo": {
+      "county": "sanmateo",
+      "predicted_peak": 635.8,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 68.0,
+      "forecast_wind_kmh": 58.3,
+      "forecast_precip_mm": 1.8,
+      "tmax_c": 15.8,
+      "tmin_c": 13.2,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/sanmateo_live.pkl",
+        "sha256": "db1d5a96a05bb3ed",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "measured"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Moderate",
+      "risk_scale_holdout": [
+        508.7,
+        1453.6
+      ]
+    },
+    "santacruz": {
+      "county": "santacruz",
+      "predicted_peak": 48.5,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": true,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 63.7,
+      "forecast_wind_kmh": 55.5,
+      "forecast_precip_mm": 8.3,
+      "tmax_c": 15.9,
+      "tmin_c": 13.3,
+      "dry_streak_days": 0,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/santacruz_live.pkl",
+        "sha256": "15339437951a411e",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "measured"
+      },
+      "alert_score": 0.0,
+      "risk_level": "Low",
+      "risk_scale_holdout": [
+        255.7,
+        1014.4
+      ]
+    },
+    "solano": {
+      "county": "solano",
+      "predicted_peak": 136.0,
+      "model_flag_ge_10k": false,
+      "gust_flag_ge_50": false,
+      "warning_flag": false,
+      "warning_detail": {
+        "events": []
+      },
+      "forecast_gust_kmh": 47.9,
+      "forecast_wind_kmh": 26.0,
+      "forecast_precip_mm": 0.0,
+      "tmax_c": 14.8,
+      "tmin_c": 6.3,
+      "dry_streak_days": 1,
+      "dry_streak_gap": false,
+      "high_and_dry": false,
+      "weather_source": "open-meteo live forecast (forecast_days=2)",
+      "model_pack": {
+        "path": "src/packs/solano_live.pkl",
+        "sha256": "516d5a705dbf46da",
+        "note": "per-county live pack, frozen design, trained 2023-2025 (src/county_packs.py) \u2014 NOT the shipped Alameda model",
+        "label": "baseline level \u2014 rely on the official warning feed"
+      },
+      "alert_score": 0.0001,
+      "risk_level": "Low",
+      "risk_scale_holdout": [
+        216.7,
+        766.7
+      ]
+    }
+  },
+  "top5_zips_alameda": [
+    {
+      "zip": "94587",
+      "devices": 473
+    },
+    {
+      "zip": "94544",
+      "devices": 456
+    },
+    {
+      "zip": "94541",
+      "devices": 424
+    },
+    {
+      "zip": "94501",
+      "devices": 404
+    },
+    {
+      "zip": "94577",
+      "devices": 403
+    }
+  ],
+  "warning_source": "NWS alerts API (api.weather.gov), zones pre-registered in DECISIONS A3; wind / red-flag / fire-weather / severe-thunderstorm products only",
+  "gust_rule": "forecast gust >= 50 km/h (frozen threshold, never tuned)",
+  "scored": null
+}
