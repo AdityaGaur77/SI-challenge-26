@@ -547,5 +547,28 @@
   ],
   "warning_source": "NWS alerts API (api.weather.gov), zones pre-registered in DECISIONS A3; wind / red-flag / fire-weather / severe-thunderstorm products only",
   "gust_rule": "forecast gust >= 50 km/h (frozen threshold, never tuned)",
-  "scored": null
+  "scored": {
+    "actual_peak_by_county": {
+      "alameda": 144,
+      "contracosta": 129,
+      "kern": 1893,
+      "marin": 14,
+      "monterey": 24,
+      "nevada": 11,
+      "placer": 14,
+      "plumas": 32,
+      "sacramento": 0,
+      "sanfrancisco": 72,
+      "sanjoaquin": 19,
+      "sanmateo": 212,
+      "santaclara": 244,
+      "santacruz": 151,
+      "solano": 331,
+      "sonoma": 2572
+    },
+    "actual_peak_alameda": 144,
+    "storm_alameda": false,
+    "source": "Cal OES Statewide Power Outages (Public View) \u2014 county layer; snapshots in data/truth/2026-12-04.json; counts only incidents inside the county",
+    "scored_at": "2026-12-05T07:30:08+00:00"
+  }
 }
