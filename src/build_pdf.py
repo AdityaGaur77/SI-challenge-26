@@ -178,7 +178,7 @@ story.append(P("<i>Official guiding question: &quot;Electricity demand is foreca
                "the coming years. How can SI technologies be used to help strengthen the "
                "nation's electric grid?&quot;</i>", CTR))
 story.append(Spacer(1, 0.85 * inch))
-story.append(P("Student team member: Aditya Gaur, Grade 12, Foothill High School, "
+story.append(P("Student team member: Aditya Gaur, Grade 10, Foothill High School, "
                "Pleasanton, CA", CTR))
 story.append(P("Team Leader: " + TEAM_LEADER, CTR))
 story.append(P("Standard Track, Presidential SI Challenge 2026-27", CTR))
