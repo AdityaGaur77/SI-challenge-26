@@ -194,14 +194,14 @@ story.append(P(
     "the power goes out those machines stop, and somebody has to decide who gets checked first. "
     "The people who make that call already have outage maps, weather feeds and "
     "a public count of Medicare beneficiaries on powered medical equipment (Ref. 3), which "
-    "public-health agencies already use for emergency planning (Ref. 9). They run out of "
-    "attention first. Four Bay Area counties averaged 19.5 days a county with a wind, "
+    "public-health agencies already use for emergency planning (Ref. 9). The hard part is "
+    "attention: four Bay Area counties averaged 19.5 days a county with a wind, "
     "fire-weather or storm warning in 2024 and 8.25 in 2025, and nobody can brief all of them."))
 story.append(P(
     "So I stopped trying to build a better outage map. <b>Outage Ahead</b> is a short list. It "
     "takes the public outage archive from Oak Ridge (EAGLE-I, Ref. 2), the public device counts "
-    "from HHS emPOWER, and public weather from Open-Meteo (Ref. 4), and it answers two questions. "
-    "Which ten days this year are worth the county's attention. And on those days, which ZIP "
+    "from HHS emPOWER, and public weather from Open-Meteo (Ref. 4), and it answers two questions: "
+    "which ten days this year are worth the county's attention, and on those days, which ZIP "
     "codes to check first. The SI method is gradient-boosted decision trees that rank days, and I "
     "judge them against simple baselines. What I think is new is the framing and the test: a "
     "fixed briefing budget, a measured ZIP list, and a comparison against the warning feed, "
@@ -217,7 +217,7 @@ story.append(P(
     f"Fixing the alert line in advance from the training years instead, the same four counties flagged "
     f"{_h10['flags']} days and caught {_h10['caught']} of {_h10['n']} ({_h10['rate']}). With {_m50} days the "
     f"95% ranges are wide ({rng(_m21, _m50)} against {rng(_w9, _m50)}), so I call this a strong "
-    f"sign and not a settled result. 2024 was my development year and I had already seen the 2025 "
+    f"sign that more seasons still have to confirm. 2024 was my development year and I had already seen the 2025 "
     f"numbers, so this test is not clean. Under the uniform test the app uses, the same four "
     f"counties give {pct(_f10 / _fn)} ({_f10} of {_fn}), still ahead of the warning feed's "
     f"{pct(_w10 / _fn)}. Then I ran the same frozen design, fitted separately to each of 12 other "
@@ -346,7 +346,7 @@ story.append(P(
     "tomorrow's overnight low and 30-day rain, so the "
     "model leans on weather more than on the date."))
 # ---------------------------------------------------------------- what a planner opens
-story.append(P("What a planner actually opens", H2))
+story.append(P("What a planner opens", H2))
 story.append(P(
     "The app has two modes. <b>Replay</b> re-runs any held-out day so a judge can watch the "
     "forecast meet what actually happened. <b>Live</b> pulls tomorrow's 48-hour forecast and "
@@ -359,7 +359,7 @@ story.append(P(
     "It also runs forward. The pipeline wrote dated logs for 12, 13 and 14 November, and the "
     "first two are scored against the same-day Cal OES outage layer (Ref. 6). On the 13th the "
     "gust rule fired in all four counties and the model did not. The day peaked at 241 customers "
-    "in Santa Clara and 30 in Alameda, Two days are too few to test anything, but the log caught the gust rule "
+    "in Santa Clara and 30 in Alameda. Two days are too few to test anything, but the log caught the gust rule "
     "over-firing on a quiet day. The "
     "logs and the scores are in the repository, including the quiet days."))
 
@@ -494,8 +494,8 @@ story.append(P(
     "the plan is that only a planner would, so no family gets a frightening alert from this tool. The app uses calm wording. A county labelled baseline "
     "level is shown in orange and plain words, never in red, and nothing in the app shows a "
     "probability to anyone. A quiet forecast could still falsely reassure, so the app says that "
-    "a calm forecast is not an all-clear. A false alarm costs a planner some time, and a missed "
-    "day is why the tool says plainly, county by county, when to use official alerts instead."))
+    "a calm forecast is not an all-clear. A false alarm costs a planner some time. A missed "
+    "day costs more, so the tool says plainly, county by county, when to use official alerts instead."))
 story.append(P(
     "<b>Bias, measured.</b> emPOWER counts Medicare beneficiaries only, so children, adults under "
     "65 without Medicare and privately insured residents are missing. I audited the ZIP counts "
@@ -538,10 +538,7 @@ story.append(P(
     "text on 1 December 2026. Claude Haiku wrote the iterations of an overnight coding loop in "
     "late November. DeepSeek V4.1 Flash, a free model run through OpenCode, wrote the "
     "briefing schema fix, the printable checklist pages and the app's accessibility changes; "
-    "Claude Opus built the website. Other free models were tried and produced no work I used. I directed "
-    "all of it: I chose the question, data, rules and metrics, read the result files, and decided "
-    "what each claim could say. Every number is produced by a script in the repository and "
-    "checked automatically, as the next paragraph says."))
+    "Claude Opus built the website. Other free models were tried and produced no work I used."))
 story.append(P(
     "<b>What I learned, in the order it hurt.</b> First, that &quot;accuracy&quot; was the wrong "
     "target. My first metric was a number I could brag about. Rebuilding it as coverage against "
@@ -551,7 +548,7 @@ story.append(P(
     "before each test year instead of everything I had, and the tests assert what each fold may "
     "see. Third, that the ground truth can move under you. In Alameda, 2025's storms knocked out "
     "roughly two to four times fewer customers for similar weather (I do not know why; grid "
-    "hardening is my guess), and the honest move was to keep the harder year in instead of "
+    "hardening is my guess), and I kept the harder year in instead of "
     "dropping it."))
 story.append(P(
     "<b>How I checked the outputs.</b> Every judge-facing number is produced by a script. A test "
@@ -583,8 +580,8 @@ story.append(P(
     "never read this report; and hosting for the planner app, which still runs on a laptop. Only "
     "the family website is hosted."))
 story.append(P(
-    "<b>To prove it works</b> I need a season of field use with the county more than more model "
-    "work. The claim is about attention, so the test is whether a planner "
+    "<b>To prove it works</b> the next evidence has to come from a season of field use "
+    "with a county. The claim is about attention, so the test is whether a planner "
     "changes what they brief."))
 story.append(P(
     "<b>Where the numbers come from</b> (files in the project repository). The headline and the "
