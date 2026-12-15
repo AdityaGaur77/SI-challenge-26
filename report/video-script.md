@@ -27,22 +27,22 @@ B-roll/animation: a calendar year with ten days lit; the two bars growing side b
 ## 1:50-2:25 — Sixteen counties, said plainly
 VO: "I wrote the rule down before I built the sixteen county packs: the same frozen design for sixteen California counties. Five passed my rule: they beat persistence, 'yesterday was bad,' and had at least eight big days to prove it. Eleven are labeled baseline level, because they either did not beat persistence or had too few big days to tell. That includes Alameda, my home county, where the model catches 3 of 11, exactly what persistence does. Thirty-one more counties have too few outage days to measure."
 On-screen: "16 counties · rule fixed in advance" → "5 measured · 11 baseline level" → highlight "Alameda: 3 of 11 = persistence 3 of 11" → "31 other counties: too few past outage days".
-B-roll: the app's Overview map and table, each county's label in words.
+B-roll: the website's county map and buttons (How the 16 counties compare), each county's label in words.
 
-## 2:25-3:00 — Live demo and where to check first (real screencast, no mockups)
-VO: "This is the actual app. For Alameda, on the evening of February 4, 2024, the model put the next day among its top ten days of the year, and 28,382 customers went dark. Then the where list for all sixteen counties: ZIP codes ranked by measured counts of Medicare residents on powered medical equipment. In Alameda, Union City's 94587 tops it with 473. Measured counts, not predicted risk."
-On-screen: county picker → "REPLAY · issued Feb 4, 2024 → Feb 5: 28,382 out at peak" → "Who needs help first" tab, ZIP bars populating top-down → hover card "94587 — 473 devices" → "nearest library / fire station (not an official cooling-center list)".
-B-roll: clean screen recording at 100% zoom, cursor deliberate; keep clicks slower than feels natural.
+## 2:25-3:00 — Live demo: the public website (real screencast, no mockups)
+VO: "This is the public website. Each bar is one of the fifty big outage days, and a solid bar means the model flagged it the night before. Type a ZIP code, like Union City's 94587. It shows 473 powered medical devices, the nearest library and fire station, and a checklist to print. A family can save a plan with a battery clock, and the page still works with no internet. Every daily forecast goes up here and gets scored. The device counts come from HHS. The site does not guess who is at risk."
+On-screen: adityagaur77.github.io/SI-challenge-26 → the 50-day bar chart filling in, toggle "Weather warnings" then back to "Outage Ahead" → type 94587 in "Find your ZIP" → result card "473 devices · nearest library / fire station (not an official cooling-center list)" → "Your plan" with the battery clock → "Live record" day cards.
+B-roll: clean screen recording at 100% zoom, cursor deliberate; keep clicks slower than feels natural. Load the site once before recording so it is fast.
 
 ## 3:00-3:40 — Safety, limits, and who helped
 VO: "What this doesn't do matters too. No personal data, only aggregate ZIP counts. It is advisory for planners, never an instruction to a resident, and never the only warning for anyone on medical equipment: keep your utility's alerts and a backup power plan. A calm day is not an all-clear. I never quote a probability, because my calibration test failed. Claude, an AI from Anthropic, helped write the code and this script, under my direction; the full list is on screen."
 On-screen: "No personal data — aggregate counts only" → "Advisory only · never the only warning for medical-device users · A calm forecast is NOT an all-clear" → "Small samples = wide intervals · no probabilities quoted" → "AI tools: Claude Code (Anthropic): Opus planned and reviewed; Sonnet sub-agents wrote most of the code, analysis and text; Haiku wrote the overnight-loop iterations · DeepSeek V4.1 Flash (OpenCode, free) wrote a bug fix, the checklists and accessibility changes · other free models tried, nothing used · all under my direction; numbers come from scripts, checked automatically".
-B-roll: the app's honesty panel scrolled slowly; one shot of the limits section of the PDF.
+B-roll: the website's "What it can't do" list scrolled slowly; one shot of the limits section of the PDF.
 
 ## 3:40-4:00 — Next steps, the ask, credits
 VO: "Next: tag shutoffs as their own label, use one weather rule everywhere, and hand the list to one county for a storm season. Planners, what would this list need to say to earn a spot in your shift briefing?"
 On-screen: "Next: PSPS label · one weather rule · a storm-season pilot with one county" → credits card (3-4 s): "Outage Ahead · Aditya Gaur · data: DOE EAGLE-I, HHS emPOWER, Open-Meteo, OpenStreetMap, US Census · AI tools: Claude Code (Anthropic), DeepSeek V4.1 Flash via OpenCode · video tools: [STUDENT FILLS IN BEFORE RECORDING: screen recorder, video editor, caption tool, voice or microphone tool, each by name; the PDF's Reference 15 promises the credits name them]" (final frame by 4:00). No personal contact line on screen; add one only if the Team Leader approves a school address.
-B-roll: the app's Overview map (blue and orange dots), end card over it.
+B-roll: the website's county map (blue and orange dots), end card over it.
 
 ---
 Delivery notes
@@ -50,4 +50,4 @@ Delivery notes
 - Demo beat: record at 1920x1080, close every other app, clip restarts allowed per click but VO recorded continuous.
 - Time VO with a stopwatch; the demo window (2:25-3:00) is where slop goes, not the end. Credits count toward the 4:00 limit.
 - Captions: judge-readable at 360p preview; nothing important below the midline of the frame.
-- Ends on the Overview map and the credits card, not on a person or a home — the user of the tool is the county planner. Optional: a real, consented personal story could replace the Feb 2024 hook; get written consent first and show no name or address.
+- Ends on the county map and the credits card, not on a person or a home — the user of the tool is the county planner. Optional: a real, consented personal story could replace the Feb 2024 hook; get written consent first and show no name or address.
