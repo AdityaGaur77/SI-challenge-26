@@ -244,7 +244,7 @@ model does **not** beat persistence yet (MAE 6,735 vs 5,902) — stated.
 
 ## Live prediction log (started Nov 11)
 
-`src/daily_log.py` runs daily (scheduled task pending user approval), predicts **tomorrow**
+`src/daily_log.py` ran daily from a Windows scheduled task (turned off on 2026-12-14 to freeze the record for judging), predicts **tomorrow**
 from the real Open-Meteo forecast (NWS gridpoint fallback), and writes one immutable JSON per target date to
 `data/live_log/` (git-timestamped before the day it predicts). Live mode is weather-only while
 the public archive ends 2025-12-31 — the log says so in writing. `--score` fills in actuals

@@ -293,7 +293,7 @@ User testing is optional for the Standard Track; it is not in the scoring rubric
   target date; atomic write; `--score` stub; weather_only disclosure). First prediction
   logged for **2026-11-12** (issued 2026-11-11 00:14: peak 1,215 · prob 0.00% · Moderate ·
   gust 39 km/h · dry 9d). `.gitignore` re-includes `data/live_log/` (git timestamps each
-  prediction). Scheduled task = user approval below.
+  prediction). The scheduled tasks ran from Nov 12 and were turned off on 2026-12-14 to freeze the record.
 - [x] **Item 1.6** `src/bay_stats.py` → `report/bay_stats.json` + `bay_events.csv`:
   pooled-by-events 4 counties × 2 folds, 50 storm events. Watchlist 44%/64% top-10/30
   (CI 30-58 / 50-76) vs persistence 34%/38%, climatology 4%/10%, detection 38%/52%.
